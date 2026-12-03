@@ -10,6 +10,9 @@
 // any real nodes[]/edges[] input -- not hand-tuned to one graph. Self-loops
 // (a node citing itself, e.g. "a decision supersedes a decision") are
 // excluded from layering and drawn as a small loop above the node instead.
+// An edge that closes a longer cycle (operate -> design in a three-loop
+// record) is found by src/lib/graphLayout.ts, kept out of layering, and drawn
+// as a dashed return path under the graph -- see layerGraph's own note.
 export interface Node {
 	id: string;
 	label: string;
@@ -22,6 +25,7 @@ export interface Edge {
 	to: string;
 	label?: string;
 }
+import { layerGraph } from '../../lib/graphLayout';
 export interface Props {
 	diagramId: string;
 	nodes: Node[];
@@ -31,27 +35,16 @@ export interface Props {
 const { diagramId, nodes, edges, class: className = 'w-full h-auto' } = Astro.props;
 
 const selfLoops = edges.filter((e) => e.from === e.to);
-const crossEdges = edges.filter((e) => e.from !== e.to);
 
-// Longest-path layering: layer(n) = 0 if no incoming cross-edge, else
-// 1 + max(layer(source)) over incoming edges. Iterative relaxation with a
-// bounded pass count (nodes.length) makes this safe even if the real data
-// ever contains a longer cycle than a self-loop -- it converges to a stable
-// (if imperfect) layering rather than looping forever.
-const layer = new Map<string, number>(nodes.map((n) => [n.id, 0]));
-for (let pass = 0; pass < nodes.length + 1; pass++) {
-	let changed = false;
-	for (const e of crossEdges) {
-		const want = (layer.get(e.from) ?? 0) + 1;
-		if (want > (layer.get(e.to) ?? 0)) {
-			layer.set(e.to, want);
-			changed = true;
-		}
-	}
-	if (!changed) break;
-}
-
-const maxLayer = Math.max(...Array.from(layer.values()), 0);
+// Layering and cycle-breaking: src/lib/graphLayout.ts (O(nodes + edges),
+// deterministic). Forward edges are drawn left to right; an edge that closes a
+// cycle is a return edge, drawn under the graph.
+const { layer, maxLayer, backEdges } = layerGraph(
+	nodes.map((n) => n.id),
+	edges,
+);
+const crossEdges = edges.filter((e, i) => e.from !== e.to && !backEdges.has(i));
+const returnEdges = edges.filter((_, i) => backEdges.has(i));
 const columns: Node[][] = Array.from({ length: maxLayer + 1 }, () => []);
 for (const n of nodes) columns[layer.get(n.id) ?? 0].push(n);
 
@@ -107,8 +100,19 @@ columns.forEach((col, ci) => {
 	});
 });
 
-const width = PAD_X * 2 + (maxLayer + 1) * NODE_W + maxLayer * COL_GAP;
-const height = topPad + PAD + colHeight;
+// A return edge's label runs under the whole graph, so the canvas is at least
+// as wide as the longest one (same ~5.4px/char estimate as COL_GAP).
+const longestReturnLabel = Math.max(0, ...returnEdges.filter((e) => e.label).map((e) => e.label!.length));
+const width = Math.max(
+	PAD_X * 2 + (maxLayer + 1) * NODE_W + maxLayer * COL_GAP,
+	longestReturnLabel * 5.4 + PAD * 2,
+);
+// Each return edge runs along its own track under the nodes, its label just
+// below the track; reserved only when the graph has one, so every acyclic
+// diagram's canvas stays exactly as tight as before.
+const RETURN_TRACK = 26;
+const RETURN_ROOM = returnEdges.length > 0 ? returnEdges.length * RETURN_TRACK + 14 : 0;
+const height = topPad + PAD + colHeight + RETURN_ROOM;
 
 // Cubic bezier from the right edge of `from` to the left edge of `to`
 // (forward, cross-column edges), or a vertical bow between two nodes in
@@ -138,6 +142,23 @@ const drawnCrossEdges = crossEdges
 		const to = positions.get(e.to);
 		if (!from || !to) return null;
 		return { ...e, from, to, path: edgePath(from, to) };
+	})
+	.filter((e): e is NonNullable<typeof e> => e !== null);
+
+// A return edge leaves the bottom of its source, runs along its track and
+// rises into the bottom of its target, with rounded corners.
+const drawnReturnEdges = returnEdges
+	.map((e, ti) => {
+		const from = positions.get(e.from);
+		const to = positions.get(e.to);
+		if (!from || !to) return null;
+		const yRun = topPad + colHeight + 18 + ti * RETURN_TRACK;
+		const r = 8;
+		const dir = to.cx < from.cx ? -1 : 1;
+		const fb = from.y + NODE_H;
+		const tb = to.y + NODE_H;
+		const path = `M ${from.cx} ${fb} L ${from.cx} ${yRun - r} Q ${from.cx} ${yRun} ${from.cx + dir * r} ${yRun} L ${to.cx - dir * r} ${yRun} Q ${to.cx} ${yRun} ${to.cx} ${yRun - r} L ${to.cx} ${tb + 2}`;
+		return { ...e, path, lx: (from.cx + to.cx) / 2, ly: yRun + 12 };
 	})
 	.filter((e): e is NonNullable<typeof e> => e !== null);
 
@@ -184,6 +205,15 @@ const ariaLabel = `Connection graph: ${nodes.length} nodes -- ${nodes.map((n) =>
 					fill="currentColor"
 					fill-opacity="0.65"
 				>{e.label}</text>
+			)}
+		</g>
+	))}
+
+	{drawnReturnEdges.map((e) => (
+		<g class="text-ink/50">
+			<path d={e.path} fill="none" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.4" stroke-dasharray="4 3" marker-end={`url(#${markerId})`} />
+			{e.label && (
+				<text x={e.lx} y={e.ly} text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">{e.label}</text>
 			)}
 		</g>
 	))}
