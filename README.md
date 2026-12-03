@@ -425,6 +425,25 @@ Two bins go with it:
   install chromium`. `SiteLayout` emits the web-app meta for an installable
   site.
 
+## A venture mark's fallback carries no inline handler (0.23.2)
+
+`VentureMark.astro` falls back to the static `/brand/{brandRef}-mark.svg` for a
+venture with no animated mark. Through 0.23.1 it hid a missing file with
+`<img onerror="this.style.display='none'">`: an inline event handler, which a
+hash-based content-security policy refuses, and a 404 request on every view of
+a site that does not ship the file. From 0.23.2 the component decides at build,
+from the site's own `public/brand/` (`src/lib/ventureMarkCsp.ts`
+`staticMarkShipped`, the same check SiteLayout makes for its icon files), and
+renders nothing when the file is absent. Nothing changes for a site that ships
+its static marks. `test/ventureMarkCsp.test.mjs` proves the present and absent
+cases and that the component emits no `on*` attribute.
+
+An animated mark's own `<style>` is still inlined with `set:html`, which Astro
+does not hash; a site with a hash policy lists those hashes itself (desconops.org
+computes them in `astro.config.mjs` from this package's generated marks). Moving
+that into the template is held for a ruling: see desconops-org
+`d-2026-12-02-do-site-template-csp-marks`.
+
 ## A connection graph with a cycle lays out at its true width (0.23.1)
 
 `ConnectionGraph` layered by longest-path relaxation, which on a cycle
