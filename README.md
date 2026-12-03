@@ -425,6 +425,42 @@ Two bins go with it:
   install chromium`. `SiteLayout` emits the web-app meta for an installable
   site.
 
+## A content-security policy arrives as a response header (0.24.0)
+
+Astro renders a hash-based policy as a `<meta>` element at the end of `<head>`, so anything earlier in `<head>` is not covered by it. That includes SiteLayout's no-js script, the fonts stylesheet and a page's head slot. A header comes before the document, so it covers all of it.
+
+`@luhtech/site-template/integrations/nginx-csp-headers` is a static adapter that declares Astro's `staticHeaders` feature. With it, Astro hands each page's policy to the adapter and leaves out the meta. At build the integration writes one nginx `map` from each page's request path to its policy: `/`, `/x`, `/x/` and `/x/index.html`, matching what `try_files` serves. The site's nginx sends that value as one header.
+
+```js
+// astro.config.mjs
+import nginxCspHeaders from '@luhtech/site-template/integrations/nginx-csp-headers';
+export default defineConfig({
+  integrations: [nginxCspHeaders({ headerOnly: ["frame-ancestors 'none'"] })],
+  security: { csp: { /* directives and hashes as before */ } },
+});
+```
+
+```nginx
+# nginx.conf (server-level include of conf.d is http context)
+include /etc/nginx/csp-map.conf;   # copied from nginx/csp-map.conf at image build
+server {
+    location / { add_header Content-Security-Policy $luhtech_csp always; ... }
+}
+```
+
+- `outFile` sets where the map is written, relative to the project root. The default, `nginx/csp-map.conf`, sits outside `dist/` so it is never served.
+- `variable` names the nginx variable. The default is `luhtech_csp`.
+- `headerOnly` lists directives only a header can carry, such as `frame-ancestors`. They are appended to every page's policy, and they are also the value on every other response.
+- The policy text is Astro's own; nothing edits or loosens it.
+- The build fails when:
+  - `security.csp` is off;
+  - output is not static, or `build.format` is not `directory`;
+  - any page has no policy;
+  - a value carries a `$` or a line break.
+- The map is sorted, so identical input gives a byte-identical file.
+- Serving costs one hash lookup per response.
+- The integration sets the site's adapter, so it cannot be combined with another adapter.
+
 ## A content-security policy covers the animated marks, by opt-in (0.23.3)
 
 An animated venture mark inlines its own `<style>`, which Astro does not hash, and `VentureMark`
