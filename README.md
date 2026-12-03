@@ -8,7 +8,7 @@ schema: each site repo validates its instances in its own CI against
 schema-registry (the reusable `content-validate.yml` workflow), so an invalid
 instance fails that site's CI instead of shipping.
 
-Current release: **0.23.0** on npmjs.com. Every release is a
+Current release: **0.23.1** on npmjs.com. Every release is a
 `site-template-v*` tag, published by `.github/workflows/publish.yml`; CI
 (`.github/workflows/ci.yml`) runs `npm install` + `npm test` on every PR and
 push to `main`.
@@ -424,6 +424,19 @@ Two bins go with it:
   Needs Playwright, an optional peer: `npm i -D playwright && npx playwright
   install chromium`. `SiteLayout` emits the web-app meta for an installable
   site.
+
+## A connection graph with a cycle lays out at its true width (0.23.1)
+
+`ConnectionGraph` layered by longest-path relaxation, which on a cycle
+(design -> ... -> operate -> design) pushed the cycle's nodes one column
+right on every pass: desconops.org's five-node three-loops figure came out
+13000 units wide. `layerGraph` (`src/lib/graphLayout.ts`) now breaks each
+cycle first -- a depth-first search in node order marks the edge that closes
+it -- and layers the rest in one topological pass; both are linear in nodes
+plus edges and give the same layout for the same record. A cycle-closing
+edge draws as a dashed return path under the graph, its label beneath. An
+acyclic graph lays out exactly as before (`test/graphLayout.test.mjs` checks
+300 random ones against the old layering).
 
 ## A figure renders its label (0.23.0)
 
