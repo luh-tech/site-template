@@ -1,6 +1,6 @@
 {
   "name": "@luhtech/site-template",
-  "version": "0.23.3",
+  "version": "0.24.0",
   "description": "Shared Astro component library + content-instance contract for LuhTech venture marketing sites -- one template renders every site from content/page.schema.json + content/site.schema.json instances.",
   "type": "module",
   "license": "Apache-2.0",
@@ -25,6 +25,7 @@
     "./lib/paperLanding": "./src/lib/paperLanding.ts",
     "./lib/figureLabel": "./src/lib/figureLabel.ts",
     "./layouts/SiteLayout.astro": "./src/layouts/SiteLayout.astro",
+    "./integrations/nginx-csp-headers": "./src/integrations/nginx-csp-headers.mjs",
     "./components/*": "./src/components/*",
     "./components/sections/*": "./src/components/sections/*"
   },
