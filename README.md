@@ -425,6 +425,32 @@ Two bins go with it:
   install chromium`. `SiteLayout` emits the web-app meta for an installable
   site.
 
+## A content-security policy covers the animated marks, by opt-in (0.23.3)
+
+An animated venture mark inlines its own `<style>`, which Astro does not hash, and `VentureMark`
+renders too late to register a hash itself: the policy meta is written before the body renders. A site
+whose `astro.config` enables `security.csp` passes `cspMarkHashes` to `SiteLayout`:
+
+```astro
+<SiteLayout site={site} page={page} brand={brand} cspMarkHashes>
+```
+
+The layout then registers the SHA-256 hash of every `<style>` body in the generated marks
+(`ventureMarkStyleHashes()` in `src/lib/ventureMarkCsp.ts`, computed from the same markup the component
+inlines, never hand-typed) before the meta renders. The setting is off by default: a site without a
+policy never reads the page's CSP context, so its build logs no `[csp] context.csp was used` warning.
+Setting it without `security.csp` fails the build. A site that computed these hashes in its own
+`astro.config` can drop that code once it opts in.
+
+## On a phone, a wide connection graph scrolls sideways at its drawn size (0.23.3)
+
+Below the `md` breakpoint (768px) a connection graph holds at least its natural width (the `width` and
+`height` of its viewBox) and fills a wider column, so its node text stays at drawn size; when it is wider
+than the column it scrolls sideways inside a keyboard-focusable region (`role="region"`, labelled,
+`tabindex="0"`) in its figure, and the page itself never scrolls sideways. From `md` up it scales to its
+column as before. The viewBox and the layout are unchanged, and the markup carries no `style` attribute,
+which a hash policy refuses.
+
 ## A venture mark's fallback carries no inline handler (0.23.2)
 
 `VentureMark.astro` falls back to the static `/brand/{brandRef}-mark.svg` for a
