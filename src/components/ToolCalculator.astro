@@ -87,7 +87,7 @@ const restFields = tool.outputFields.filter((f) => f.id !== pres.heroOutputId);
 	<div class="grid sm:grid-cols-2 gap-4" data-tool-inputs>
 		{tool.inputs.map((f) => (
 			<label class="block">
-				<span class="text-xs font-mono uppercase tracking-wide text-ink/50">{f.label}{f.unit ? ` (${f.unit})` : ''}</span>
+				<span class="text-xs font-mono uppercase tracking-wide text-ink/60">{f.label}{f.unit ? ` (${f.unit})` : ''}</span>
 				<input
 					type="number"
 					data-field={f.id}
@@ -96,7 +96,7 @@ const restFields = tool.outputFields.filter((f) => f.id !== pres.heroOutputId);
 					step={f.type === 'percent' ? '0.01' : '1'}
 					class="mt-1 w-full rounded-md border border-rule px-3 py-2 text-sm bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary"
 				/>
-				{f.helpText && <span class="block text-xs text-ink/50 mt-1">{f.helpText}</span>}
+				{f.helpText && <span class="block text-xs text-ink/60 mt-1">{f.helpText}</span>}
 			</label>
 		))}
 	</div>
@@ -112,19 +112,19 @@ const restFields = tool.outputFields.filter((f) => f.id !== pres.heroOutputId);
 			<div class="grid sm:grid-cols-3 gap-4">
 				{restFields.map((f) => (
 					<div class="rounded-md bg-ink/[0.03] px-4 py-3">
-						<p class="text-xs font-mono uppercase tracking-wide text-ink/50">{f.label}</p>
+						<p class="text-xs font-mono uppercase tracking-wide text-ink/60">{f.label}</p>
 						<p class="font-display text-xl font-semibold text-ink mt-1" data-output={f.id}>—</p>
 					</div>
 				))}
 			</div>
 		)}
-		{pres.disclosure && <p class="text-xs text-ink/50 mt-3 italic">{pres.disclosure}</p>}
+		{pres.disclosure && <p class="text-xs text-ink/60 mt-3 italic">{pres.disclosure}</p>}
 
 		{pres.chart && (
 			<div class="mt-6 border-t border-ink/10 pt-6">
 				<p class="text-sm font-medium mb-2">{pres.chart.caption ?? `${pres.chart.yLabel} vs. ${pres.chart.xLabel}`}</p>
 				<svg data-tool-chart viewBox="0 0 640 280" class="w-full h-auto" role="img" aria-label={`${pres.chart.yLabel} vs ${pres.chart.xLabel}`}></svg>
-				<div class="flex justify-between text-[10px] font-mono text-ink/50 mt-1">
+				<div class="flex justify-between text-[10px] font-mono text-ink/60 mt-1">
 					<span>{pres.chart.xLabel}</span>
 					<span>{pres.chart.yLabel}</span>
 				</div>
@@ -137,7 +137,7 @@ const restFields = tool.outputFields.filter((f) => f.id !== pres.heroOutputId);
 				<div class="mt-3 space-y-3">
 					{pres.methodNotes.map((n) => (
 						<div class="rounded-md bg-ink/[0.03] px-4 py-3">
-							<p class="text-xs font-mono uppercase tracking-wide text-ink/50">{n.tag} · {n.title}</p>
+							<p class="text-xs font-mono uppercase tracking-wide text-ink/60">{n.tag} · {n.title}</p>
 							{n.formula && <p class="font-mono text-xs text-ink mt-1.5 overflow-x-auto">{n.formula}</p>}
 							<p class="text-sm text-ink/70 mt-1.5">{n.body}</p>
 						</div>
@@ -158,11 +158,11 @@ const restFields = tool.outputFields.filter((f) => f.id !== pres.heroOutputId);
 		<button type="button" data-tool-submit class="mt-4 px-5 py-2.5 rounded-md bg-accent-primary text-canvas font-medium text-sm transition-all hover:opacity-90">
 			Email me the result
 		</button>
-		<p class="text-xs text-ink/50 mt-3" data-tool-status></p>
+		<p class="text-xs text-ink/60 mt-3" data-tool-status></p>
 	</div>
 
 	{pres.sources && pres.sources.length > 0 && (
-		<div class="mt-6 border-t border-ink/10 pt-4 text-xs text-ink/50 font-mono">
+		<div class="mt-6 border-t border-ink/10 pt-4 text-xs text-ink/60 font-mono">
 			Sources: {pres.sources.map((s, i) => (
 				<>
 					<a href={s.href} class="underline hover:text-ink/80">{s.label}</a>

@@ -36,7 +36,10 @@ export interface Props {
 // fills a wider column (min-w-full), so on a phone its node text stays at drawn size and the graph scrolls
 // sideways inside a keyboard-focusable region instead of shrinking; from md up it scales to its column as
 // before. No style attribute, which a hash policy refuses.
-const { diagramId, nodes, edges, class: className = 'w-full h-auto max-md:w-auto max-md:min-w-full max-md:max-w-none' } = Astro.props;
+// 0.26.2: the graph holds its drawn size at every width (no text drawn below 11px is ever shown smaller) and
+// fills a wider column; where it is wider than its column it scrolls sideways inside the focusable region and says so.
+// The 0.23.2 desktop fit scaled a wide graph down to its column (labels near 6.7px on a 0.61 fit).
+const { diagramId, nodes, edges, class: className = 'h-auto w-auto min-w-full max-w-none' } = Astro.props;
 
 const selfLoops = edges.filter((e) => e.from === e.to);
 
@@ -56,6 +59,8 @@ for (const n of nodes) columns[layer.get(n.id) ?? 0].push(n);
 // node, and the node grows to hold the longest of them; edge labels (11px) wrap to the gap between columns and
 // carry a halo in the page colour, so a line under them never runs through the letters. No text is drawn below
 // 11px or under 0.75 of the ink colour. Character widths are estimates (no text measurement at build time).
+// The widest content column a section gives a figure (max-w-5xl less padding), for the scroll cue.
+const COLUMN_PX = 848;
 const NODE_W = 184;
 const LABEL_PX = 14;
 const SUB_PX = 11;
@@ -210,12 +215,13 @@ const drawnSelfLoops = selfLoops
 	.filter((e): e is NonNullable<typeof e> => e !== null);
 
 const markerId = `cg-arrow-${diagramId}`;
-const ariaLabel = `Connection graph: ${nodes.length} nodes -- ${nodes.map((n) => n.label).join(', ')}. ${edges.length} relationships: ${edges
+const ariaLabel = `Connection graph: ${nodes.length} nodes — ${nodes.map((n) => n.label).join(', ')}. ${edges.length} relationships: ${edges
 	.map((e) => `${nodes.find((n) => n.id === e.from)?.label ?? e.from} to ${nodes.find((n) => n.id === e.to)?.label ?? e.to}${e.label ? ` (${e.label})` : ''}`)
 	.join('; ')}.`;
 ---
 {/* 0.26.0: on a phone the graph keeps its drawn size and scrolls sideways; this says so where it is cut off. */}
-{width > 390 && <p class="md:hidden text-xs text-ink/80 mb-1" aria-hidden="true">Scroll sideways to see the whole graph →</p>}
+{width > COLUMN_PX && <p class="text-xs text-ink/80 mb-1" aria-hidden="true">Scroll sideways to see the whole graph →</p>}
+{width > 390 && width <= COLUMN_PX && <p class="md:hidden text-xs text-ink/80 mb-1" aria-hidden="true">Scroll sideways to see the whole graph →</p>}
 <div
 	class="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded"
 	role="region"

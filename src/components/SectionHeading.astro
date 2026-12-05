@@ -47,8 +47,8 @@ const {
 } = Astro.props;
 const Heading = level;
 const muted = tone === 'muted';
-const eyebrowTone = muted ? 'text-ink/50' : 'text-accent-primary';
-const accentTone = muted ? 'text-ink/30' : 'text-accent-primary';
+const eyebrowTone = muted ? 'text-ink/60' : 'text-accent-primary';
+const accentTone = muted ? 'text-ink/60' : 'text-accent-primary'; // 0.26.2: a muted icon holds 3:1 (non-text); ink at 30% did not
 const ruleTone = muted ? 'bg-ink/25' : 'bg-accent-primary';
 ---
 {eyebrow && (
