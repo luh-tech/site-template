@@ -109,11 +109,11 @@ const rowPositions = [4, 24, 40, 62, 80, 96];
 		)}
 	</div>
 </section>
-<!-- Two independent fixed layers, not nested: the overlay's own "lift up"
+{/* Two independent fixed layers, not nested: the overlay's own "lift up"
      exit transform would otherwise become the containing block for the
      wordmark's fixed-position fly-out, compounding the two motions
      together instead of letting them animate independently toward two
-     different targets. -->
+     different targets. */}
 {intro === 'wordmark' && (<>
 <div class="splash-overlay" id={`splash-overlay-${sessionKey}`}></div>
 <div class="splash-wordmark-wrap" id={`splash-wordmark-wrap-${sessionKey}`}>

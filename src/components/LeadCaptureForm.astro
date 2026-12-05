@@ -41,7 +41,7 @@ const minSubmitMs = leadCapture.minSubmitMs ?? 2000;
 		<label for="lc-message" class="block text-sm font-medium mb-1">Message</label>
 		<textarea id="lc-message" name="message" required rows="4" class="w-full px-3 py-2 rounded-md border border-rule bg-surface text-ink"></textarea>
 	</div>
-	<!-- Honeypot -- hidden from real users via CSS, bots fill every field they see -->
+	{/* Honeypot -- hidden from real users via CSS, bots fill every field they see */}
 	<div class="hidden" aria-hidden="true">
 		<label for={`lc-${leadCapture.honeypotField}`}>Website</label>
 		<input type="text" id={`lc-${leadCapture.honeypotField}`} name={leadCapture.honeypotField} tabindex="-1" autocomplete="off" />

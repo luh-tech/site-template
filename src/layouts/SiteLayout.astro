@@ -134,11 +134,11 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 							<li><a href={item.href} class="hover:text-accent-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded">{item.label}</a></li>
 						))}
 					</ul>
-					<!-- The sign-in CTA (when present) stays visible at every
+					{/* The sign-in CTA (when present) stays visible at every
 					     width, mobile included -- it's the one thing worth never
 					     hiding behind the hamburger, matching what was already
 					     true (if unintentionally, since nothing collapsed at
-					     all) on Ectropy's own pre-migration login.astro nav. -->
+					     all) on Ectropy's own pre-migration login.astro nav. */}
 					{ctaItem && (
 						<a
 							href={ctaItem.href}
@@ -148,7 +148,7 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 							{ctaItem.label}
 						</a>
 					)}
-					<!-- Mobile nav trigger -- below md (768px, same breakpoint
+					{/* Mobile nav trigger -- below md (768px, same breakpoint
 					     every other responsive class in this file/the wider
 					     LuhTech dashboard already uses). The nav's own natural
 					     width (a typical 7-8 item venture nav, ~585-590px)
@@ -157,7 +157,7 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 					     layout width on mobile (confirmed live via screenshot
 					     on ectropy.ai, 2026-09-14) -- not a per-page bug, a
 					     per-nav one, hence the fix living here once rather
-					     than on every page. -->
+					     than on every page. */}
 					<button
 						type="button"
 						id="nav-toggle"
