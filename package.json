@@ -61,6 +61,6 @@
   "dependencies": {
     "@lucide/astro": "^1.42.0",
     "@resvg/resvg-js": "^2.6.2",
-    "@luhtech/figures": "^0.1.0"
+    "@luhtech/figures": "^0.3.0"
   }
 }

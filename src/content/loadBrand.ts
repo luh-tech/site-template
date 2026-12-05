@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { typesetRecord } from '../lib/typeset.js';
 
 export interface LoadedBrand {
   brandId: string;
@@ -15,5 +16,5 @@ export async function loadBrand(path: string): Promise<LoadedBrand> {
   const raw = readFileSync(path, 'utf-8');
   const instance = JSON.parse(raw);
 
-  return instance as LoadedBrand;
+  return typesetRecord(instance) as LoadedBrand;
 }

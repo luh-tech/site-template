@@ -52,7 +52,7 @@ export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand): Loaded
   }
 
   const seo = { ...(bound.seo as { title?: string; description?: string }) };
-  const computedTitle = `${brand.identity.name} -- ${brand.identity.oneLiner}`;
+  const computedTitle = `${brand.identity.name} — ${brand.identity.oneLiner}`;
   if (seo.title && seo.title !== computedTitle) {
     console.warn(
       `[site-template] ${pageLabel}: seo.title ("${seo.title}") overridden on route "/" -- using brand-derived default.`
