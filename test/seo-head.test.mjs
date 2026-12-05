@@ -5,9 +5,13 @@ import { checkHtml } from '../bin/luhtech-seo-check.mjs';
 import { buildManifest, paddedSvg, buildIco } from '../bin/luhtech-sync-icons.mjs';
 
 const BRAND = {
+  brandId: 'hilja',
   identity: { name: 'Hilja' },
-  color: { foundation: { ink: { hex: '#0D0D0D' }, canvas: { hex: '#F5F5F0' } } },
+  color: { foundation: { ink: { hex: '#0D0D0D' }, canvas: { hex: '#F5F5F0' } }, dark: { canvas: { hex: '#0F1A2E' } } },
 };
+// 0.25.0: a brand with no color.dark stands on the ground record it names.
+const NO_DARK = { brandId: 'ectropy', identity: { name: 'Ectropy' }, color: { foundation: BRAND.color.foundation } };
+const GROUND = { brandId: 'luhtech-business', color: { dark: { canvas: { hex: '#0F1A2E' } } } };
 const ALL_FILES = new Set(Object.values(ICON_FILES));
 
 test('canonicalUrl joins the pathname onto the configured site', () => {
@@ -27,10 +31,13 @@ test('buildSeoHead links only the icon files the site ships', () => {
   assert.deepEqual(all.links.map((l) => l.rel), ['canonical', 'icon', 'icon', 'apple-touch-icon', 'manifest']);
 });
 
-test('buildSeoHead takes site name and theme colour from the brand, locale defaults to en_US', () => {
+test('buildSeoHead takes site name from the brand and theme colour from the ground, locale defaults to en_US', () => {
   const head = buildSeoHead({ site: 'https://hilja.ai', pathname: '/', brand: BRAND, publicFiles: ALL_FILES });
   assert.equal(head.siteName, 'Hilja');
-  assert.equal(head.themeColor, '#0D0D0D');
+  assert.equal(head.themeColor, '#0F1A2E', 'color.dark.canvas, not foundation ink');
+  const grounded = buildSeoHead({ pathname: '/', brand: NO_DARK, ground: GROUND, publicFiles: ALL_FILES });
+  assert.equal(grounded.themeColor, '#0F1A2E', 'the ground record when the brand carries no color.dark');
+  assert.equal(buildSeoHead({ pathname: '/', brand: NO_DARK, publicFiles: ALL_FILES }).themeColor, null, 'no light fallback');
   assert.equal(head.locale, 'en_US');
   const bare = buildSeoHead({ pathname: '/', publicFiles: new Set() });
   assert.equal(bare.siteName, null);
@@ -65,13 +72,17 @@ test('checkHtml treats rel="icon" inside a multi-token rel as an icon link', () 
   assert.deepEqual(checkHtml(GOOD.replace('rel="icon"', 'rel="shortcut icon"')).errors, []);
 });
 
-test('buildManifest carries name, icons and brand colours', () => {
+test('buildManifest carries name, icons and the ground as both colours', () => {
   const m = JSON.parse(buildManifest(BRAND));
   assert.equal(m.name, 'Hilja');
-  assert.equal(m.theme_color, '#0D0D0D');
-  assert.equal(m.background_color, '#F5F5F0');
+  assert.equal(m.theme_color, '#0F1A2E');
+  assert.equal(m.background_color, '#0F1A2E');
   assert.deepEqual(m.icons.map((i) => i.sizes), ['192x192', '512x512']);
   assert.throws(() => buildManifest({ identity: {} }), /identity.name/);
+  const g = JSON.parse(buildManifest(NO_DARK, GROUND));
+  assert.equal(g.theme_color, '#0F1A2E');
+  assert.equal(g.background_color, '#0F1A2E');
+  assert.throws(() => buildManifest(NO_DARK), /brand ectropy carries no color.dark and names no ground record/);
 });
 
 test('paddedSvg nests the mark inside a filled, padded square', () => {

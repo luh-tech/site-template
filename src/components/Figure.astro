@@ -23,7 +23,7 @@ import { figureLabel } from '../lib/figureLabel';
 const { figure } = Astro.props;
 const label = figureLabel(figure);
 ---
-<div class="relative rounded-md border border-ink/15 bg-canvas p-5 overflow-hidden" id={figure.figureId}>
+<div class="relative rounded-md border border-rule bg-surface p-5 overflow-hidden" id={figure.figureId}>
 	<span class="absolute top-0 left-0 right-0 h-1 bg-accent-primary" aria-hidden="true"></span>
 	<span class="font-display text-4xl font-bold leading-none block">{figure.value}</span>
 	{label && <span class="text-sm text-ink/70 font-medium mt-2 block">{label}</span>}

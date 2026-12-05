@@ -3,11 +3,12 @@
  * Generates a site's raster icons and web manifest from its own
  * public/favicon.svg and brand-identity instance, into public/:
  *
- *   apple-touch-icon.png  180x180, mark on the brand canvas colour
+ *   apple-touch-icon.png  180x180, mark on the ground (color.dark.canvas)
  *                         (iOS fills transparency with black otherwise)
  *   icon-192.png          192x192, transparent
  *   icon-512.png          512x512, transparent
  *   site.webmanifest      name, short_name, icons, theme/background colour
+ *                         -- both the ground (0.25.0)
  *   favicon.ico           16, 32 and 48px, transparent -- browsers and crawlers
  *                         request /favicon.ico whatever the page links
  *
@@ -15,8 +16,13 @@
  * this is what turns them on for a site. Re-run when favicon.svg or the
  * brand's name/colours change; output is deterministic for the same inputs.
  *
+ * 0.25.0 (d-2026-12-04-lb-site-ground-and-marks OUT-2): the colours are the
+ * ground -- the brand's color.dark.canvas, or, for a brand with no color.dark,
+ * the --ground record's (the file luhtech-tokens --ground reads). A brand with
+ * neither fails, naming its brandId; the light rendering is closed.
+ *
  * Usage:
- *   luhtech-sync-icons <path-to-brand-identity.json> [--public <dir>] [--check]
+ *   luhtech-sync-icons <path-to-brand-identity.json> [--ground <brand-identity.json>] [--public <dir>] [--check]
  *   luhtech-sync-icons content/brand/hilja.json
  *
  * --check writes nothing and exits 1 if any output is missing or stale.
@@ -27,11 +33,19 @@ import { fileURLToPath } from 'node:url';
 
 export const APPLE_PADDING = 0.125; // fraction of the canvas left clear on each side
 
-export function buildManifest(brand) {
+/** The ground's hex: the brand's color.dark.canvas, else the ground record's; neither fails naming the brand. */
+export function groundHex(brand, ground) {
+  const hex = brand?.color?.dark?.canvas?.hex ?? ground?.color?.dark?.canvas?.hex;
+  if (!hex) {
+    throw new Error(`brand ${brand?.brandId} carries no color.dark and names no ground record (--ground <brand-identity file>)`);
+  }
+  return hex;
+}
+
+export function buildManifest(brand, ground) {
   const name = brand?.identity?.name;
   if (!name) throw new Error('brand identity.name is required');
-  const ink = brand?.color?.foundation?.ink?.hex;
-  const canvas = brand?.color?.foundation?.canvas?.hex;
+  const canvas = groundHex(brand, ground);
   const manifest = {
     name,
     short_name: name,
@@ -42,8 +56,9 @@ export function buildManifest(brand) {
     start_url: '/',
     display: 'browser',
   };
-  if (ink) manifest.theme_color = ink;
-  if (canvas) manifest.background_color = canvas;
+  // The header stands on the ground, so the browser chrome and the splash both read it.
+  manifest.theme_color = canvas;
+  manifest.background_color = canvas;
   return JSON.stringify(manifest, null, 2) + '\n';
 }
 
@@ -96,12 +111,14 @@ async function render(svg, size) {
 
 async function main() {
   const args = process.argv.slice(2);
-  const brandPath = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--public');
+  const brandPath = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--public' && args[i - 1] !== '--ground');
+  const groundIdx = args.indexOf('--ground');
+  const ground = groundIdx >= 0 ? JSON.parse(readFileSync(args[groundIdx + 1], 'utf-8')) : undefined;
   const publicIdx = args.indexOf('--public');
   const publicDir = resolve(process.cwd(), publicIdx >= 0 ? args[publicIdx + 1] : 'public');
   const check = args.includes('--check');
   if (!brandPath) {
-    console.error('Usage: luhtech-sync-icons <path-to-brand-identity.json> [--public <dir>] [--check]');
+    console.error('Usage: luhtech-sync-icons <path-to-brand-identity.json> [--ground <brand-identity.json>] [--public <dir>] [--check]');
     process.exit(1);
   }
   const brand = JSON.parse(readFileSync(brandPath, 'utf-8'));
@@ -111,13 +128,13 @@ async function main() {
     process.exit(1);
   }
   const svg = readFileSync(svgPath, 'utf-8');
-  const canvas = brand?.color?.foundation?.canvas?.hex ?? '#FFFFFF';
+  const canvas = groundHex(brand, ground);
 
   const outputs = [
     ['apple-touch-icon.png', await render(paddedSvg(svg, canvas), 180)],
     ['icon-192.png', await render(svg, 192)],
     ['icon-512.png', await render(svg, 512)],
-    ['site.webmanifest', Buffer.from(buildManifest(brand))],
+    ['site.webmanifest', Buffer.from(buildManifest(brand, ground))],
     ['favicon.ico', buildIco(await Promise.all(ICO_SIZES.map(async (size) => ({ size, data: await render(svg, size) }))))],
   ];
 

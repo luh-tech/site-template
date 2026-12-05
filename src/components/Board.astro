@@ -1,0 +1,46 @@
+---
+// A banked board, drawn on a site the way the deck's board layout draws it (0.25.0,
+// d-2026-12-04-lb-site-ground-and-marks OUT-8).
+//
+// An asset-bank diagram record (bankType diagram), its bytes verified against the record's sha256 by
+// bin/luhtech-sync-boards.mjs and re-hashed at build (src/lib/boards.ts), drawn on the ground at its own aspect
+// -- width and height from the bytes, never stretched or cropped -- and no narrower than the width at which its
+// smallest type meets the legibility floor of schema-registry channel-renders deck-react meta.boardLayout. Where
+// the column is narrower the board scrolls sideways inside its figure at that size (as ConnectionGraph does on
+// a phone). The alt comes from the page record; the board's words are data beside it, in a details element, so
+// the words a reader of the image sees are in the page. A board with no alt, no words, a minTextScale below the
+// floor or more words than the rule's budget fails the build. No style attribute and no script: a site's
+// content-security policy needs nothing new.
+import { boardAuthoringProblems, boardFor, legibleWidth, type BoardText } from '../lib/boards';
+
+export interface Props {
+	/** The asset-bank record's assetId, synced by luhtech-sync-boards. */
+	assetId: string;
+	/** From the page record. */
+	alt: string;
+	/** The board's words, as its deck record's diagram.text carries them. */
+	text: BoardText[];
+	/** The board's smallest type over the deck body type, as its deck record's diagram.minTextScale states it. */
+	minTextScale: number;
+	/** The details element's summary. */
+	wordsLabel?: string;
+	class?: string;
+}
+const { assetId, alt, text, minTextScale, wordsLabel = 'The words on this board', class: className = 'my-8' } = Astro.props;
+const board = boardFor(assetId);
+const problems = boardAuthoringProblems(board, alt, text, minTextScale);
+if (problems.length) throw new Error(`Board refused: ${problems.join('; ')}`);
+const width = legibleWidth(board.rule, minTextScale);
+const height = Math.round((width * board.height) / board.width);
+---
+<figure class={className} data-board={assetId} data-board-min-text-scale={minTextScale} data-board-width={width}>
+	<div class="overflow-x-auto" role="region" aria-label={alt} tabindex="0" data-board-scroll>
+		<img src={board.src} alt={alt} width={width} height={height} class="block max-w-none h-auto mx-auto" loading="lazy" decoding="async" />
+	</div>
+	<details class="mt-3 text-sm text-muted">
+		<summary class="cursor-pointer">{wordsLabel}</summary>
+		<ul class="mt-2 space-y-1">
+			{text.map((t) => <li>{typeof t === 'string' ? t : t.value}</li>)}
+		</ul>
+	</details>
+</figure>

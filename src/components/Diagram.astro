@@ -13,6 +13,8 @@ import { figureFor } from '../content/figures.js';
 export interface Props {
 	// d-2026-10-16-bt-figure-kit (page 2.8.0): a diagram either draws inline (diagramType + data) or
 	// names a figure record by figureRef, drawn by @luhtech/figures in the site's brand theme.
+	// 0.25.0 (d-2026-12-04-lb-site-ground-and-marks OUT-2): that theme is built with mode 'dark' -- the brand's
+	// color.chart.surfaces.dark -- and configureFigures refuses any other, so a figure never draws a light panel.
 	diagram: { diagramId: string; diagramType?: string; caption?: string; data?: any; figureRef?: string };
 	class?: string;
 }

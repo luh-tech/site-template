@@ -73,7 +73,7 @@ const heroField = pres.heroOutputId ? tool.outputFields.find((f) => f.id === pre
 const restFields = tool.outputFields.filter((f) => f.id !== pres.heroOutputId);
 ---
 <div
-	class={`rounded-lg border border-ink/15 bg-ink/[0.02] p-6 sm:p-8 ${className}`}
+	class={`rounded-lg border border-rule bg-ink/[0.02] p-6 sm:p-8 ${className}`}
 	data-tool={dataId}
 	data-tool-id={tool.toolId}
 	data-computation-ref={tool.computationRef}
@@ -94,7 +94,7 @@ const restFields = tool.outputFields.filter((f) => f.id !== pres.heroOutputId);
 					min={f.min}
 					max={f.max}
 					step={f.type === 'percent' ? '0.01' : '1'}
-					class="mt-1 w-full rounded-md border border-ink/20 px-3 py-2 text-sm bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary"
+					class="mt-1 w-full rounded-md border border-rule px-3 py-2 text-sm bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary"
 				/>
 				{f.helpText && <span class="block text-xs text-ink/50 mt-1">{f.helpText}</span>}
 			</label>
@@ -150,10 +150,10 @@ const restFields = tool.outputFields.filter((f) => f.id !== pres.heroOutputId);
 	<div class="mt-6 border-t border-ink/10 pt-6" data-tool-capture hidden>
 		<p class="text-sm font-medium mb-3">Get the full result emailed to you</p>
 		<div class="grid sm:grid-cols-2 gap-3">
-			<input type="text" data-contact="firstName" placeholder="First name" class="rounded-md border border-ink/20 px-3 py-2 text-sm bg-canvas" />
-			<input type="text" data-contact="lastName" placeholder="Last name" class="rounded-md border border-ink/20 px-3 py-2 text-sm bg-canvas" />
-			<input type="email" data-contact="email" placeholder="Work email" class="rounded-md border border-ink/20 px-3 py-2 text-sm bg-canvas" required />
-			<input type="text" data-contact="company" placeholder="Company" class="rounded-md border border-ink/20 px-3 py-2 text-sm bg-canvas" />
+			<input type="text" data-contact="firstName" placeholder="First name" class="rounded-md border border-rule px-3 py-2 text-sm bg-surface" />
+			<input type="text" data-contact="lastName" placeholder="Last name" class="rounded-md border border-rule px-3 py-2 text-sm bg-surface" />
+			<input type="email" data-contact="email" placeholder="Work email" class="rounded-md border border-rule px-3 py-2 text-sm bg-surface" required />
+			<input type="text" data-contact="company" placeholder="Company" class="rounded-md border border-rule px-3 py-2 text-sm bg-surface" />
 		</div>
 		<button type="button" data-tool-submit class="mt-4 px-5 py-2.5 rounded-md bg-accent-primary text-canvas font-medium text-sm transition-all hover:opacity-90">
 			Email me the result

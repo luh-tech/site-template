@@ -23,6 +23,11 @@ export interface Props {
 	/** Optional: supplies og:site_name and theme-color. */
 	brand?: LoadedBrand;
 	/**
+	 * 0.25.0: the ground record, for a brand that carries no color.dark -- the same file the site passes to
+	 * luhtech-tokens --ground. Supplies theme-color; a brand with its own color.dark needs none.
+	 */
+	ground?: LoadedBrand;
+	/**
 	 * Opt-in (0.23.3), for a site whose astro.config enables security.csp: registers every animated
 	 * venture mark's inline <style> hash with the page's policy before the policy meta renders
 	 * (VentureMark itself renders too late to). Off by default, so a site without a policy never
@@ -30,7 +35,7 @@ export interface Props {
 	 */
 	cspMarkHashes?: boolean;
 }
-const { site, page, brand, cspMarkHashes = false } = Astro.props as Props;
+const { site, page, brand, ground, cspMarkHashes = false } = Astro.props as Props;
 
 if (cspMarkHashes) {
 	const csp = Astro.csp;
@@ -50,6 +55,7 @@ const head = buildSeoHead({
 	site: Astro.site,
 	pathname: Astro.url.pathname,
 	brand,
+	ground,
 	publicFiles,
 	// content/site 1.5.0 (d-2026-10-19-sr-site-devices): installable adds the web-app meta.
 	devices: site.devices as SiteDevices | undefined,
@@ -117,7 +123,7 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 		<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-accent-primary focus:text-canvas focus:rounded-md">
 			Skip to content
 		</a>
-		<header class="bg-ink text-canvas">
+		<header class="bg-canvas text-ink border-b border-rule">
 			<nav class="max-w-4xl mx-auto flex items-center justify-between px-6 py-4">
 				<a href="/" class="flex items-center gap-2 font-display font-semibold tracking-tight transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded">
 					<slot name="logo" />
@@ -128,21 +134,21 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 							<li><a href={item.href} class="hover:text-accent-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded">{item.label}</a></li>
 						))}
 					</ul>
-					<!-- The sign-in CTA (when present) stays visible at every
+					{/* The sign-in CTA (when present) stays visible at every
 					     width, mobile included -- it's the one thing worth never
 					     hiding behind the hamburger, matching what was already
 					     true (if unintentionally, since nothing collapsed at
-					     all) on Ectropy's own pre-migration login.astro nav. -->
+					     all) on Ectropy's own pre-migration login.astro nav. */}
 					{ctaItem && (
 						<a
 							href={ctaItem.href}
-							class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-canvas/30 hover:border-canvas/60 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-secondary focus-visible:rounded text-sm"
+							class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-rule hover:border-muted transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-secondary focus-visible:rounded text-sm"
 						>
 							<Icon name="lock" class="w-3.5 h-3.5" />
 							{ctaItem.label}
 						</a>
 					)}
-					<!-- Mobile nav trigger -- below md (768px, same breakpoint
+					{/* Mobile nav trigger -- below md (768px, same breakpoint
 					     every other responsive class in this file/the wider
 					     LuhTech dashboard already uses). The nav's own natural
 					     width (a typical 7-8 item venture nav, ~585-590px)
@@ -151,14 +157,14 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 					     layout width on mobile (confirmed live via screenshot
 					     on ectropy.ai, 2026-09-14) -- not a per-page bug, a
 					     per-nav one, hence the fix living here once rather
-					     than on every page. -->
+					     than on every page. */}
 					<button
 						type="button"
 						id="nav-toggle"
 						aria-expanded="false"
 						aria-controls="mobile-nav-panel"
 						aria-label="Open navigation"
-						class="md:hidden flex items-center justify-center w-9 h-9 rounded-md hover:bg-canvas/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary"
+						class="md:hidden flex items-center justify-center w-9 h-9 rounded-md hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary"
 					>
 						<svg id="nav-icon-open" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
 						<svg id="nav-icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="6" y1="18" x2="18" y2="6"></line></svg>
@@ -174,11 +180,11 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 		<main id="main-content" class="flex-1 max-w-4xl mx-auto w-full px-6 py-16">
 			<slot />
 		</main>
-		<footer class="bg-ink text-canvas">
-			<div class="max-w-4xl mx-auto px-6 py-8 text-sm text-canvas/60 flex items-center justify-between flex-wrap gap-3">
+		<footer class="bg-canvas text-ink border-t border-rule">
+			<div class="max-w-4xl mx-auto px-6 py-8 text-sm text-muted flex items-center justify-between flex-wrap gap-3">
 				{!footer.parentHref && <span>{footer.legalLine}</span>}
 				{footer.parentHref && (
-					<a href={footer.parentHref} class="hover:text-canvas/90 transition-colors">{footer.legalLine}</a>
+					<a href={footer.parentHref} class="hover:text-ink transition-colors">{footer.legalLine}</a>
 				)}
 			</div>
 		</footer>

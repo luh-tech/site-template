@@ -1,0 +1,21 @@
+---
+// One member of the site's mark set, by markId (0.25.0, d-2026-12-04-lb-site-ground-and-marks OUT-3).
+//
+// The bytes are the asset-bank record's, verified by bin/luhtech-sync-mark-set.mjs and re-hashed at build
+// (src/lib/markSet.ts), and inlined unaltered, as VentureMark inlines an animated mark: no recolour, no
+// redrawn stroke, the drawing's own viewBox (asset-bank usage.prohibitedUses). The wrapper sizes the drawing
+// as a whole, at its own aspect, through its class. The sync tool refuses a mark carrying a <style>, a
+// <script>, a style or on* attribute, so a mark adds nothing a site's content-security policy must allow.
+// An unknown markId fails the build; it does not render nothing.
+import { markFor } from '../lib/markSet';
+
+export interface Props {
+	markId: string;
+	class?: string;
+	/** The accessible name; the member's line when not given. */
+	label?: string;
+}
+const { markId, class: className = 'h-8 w-8', label } = Astro.props;
+const mark = markFor(markId);
+---
+<span class={`inline-block [&>svg]:block [&>svg]:h-full [&>svg]:w-full ${className}`} role="img" aria-label={label ?? mark.line} data-mark={markId} set:html={mark.markup} />

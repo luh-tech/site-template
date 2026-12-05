@@ -1,0 +1,203 @@
+{
+  "$schema": "https://schemas.luh.tech/portfolio/mark-set.schema.json",
+  "$id": "urn:luhtech:luhtech-business:mark-set:luhtech-marks",
+  "version": "1.0.0",
+  "instanceKind": "real",
+  "title": "LuhTech marks",
+  "brandId": "luhtech-business",
+  "pinnedAt": "01152df816764e2c908ff6b5368726e729b187ac",
+  "grammar": {
+    "viewBox": "0 0 64 64",
+    "stroke": "Line marks of 2.8 user units, drawn for a dark ground on a transparent background; a few detail strokes run from 2 to 4.8.",
+    "palette": [
+      "#/color/dark/ink",
+      "#/color/dark/accent",
+      "#/color/chart/accent/fill",
+      "#/color/dark/canvas"
+    ],
+    "rules": [
+      "Ink carries the form; the accent marks the one part that matters.",
+      "The payment mark alone uses the chart accent fill.",
+      "A redraw, a new mark or a changed line is a new version of this set and a new asset-bank record, never an edit."
+    ]
+  },
+  "members": [
+    {
+      "markId": "exchange-governance-gsx",
+      "assetId": "mark-exchange-governance-gsx",
+      "represents": {
+        "exchange": "GSx"
+      },
+      "line": "Governance Service Exchange (GSx): a governance exchange; its function in the loop is govern.",
+      "status": "draft"
+    },
+    {
+      "markId": "exchange-coordination-csx",
+      "assetId": "mark-exchange-coordination-csx",
+      "represents": {
+        "exchange": "CSx"
+      },
+      "line": "Coordination Service Exchange (CSx): a governance exchange; its function in the loop is plan.",
+      "status": "draft"
+    },
+    {
+      "markId": "exchange-payment-psx",
+      "assetId": "mark-exchange-payment-psx",
+      "represents": {
+        "exchange": "PSx"
+      },
+      "line": "Payment Service Exchange (PSx): a governance exchange; its function in the loop is settle.",
+      "status": "draft"
+    },
+    {
+      "markId": "exchange-human-hsx",
+      "assetId": "mark-exchange-human-hsx",
+      "represents": {
+        "exchange": "HSx"
+      },
+      "line": "Human Service Exchange (HSx): a smart-resource exchange; its function in the loop is do.",
+      "status": "draft"
+    },
+    {
+      "markId": "exchange-robot-rsx",
+      "assetId": "mark-exchange-robot-rsx",
+      "represents": {
+        "exchange": "RSx"
+      },
+      "line": "Robot Service Exchange (RSx): a smart-resource exchange; its function in the loop is do.",
+      "status": "draft"
+    },
+    {
+      "markId": "exchange-agent-asx",
+      "assetId": "mark-exchange-agent-asx",
+      "represents": {
+        "exchange": "ASx"
+      },
+      "line": "Agent Service Exchange (ASx): a smart-resource exchange; its function in the loop is do.",
+      "status": "draft"
+    },
+    {
+      "markId": "exchange-equipment-esx",
+      "assetId": "mark-exchange-equipment-esx",
+      "represents": {
+        "exchange": "ESx"
+      },
+      "line": "Equipment Service Exchange (ESx): a reporting-resource exchange; its function in the loop is do.",
+      "status": "draft"
+    },
+    {
+      "markId": "exchange-material-msx",
+      "assetId": "mark-exchange-material-msx",
+      "represents": {
+        "exchange": "MSx"
+      },
+      "line": "Material Service Exchange (MSx): a reporting-resource exchange; its function in the loop is do.",
+      "status": "draft"
+    },
+    {
+      "markId": "exchange-inspection-isx",
+      "assetId": "mark-exchange-inspection-isx",
+      "represents": {
+        "exchange": "ISx"
+      },
+      "line": "Inspection Service Exchange (ISx): a reporting-resource exchange; its function in the loop is verify.",
+      "status": "draft"
+    },
+    {
+      "markId": "measure-handoffs",
+      "assetId": "mark-measure-handoffs",
+      "represents": {
+        "lane": "handoffs"
+      },
+      "line": "Handoffs: one of the six lanes of the measures matrix, read against the SNx loop and keyed on the voxel.",
+      "status": "draft"
+    },
+    {
+      "markId": "measure-response",
+      "assetId": "mark-measure-response",
+      "represents": {
+        "lane": "response"
+      },
+      "line": "Response: one of the six lanes of the measures matrix, read against the SNx loop and keyed on the voxel.",
+      "status": "draft"
+    },
+    {
+      "markId": "measure-change",
+      "assetId": "mark-measure-change",
+      "represents": {
+        "lane": "change"
+      },
+      "line": "Change: one of the six lanes of the measures matrix, read against the SNx loop and keyed on the voxel.",
+      "status": "draft"
+    },
+    {
+      "markId": "measure-rework",
+      "assetId": "mark-measure-rework",
+      "represents": {
+        "lane": "rework"
+      },
+      "line": "Rework: one of the six lanes of the measures matrix, read against the SNx loop and keyed on the voxel.",
+      "status": "draft"
+    },
+    {
+      "markId": "measure-rate",
+      "assetId": "mark-measure-rate",
+      "represents": {
+        "lane": "rate"
+      },
+      "line": "Rate: one of the six lanes of the measures matrix, read against the SNx loop and keyed on the voxel.",
+      "status": "draft"
+    },
+    {
+      "markId": "measure-sequence",
+      "assetId": "mark-measure-sequence",
+      "represents": {
+        "lane": "sequence"
+      },
+      "line": "Sequence: one of the six lanes of the measures matrix, read against the SNx loop and keyed on the voxel.",
+      "status": "draft"
+    },
+    {
+      "markId": "coordination-wagon",
+      "assetId": "mark-coordination-wagon",
+      "represents": {
+        "schema": "schemas/csx/takt-wagon.schema.json"
+      },
+      "line": "A takt wagon: one trade's work packet, moving through takt zones like a train car.",
+      "status": "draft"
+    },
+    {
+      "markId": "coordination-zone",
+      "assetId": "mark-coordination-zone",
+      "represents": {
+        "schema": "schemas/csx/takt-zone.schema.json"
+      },
+      "line": "A takt zone: the place a wagon works in for one takt.",
+      "status": "draft"
+    },
+    {
+      "markId": "record-snip",
+      "assetId": "mark-record-snip",
+      "represents": {
+        "schema": "schemas/field/box-snip.schema.json"
+      },
+      "line": "A snip: an improvement suggested from the field, attached to a voxel.",
+      "status": "draft"
+    },
+    {
+      "markId": "foundation-voxel-box",
+      "assetId": "mark-foundation-voxel-box",
+      "represents": {
+        "openStandard": "voxel/voxel-v3.schema.json"
+      },
+      "line": "BOX, the voxel: one cell of the building, holding its BIM, BOM and voxel data; the foundation the nine exchanges stand on.",
+      "status": "draft"
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-12-05T01:24:26Z",
+    "lastUpdated": "2026-12-05T01:24:26Z",
+    "author": "lb-cli-mbp",
+    "sourceOfTruth": "LuhTech-Business content/assets/marks/asset-bank.marks.json, published by Ectropy-Business asset-bank-publish run 47448119444"
+  }
+}

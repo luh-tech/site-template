@@ -1,0 +1,406 @@
+{
+  "$schema": "https://schemas.luh.tech/portfolio/brand-identity.schema.json",
+  "brandId": "desconops",
+  "entityType": "standard",
+  "stewardBrandId": "luhtech-business",
+  "identity": {
+    "name": "DesConOps",
+    "etymology": "Design, Construct, Operate: the three loops a building passes through, run as one production system, named the way software named DevOps.",
+    "tagline": "Design, construct and operate as one production system.",
+    "oneLiner": "An open production standard for buildings: three loops, two releases, twelve steps under one contract, four metrics.",
+    "pronunciation": "dess-con-ops"
+  },
+  "color": {
+    "hueStop": 242,
+    "foundation": {
+      "ink": {
+        "oklch": "oklch(16% 0.000 0)",
+        "hex": "#0D0D0D"
+      },
+      "canvas": {
+        "oklch": "oklch(97% 0.007 107)",
+        "hex": "#F5F5F0"
+      }
+    },
+    "accent": {
+      "primary": {
+        "oklch": "oklch(62% 0.188 260)",
+        "hex": "#3B81F5"
+      },
+      "secondary": {
+        "oklch": "oklch(72% 0.143 67)",
+        "hex": "#E0912F"
+      },
+      "scale": {
+        "band_900": {
+          "oklch": "oklch(21% 0.040 266)",
+          "hex": "#10182B"
+        },
+        "band_800": {
+          "oklch": "oklch(26% 0.052 266)",
+          "hex": "#18233D"
+        },
+        "band_700": {
+          "oklch": "oklch(34% 0.058 266)",
+          "hex": "#2A3756"
+        },
+        "bandink_200": {
+          "oklch": "oklch(86% 0.029 266)",
+          "hex": "#C9D2E6"
+        },
+        "blue_700": {
+          "oklch": "oklch(52% 0.195 261)",
+          "hex": "#1D5FD6"
+        },
+        "blue_500": {
+          "oklch": "oklch(62% 0.188 260)",
+          "hex": "#3B81F5"
+        },
+        "blue_300": {
+          "oklch": "oklch(74% 0.124 262)",
+          "hex": "#7FA9F8"
+        },
+        "orange_700": {
+          "oklch": "oklch(55% 0.127 58)",
+          "hex": "#A65A0A"
+        },
+        "orange_500": {
+          "oklch": "oklch(72% 0.143 67)",
+          "hex": "#E0912F"
+        },
+        "ink_700": {
+          "oklch": "oklch(32% 0.000 0)",
+          "hex": "#333333"
+        },
+        "muted_500": {
+          "oklch": "oklch(50% 0.034 266)",
+          "hex": "#5B6478"
+        },
+        "rule_200": {
+          "oklch": "oklch(89% 0.012 117)",
+          "hex": "#D9DBD2"
+        },
+        "panel_100": {
+          "oklch": "oklch(96% 0.007 107)",
+          "hex": "#F3F3EE"
+        },
+        "raised_050": {
+          "oklch": "oklch(100% 0.000 0)",
+          "hex": "#FFFFFF"
+        }
+      }
+    },
+    "onDark": {
+      "foreground": {
+        "oklch": "oklch(97% 0.007 107)",
+        "hex": "#F5F5F0"
+      },
+      "background": {
+        "oklch": "oklch(21% 0.040 266)",
+        "hex": "#10182B"
+      },
+      "contrastRatio": 16.17
+    },
+    "onLight": {
+      "foreground": {
+        "oklch": "oklch(16% 0.000 0)",
+        "hex": "#0D0D0D"
+      },
+      "background": {
+        "oklch": "oklch(97% 0.007 107)",
+        "hex": "#F5F5F0"
+      },
+      "contrastRatio": 17.77
+    },
+    "chart": {
+      "surfaces": {
+        "light": {
+          "surface": {
+            "oklch": "oklch(97% 0.007 107)",
+            "hex": "#F5F5F0"
+          },
+          "ink": {
+            "oklch": "oklch(16% 0.000 0)",
+            "hex": "#0D0D0D"
+          }
+        },
+        "dark": {
+          "surface": {
+            "oklch": "oklch(21% 0.040 266)",
+            "hex": "#10182B"
+          },
+          "ink": {
+            "oklch": "oklch(97% 0.007 107)",
+            "hex": "#F5F5F0"
+          }
+        }
+      },
+      "planGhost": {
+        "fill": {
+          "oklch": "oklch(80% 0.016 266)",
+          "hex": "#B9BEC9"
+        },
+        "line": {
+          "oklch": "oklch(64% 0.017 270)",
+          "hex": "#888C97"
+        }
+      },
+      "accent": {
+        "fill": {
+          "oklch": "oklch(72% 0.143 67)",
+          "hex": "#E0912F"
+        },
+        "line": {
+          "oklch": "oklch(55% 0.127 58)",
+          "hex": "#A65A0A"
+        }
+      },
+      "changeUp": {
+        "fill": {
+          "oklch": "oklch(62% 0.188 260)",
+          "hex": "#3B81F5"
+        },
+        "line": {
+          "oklch": "oklch(52% 0.195 261)",
+          "hex": "#1D5FD6"
+        }
+      },
+      "changeDown": {
+        "fill": {
+          "oklch": "oklch(60% 0.182 25)",
+          "hex": "#D64545"
+        },
+        "line": {
+          "oklch": "oklch(60% 0.182 25)",
+          "hex": "#D64545"
+        }
+      },
+      "axis": {
+        "oklch": "oklch(50% 0.034 266)",
+        "hex": "#5B6478"
+      },
+      "grid": {
+        "oklch": "oklch(89% 0.012 117)",
+        "hex": "#D9DBD2"
+      }
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Sora",
+      "weightRange": [
+        "Light",
+        "Regular",
+        "SemiBold"
+      ],
+      "license": "Google Fonts (OFL)"
+    },
+    "body": {
+      "family": "Inter",
+      "weightRange": [
+        "Regular",
+        "Medium",
+        "SemiBold"
+      ],
+      "license": "Google Fonts (OFL)"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weightRange": [
+        "Regular",
+        "Medium"
+      ],
+      "license": "Google Fonts (OFL)"
+    },
+    "figure": {
+      "title": "display",
+      "label": "body",
+      "stamp": "mono"
+    }
+  },
+  "logo": {
+    "requiredVariants": {},
+    "rules": {
+      "clearSpace": "1x the cap height of the wordmark on all sides",
+      "minSize": "24px digital, 0.5in print",
+      "prohibitedUses": [
+        "no mark exists yet: nothing is placed as a mark until the banked variants fill requiredVariants",
+        "the rule device is five blue bars with four orange crosses between them; never fewer crosses, never a third colour, never drawn as a dashed line",
+        "the name is one word in Sora SemiBold with capital D, C and O; never spaced, hyphenated, lower-cased or set in another face",
+        "never locked up with a product name or a vendor mark as if the standard endorsed it"
+      ]
+    }
+  },
+  "iconSet": {
+    "iconSetId": "gtm-surface-line-icons-v1"
+  },
+  "voice": {
+    "register": "Direct, published, measured at the gate. A step is named by what crosses it and who holds the gate; a number carries its source and its method or it does not appear; a statement about adoption is a figure with public provenance, never a claim. Other standards are named by their identifiers and credited to their bodies; no vendor is named in a failure frame. The standard is a shape any tool can take: it is never a tool, a platform or a product.",
+    "lexicon": {
+      "preferred": [
+        "production system",
+        "one record",
+        "keyed input",
+        "published requirement",
+        "gate",
+        "record with provenance",
+        "verified change",
+        "open at the interface",
+        "measured at the gate",
+        "steward"
+      ],
+      "spellings": [
+        {
+          "term": "DesConOps",
+          "variants": [
+            "Desconops",
+            "DesconOps",
+            "Des-Con-Ops",
+            "DesCon Ops",
+            "DESCONOPS"
+          ]
+        },
+        {
+          "term": "IFC"
+        },
+        {
+          "term": "IDS"
+        },
+        {
+          "term": "BCF"
+        },
+        {
+          "term": "ETIM"
+        },
+        {
+          "term": "bSDD",
+          "variants": [
+            "BSDD",
+            "Bsdd"
+          ]
+        },
+        {
+          "term": "COBie",
+          "variants": [
+            "Cobie",
+            "COBIE"
+          ]
+        },
+        {
+          "term": "openBIM",
+          "variants": [
+            "OpenBIM",
+            "Open BIM",
+            "OPENBIM"
+          ]
+        },
+        {
+          "term": "buildingSMART",
+          "variants": [
+            "BuildingSmart",
+            "Building SMART",
+            "BuildingSMART",
+            "buildingSmart"
+          ]
+        }
+      ],
+      "glosses": [
+        {
+          "term": "IDS",
+          "gloss": "Information Delivery Specification"
+        },
+        {
+          "term": "COBie",
+          "gloss": "Construction Operations Building information exchange"
+        },
+        {
+          "term": "bSDD",
+          "gloss": "buildingSMART Data Dictionary"
+        },
+        {
+          "term": "BCF",
+          "gloss": "BIM Collaboration Format"
+        },
+        {
+          "term": "ETIM",
+          "gloss": "the open product classification model"
+        },
+        {
+          "term": "DORA",
+          "gloss": "software's delivery research program"
+        }
+      ],
+      "prohibitedPatterns": [
+        {
+          "id": "vendor-failure-frame",
+          "pattern": "\\b(Procore|Autodesk|Trimble|Bentley|Nemetschek)\\b[^.!?]*\\b(fail\\w*|broken|gaps?|replac\\w*)\\b|\\b(fail\\w*|broken|gaps?|replac\\w*)\\b[^.!?]*\\b(Procore|Autodesk|Trimble|Bentley|Nemetschek)\\b",
+          "message": "A vendor named in a failure frame. Name the handoff and the data gap, not the vendor."
+        },
+        {
+          "id": "endorsement-claim",
+          "pattern": "\\b(endorsed|approved|accredited|certified)\\s+by\\s+DesConOps\\b|\\bDesConOps[- ](certified|approved|accredited)\\b",
+          "message": "The standard endorses and certifies no product. Say what the product implements: which steps, which gates, which records."
+        },
+        {
+          "id": "adoption-claim",
+          "pattern": "\\b(adopted|used|trusted)\\s+by\\s+(hundreds|thousands|leading|major|the industry)\\b",
+          "message": "Adoption is a figure with public provenance, never a claim."
+        }
+      ],
+      "prohibited": [
+        "blockchain",
+        "DAO",
+        "smart contract",
+        "governance token",
+        "XaaS",
+        "proprietary standard",
+        "our standard",
+        "our platform",
+        "our product",
+        {
+          "term": "certified",
+          "surfaces": [
+            "page",
+            "article",
+            "deck",
+            "social"
+          ]
+        },
+        {
+          "term": "pilot",
+          "surfaces": [
+            "page",
+            "article",
+            "social"
+          ]
+        },
+        {
+          "term": "disrupt",
+          "surfaces": [
+            "page",
+            "article",
+            "deck",
+            "social"
+          ]
+        },
+        {
+          "term": "revolutionary",
+          "surfaces": [
+            "page",
+            "article",
+            "deck",
+            "social"
+          ]
+        }
+      ]
+    }
+  },
+  "meta": {
+    "createdAt": "2026-11-02T00:00:00Z",
+    "createdBy": "d-2026-11-02-sr-desconops-home",
+    "updatedAt": "2026-11-02T00:00:00Z",
+    "updatedBy": "d-2026-11-02-sr-desconops-home (first record: the paper's production stylesheet tokens, fonts from the PDF, voice from the paper)",
+    "version": 1,
+    "instanceKind": "real"
+  }
+}

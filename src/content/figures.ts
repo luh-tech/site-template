@@ -11,7 +11,7 @@ import { join } from 'node:path';
 export interface FigureConfig {
   /** figureId -> figure record */
   records: Record<string, any>;
-  /** a @luhtech/figures Theme, from buildTheme(brand) */
+  /** a @luhtech/figures Theme, from buildTheme(brand, families, cells, 'dark') -- dark only (0.25.0) */
   theme: any;
 }
 
@@ -29,7 +29,18 @@ export function loadFigures(dir: string): Record<string, any> {
   return out;
 }
 
+/**
+ * 0.25.0 (d-2026-12-04-lb-site-ground-and-marks OUT-2): every site stands on the dark ground, so Diagram.astro
+ * draws figures in the theme built with mode 'dark' -- the brand's color.chart.surfaces.dark. A theme built in
+ * any other mode is refused here, at build, rather than drawn as a light panel on the ground.
+ */
 export function configureFigures(c: FigureConfig): void {
+  if (c.theme?.mode !== 'dark') {
+    throw new Error(
+      `configureFigures: the figure theme for ${c.theme?.brandId ?? 'this site'} is mode ${JSON.stringify(c.theme?.mode)}; ` +
+        "build it with buildTheme(brand, families, cells, 'dark') -- the sites are dark only",
+    );
+  }
   config = c;
 }
 

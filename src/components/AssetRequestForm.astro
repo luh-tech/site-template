@@ -18,7 +18,7 @@ export interface Props {
 }
 const { assetRequest, leadCapture } = Astro.props;
 const minSubmitMs = leadCapture.minSubmitMs ?? 2000;
-const field = 'w-full px-3 py-2 rounded-md border border-ink/20 bg-canvas text-ink';
+const field = 'w-full px-3 py-2 rounded-md border border-rule bg-surface text-ink';
 ---
 <form
 	class="asset-request-form max-w-md space-y-4 text-left"

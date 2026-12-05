@@ -1,0 +1,718 @@
+[
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:deck-react",
+    "renderId": "deck-react",
+    "sourceKind": "deck",
+    "channel": "react",
+    "fields": [
+      {
+        "field": "title",
+        "required": true,
+        "maxWords": 15,
+        "maxLines": 2,
+        "exemptLayouts": [
+          "cover",
+          "close"
+        ]
+      },
+      {
+        "field": "eyebrow",
+        "required": false
+      },
+      {
+        "field": "subtitle",
+        "required": false
+      },
+      {
+        "field": "meta",
+        "required": false
+      },
+      {
+        "field": "body",
+        "required": false
+      },
+      {
+        "field": "stats",
+        "required": false
+      },
+      {
+        "field": "cards",
+        "required": false
+      },
+      {
+        "field": "cards[].title",
+        "required": false
+      },
+      {
+        "field": "panels",
+        "required": false
+      },
+      {
+        "field": "panels[].title",
+        "required": false
+      },
+      {
+        "field": "panels[].items[]",
+        "required": false
+      },
+      {
+        "field": "panel",
+        "required": false
+      },
+      {
+        "field": "table",
+        "required": false
+      },
+      {
+        "field": "flowBand",
+        "required": false
+      },
+      {
+        "field": "formula",
+        "required": false
+      },
+      {
+        "field": "formulaBand",
+        "required": false
+      },
+      {
+        "field": "timeline",
+        "required": false
+      },
+      {
+        "field": "barChart",
+        "required": false
+      },
+      {
+        "field": "hubSpoke",
+        "required": false
+      },
+      {
+        "field": "callouts",
+        "required": false
+      },
+      {
+        "field": "swimlanes",
+        "required": false
+      },
+      {
+        "field": "people",
+        "required": false
+      },
+      {
+        "field": "stageRule",
+        "required": false
+      },
+      {
+        "field": "points",
+        "required": false
+      },
+      {
+        "field": "fields",
+        "required": false
+      },
+      {
+        "field": "hero",
+        "required": false
+      },
+      {
+        "field": "aside",
+        "required": false
+      },
+      {
+        "field": "media",
+        "required": false
+      },
+      {
+        "field": "diagram",
+        "required": false
+      },
+      {
+        "field": "figure",
+        "required": false
+      },
+      {
+        "field": "footnote",
+        "required": false
+      }
+    ],
+    "linkPolicy": "none",
+    "claimPolicy": "built-allowed",
+    "meta": {
+      "createdAt": "2026-08-29T00:00:00Z",
+      "lastUpdated": "2026-12-05T02:49:22Z",
+      "note": "The fields a deck-visual 1.11.0 slide renders on invest.luh.tech and slides.luh.tech, by deck-visual's own names (d-2026-11-30-sr-deck-channel-render-on-deck-visual). Every field's structural limit is deck-visual's own (maxLength/maxItems) and is not restated; the only tighter limit is the slide title's.",
+      "titleLimit": {
+        "maxWords": 15,
+        "maxLines": 2,
+        "exemptLayouts": [
+          "cover",
+          "close"
+        ],
+        "evidence": "business-tools' 15 deck records, 154 slides, read 2026-11-30: title median 7 words (38.5 characters), p90 12 words (70), longest 30 words (159); five titles over 15 words. Industry guidance: at most about 15 words and two lines, no character limit.",
+        "sources": [
+          "https://deckary.com/blog/consulting-slide-standards",
+          "https://slideworks.io/resources/how-to-write-action-titles-like-mckinsey"
+        ],
+        "ruling": "L4 2026-11-30, 'approve 1-10 as recommended': opening and closing slides may run longer, every other slide is held to 15 words or 2 lines -- opening is the cover layout, closing the close layout (the first slide of 14 of 15 decks is cover; the last of 13 is close-layout). L4 2026-11-30, 'approve the titles': the three titles over the limit on non-exempt slides (luhtech-investor slide 6, luhtech-investor-appendix slides 3 and 5) are reworded in business-tools; the two on close slides (ectropy slide 8, luhtech-investor slide 14) are exempt."
+      },
+      "boardLayout": {
+        "layout": "board",
+        "source": "d-2026-12-04-sr-deck-board-layout OUT-2; L4 2026-12-04 14:43: \"word budget is not clear but use some normalize caonical rules\"; the build proceeds on this rule unless he objects.",
+        "fit": "The diagram fills the frame's content area at its own aspect, 1776 x 930 at 1x (the slide assets are 3552 x 1860, 2x), scaled uniformly; an asset whose aspect differs from 1776:930 by more than aspectTolerance is refused, never stretched or cropped.",
+        "aspectTolerance": 0.01,
+        "wordBudget": "budget(board) = floor(contentBudget / minTextScale^2): words per legible area held constant, from the content-slide budget the deck gates already hold (business-tools deck_gates.py CONTENT_BUDGET), where minTextScale is the board's smallest type over the deck body type (deck-visual boardDiagram.minTextScale). A board stating no minTextScale is held to contentBudget. The words counted are diagram.text; the deck total counts them as any slide's.",
+        "contentBudget": 90,
+        "legibilityFloor": {
+          "minTextScale": 0.5714,
+          "basis": "The house deck's smallest type (16 on the 1920 x 1080 stage; the frame's footer is 18) over the deck body type (28 on the same stage, the body paragraph size the house layouts use most), both read from business-tools packages/luhtech-ui deck/visual: 16/28 stated to four places, rounded down (0.5714), so a board whose smallest type is exactly 16 -- stated the same way -- meets the floor. A board whose minTextScale is below it is refused, whatever its word count. (Corrected 2026-12-04: the first statement, 0.572, rounded up, refused a board at exactly 16.)"
+        },
+        "appliesTo": "every deck record by its slides' layout, whether or not it names a budgeted template",
+        "minTextScaleStated": "minTextScale is the measured ratio stated to four places, rounded down, as the floor is."
+      }
+    }
+  },
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:deck-pdf",
+    "renderId": "deck-pdf",
+    "sourceKind": "deck",
+    "channel": "pdf",
+    "fields": [
+      {
+        "field": "title",
+        "required": true,
+        "maxWords": 15,
+        "maxLines": 2,
+        "exemptLayouts": [
+          "cover",
+          "close"
+        ]
+      },
+      {
+        "field": "eyebrow",
+        "required": false
+      },
+      {
+        "field": "subtitle",
+        "required": false
+      },
+      {
+        "field": "meta",
+        "required": false
+      },
+      {
+        "field": "body",
+        "required": false
+      },
+      {
+        "field": "stats",
+        "required": false
+      },
+      {
+        "field": "cards",
+        "required": false
+      },
+      {
+        "field": "cards[].title",
+        "required": false
+      },
+      {
+        "field": "panels",
+        "required": false
+      },
+      {
+        "field": "panels[].title",
+        "required": false
+      },
+      {
+        "field": "panels[].items[]",
+        "required": false
+      },
+      {
+        "field": "panel",
+        "required": false
+      },
+      {
+        "field": "table",
+        "required": false
+      },
+      {
+        "field": "flowBand",
+        "required": false
+      },
+      {
+        "field": "formula",
+        "required": false
+      },
+      {
+        "field": "formulaBand",
+        "required": false
+      },
+      {
+        "field": "timeline",
+        "required": false
+      },
+      {
+        "field": "barChart",
+        "required": false
+      },
+      {
+        "field": "hubSpoke",
+        "required": false
+      },
+      {
+        "field": "callouts",
+        "required": false
+      },
+      {
+        "field": "swimlanes",
+        "required": false
+      },
+      {
+        "field": "people",
+        "required": false
+      },
+      {
+        "field": "stageRule",
+        "required": false
+      },
+      {
+        "field": "points",
+        "required": false
+      },
+      {
+        "field": "fields",
+        "required": false
+      },
+      {
+        "field": "hero",
+        "required": false
+      },
+      {
+        "field": "aside",
+        "required": false
+      },
+      {
+        "field": "media",
+        "required": false
+      },
+      {
+        "field": "diagram",
+        "required": false
+      },
+      {
+        "field": "figure",
+        "required": false
+      },
+      {
+        "field": "footnote",
+        "required": false
+      }
+    ],
+    "linkPolicy": "terminal",
+    "claimPolicy": "built-allowed",
+    "meta": {
+      "createdAt": "2026-11-30T00:00:00Z",
+      "lastUpdated": "2026-12-05T02:49:22Z",
+      "note": "The print PDF of a deck (d-2026-11-30-sr-deck-pdf-channel-render): the deck-react render printed one slide per page, so its fields and limits are deck-react's, the slide title held to 15 words and 2 rendered lines except on the cover and close layouts. Speaker notes are never printed: no field here carries them. The transform is business-tools tools/deck-render/render.mjs, run locally or by the deck-publish workflow (d-2026-11-30-bt-deck-publish), which writes a publish-record with deckRef, destination pdf and transform deck-pdf.",
+      "claimPolicyReason": "built-allowed, as deck-react: the PDF prints the same slides, so a built claim the deck may show on the portal it may show in print; the claim gates on the record hold either way.",
+      "linkPolicyReason": "terminal, as document-pdf: a printed page holds no live link in its body; where a link is given it sits at the end.",
+      "boardLayout": {
+        "layout": "board",
+        "source": "d-2026-12-04-sr-deck-board-layout OUT-2; L4 2026-12-04 14:43: \"word budget is not clear but use some normalize caonical rules\"; the build proceeds on this rule unless he objects.",
+        "fit": "The diagram fills the frame's content area at its own aspect, 1776 x 930 at 1x (the slide assets are 3552 x 1860, 2x), scaled uniformly; an asset whose aspect differs from 1776:930 by more than aspectTolerance is refused, never stretched or cropped.",
+        "aspectTolerance": 0.01,
+        "wordBudget": "budget(board) = floor(contentBudget / minTextScale^2): words per legible area held constant, from the content-slide budget the deck gates already hold (business-tools deck_gates.py CONTENT_BUDGET), where minTextScale is the board's smallest type over the deck body type (deck-visual boardDiagram.minTextScale). A board stating no minTextScale is held to contentBudget. The words counted are diagram.text; the deck total counts them as any slide's.",
+        "contentBudget": 90,
+        "legibilityFloor": {
+          "minTextScale": 0.5714,
+          "basis": "The house deck's smallest type (16 on the 1920 x 1080 stage; the frame's footer is 18) over the deck body type (28 on the same stage, the body paragraph size the house layouts use most), both read from business-tools packages/luhtech-ui deck/visual: 16/28 stated to four places, rounded down (0.5714), so a board whose smallest type is exactly 16 -- stated the same way -- meets the floor. A board whose minTextScale is below it is refused, whatever its word count. (Corrected 2026-12-04: the first statement, 0.572, rounded up, refused a board at exactly 16.)"
+        },
+        "appliesTo": "every deck record by its slides' layout, whether or not it names a budgeted template",
+        "minTextScaleStated": "minTextScale is the measured ratio stated to four places, rounded down, as the floor is."
+      }
+    }
+  },
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:article-page",
+    "renderId": "article-page",
+    "sourceKind": "article",
+    "channel": "page",
+    "fields": [
+      {
+        "field": "title",
+        "required": true,
+        "maxChars": 120
+      },
+      {
+        "field": "lede",
+        "required": true,
+        "maxChars": 650
+      },
+      {
+        "field": "body",
+        "required": true,
+        "blockTypes": [
+          "lede",
+          "section",
+          "pullquote",
+          "figure",
+          "stat",
+          "close"
+        ]
+      },
+      {
+        "field": "capabilityClaims",
+        "required": false
+      }
+    ],
+    "linkPolicy": "inline",
+    "claimPolicy": "built-allowed",
+    "meta": {
+      "createdAt": "2026-08-29T00:00:00Z",
+      "lastUpdated": "2026-09-15T00:00:00Z",
+      "note": "maxChars raised 320 -> 650 (d-2026-09-15-bt-content-v4-manuscript): the v4 rewrite's ledes run 259-579 chars by design, longer scene-setting openers Erik confirmed as the wording to keep, not a length to trim to fit."
+    }
+  },
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:article-linkedin-post",
+    "renderId": "article-linkedin-post",
+    "sourceKind": "article",
+    "channel": "linkedin-post",
+    "fields": [
+      {
+        "field": "lede",
+        "required": true,
+        "maxChars": 1200,
+        "blockTypes": [
+          "lede"
+        ]
+      },
+      {
+        "field": "pullquote",
+        "required": false,
+        "maxChars": 280,
+        "blockTypes": [
+          "pullquote"
+        ]
+      },
+      {
+        "field": "campaignUrl",
+        "required": true,
+        "maxChars": 120
+      }
+    ],
+    "linkPolicy": "terminal",
+    "claimPolicy": "method-only",
+    "meta": {
+      "createdAt": "2026-08-29T00:00:00Z",
+      "lastUpdated": "2026-08-29T00:00:00Z",
+      "note": "Posts API on personal profile. Newsletter and long-form have no creation API and are manual paste."
+    }
+  },
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:page-astro",
+    "renderId": "page-astro",
+    "sourceKind": "page",
+    "channel": "page",
+    "fields": [
+      {
+        "field": "seo.title",
+        "required": true,
+        "maxChars": 70
+      },
+      {
+        "field": "seo.description",
+        "required": true,
+        "maxChars": 160
+      },
+      {
+        "field": "hero.eyebrow",
+        "required": false,
+        "maxChars": 60,
+        "fallback": null
+      },
+      {
+        "field": "hero.heading",
+        "required": true,
+        "maxChars": 120
+      },
+      {
+        "field": "hero.subheading",
+        "required": false,
+        "maxChars": 240,
+        "fallback": null
+      },
+      {
+        "field": "hero.ctas",
+        "required": true,
+        "maxItems": 2
+      },
+      {
+        "field": "sections",
+        "required": true,
+        "maxItems": 9,
+        "blockTypes": [
+          "paragraph",
+          "lede",
+          "pullquote",
+          "list",
+          "definition",
+          "caption",
+          "stat",
+          "close"
+        ]
+      },
+      {
+        "field": "capabilityClaims",
+        "required": false
+      },
+      {
+        "field": "figures",
+        "required": false
+      },
+      {
+        "field": "crossLinks",
+        "required": false
+      },
+      {
+        "field": "leadCapture",
+        "required": true
+      }
+    ],
+    "linkPolicy": "inline",
+    "claimPolicy": "built-allowed",
+    "meta": {
+      "createdAt": "2026-09-06T00:00:00Z",
+      "lastUpdated": "2026-09-08T00:00:00Z",
+      "note": "v1.1.0 fix (d-2026-09-08-sr-article-venture-site-bridge): blockTypes corrected to page.schema.json's real block.blockType enum. The original list (lede/section/pullquote/figure/stat/close) never matched that enum -- 'section' and 'figure' are not, and never were, valid page.schema.json blockTypes ('figure' is always a section-level figures[] entry, never a block); 'stat'/'close' are real as of page.schema.json v1.1.0, added in the same pass that fixed this drift."
+    }
+  },
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:article-venture-site",
+    "renderId": "article-venture-site",
+    "sourceKind": "article",
+    "channel": "page",
+    "fields": [
+      {
+        "field": "title",
+        "required": true,
+        "maxChars": 120
+      },
+      {
+        "field": "body",
+        "required": true,
+        "blockTypes": [
+          "lede",
+          "section",
+          "pullquote",
+          "figure",
+          "stat",
+          "close",
+          "diagram"
+        ]
+      },
+      {
+        "field": "capabilityClaims",
+        "required": false
+      }
+    ],
+    "linkPolicy": "inline",
+    "claimPolicy": "built-allowed",
+    "meta": {
+      "createdAt": "2026-09-08T00:00:00Z",
+      "lastUpdated": "2026-09-14T00:00:00Z",
+      "note": "d-2026-09-08-sr-article-venture-site-bridge: the real 'push to site format' contract -- an approved article's canonical body (its own ::lede/::section/::pullquote/::stat/::close chunk vocabulary, article-pipeline's internal Markdown chunker) transforms into a content/page.schema.json sectionKind='article' instance, then renders on the venture's own site via the same page-astro/@luhtech/site-template path every hand-authored page uses -- real nav, real chrome, real styling, not dash.luh.tech's bare preview HTML. dash.luh.tech/r/<slug> (article-page render, above) stays the editing/review preview surface; this is the separate, distinct display-surface contract. v1.0.1 fix (same day): fields corrected from an earlier draft that wrongly declared page.schema.json-shaped nested fields (seo.title, sections) here -- this render's sourceKind is 'article', so it runs through ArticleTransformer.to_render_dict()'s generic field resolver (article_pipeline/transforms/article.py), which only knows flat article fields (title/body-as-ordered-block-list/capabilityClaims), matching article-page's own shape exactly. The reshape into page.schema.json's nested seo/sections/blocks structure is a distinct, second step downstream of this render, not something the render's own fields describe. blockTypes gained 'diagram' (channel-render.schema.json v0.5.0): an article's ::diagram chunk carries the real page.schema.json diagram object inline as JSON; venture_site.py's chunk mapper (business-tools) reshapes it into a section-level diagrams[] entry plus a positioned blockType=diagram block, closing the gap where the 2 live diagram pages had to be hand-edited after the bridge ran because the bridge had no path for one at all."
+    }
+  },
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:whitepaper-pdf",
+    "renderId": "whitepaper-pdf",
+    "sourceKind": "whitepaper",
+    "channel": "pdf",
+    "fields": [
+      {
+        "field": "title",
+        "required": true,
+        "maxChars": 120
+      },
+      {
+        "field": "subtitle",
+        "required": false,
+        "maxChars": 200
+      },
+      {
+        "field": "edition",
+        "required": true
+      },
+      {
+        "field": "summary",
+        "required": true
+      },
+      {
+        "field": "sections",
+        "required": true
+      },
+      {
+        "field": "figures",
+        "required": false
+      },
+      {
+        "field": "sources",
+        "required": true
+      },
+      {
+        "field": "claims",
+        "required": false
+      }
+    ],
+    "linkPolicy": "terminal",
+    "claimPolicy": "built-allowed",
+    "meta": {
+      "createdAt": "2026-10-01T00:00:00Z",
+      "lastUpdated": "2026-10-01T00:00:00Z",
+      "note": "d-2026-10-01-sr-whitepaper-content-contracts. The paginated PDF the gated download delivers. The transform lands in business-tools (d-2026-10-01-bt-whitepaper-render-and-intent-ci); every outbound link routes through the owned redirect."
+    }
+  },
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:email-template-email",
+    "renderId": "email-template-email",
+    "sourceKind": "email-template",
+    "channel": "email",
+    "fields": [
+      {
+        "field": "subject",
+        "required": true,
+        "maxChars": 120
+      },
+      {
+        "field": "preheader",
+        "required": false,
+        "maxChars": 140
+      },
+      {
+        "field": "bodyBlocks",
+        "required": true
+      },
+      {
+        "field": "footer",
+        "required": true
+      }
+    ],
+    "linkPolicy": "inline",
+    "claimPolicy": "method-only",
+    "meta": {
+      "createdAt": "2026-10-02T19:56:40Z",
+      "lastUpdated": "2026-10-02T19:56:40Z",
+      "note": "The api-gateway email render service (d-2026-10-02-eb-email-render-service) emits HTML and a plain-text twin from a content/email-template instance. method-only: an email states no built capability claim. Links are the template's own variables (paper_link and its #feedback anchor), built by the system that owns them."
+    }
+  },
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:document-pdf",
+    "renderId": "document-pdf",
+    "sourceKind": "document",
+    "channel": "pdf",
+    "fields": [
+      {
+        "field": "title",
+        "required": true,
+        "maxChars": 160
+      },
+      {
+        "field": "subtitle",
+        "required": false,
+        "maxChars": 240
+      },
+      {
+        "field": "documentType",
+        "required": true
+      },
+      {
+        "field": "audience",
+        "required": true
+      },
+      {
+        "field": "meeting",
+        "required": false
+      },
+      {
+        "field": "page",
+        "required": false
+      },
+      {
+        "field": "sections",
+        "required": true
+      },
+      {
+        "field": "claims",
+        "required": false
+      }
+    ],
+    "linkPolicy": "terminal",
+    "claimPolicy": "built-allowed",
+    "meta": {
+      "createdAt": "2026-10-19T00:00:00Z",
+      "lastUpdated": "2026-10-19T00:00:00Z",
+      "note": "d-2026-10-19-sr-document-content-kind. The paginated PDF of a document, in its brand's print frame (brand-identity print), figures drawn by @luhtech/figures and assets from the asset bank. The transform lands in business-tools (d-2026-10-19-bt-document-render)."
+    }
+  },
+  {
+    "$schema": "https://schemas.luh.tech/content/channel-render.schema.json",
+    "$id": "urn:luhtech:luhtech:channel-render:document-google-docs",
+    "renderId": "document-google-docs",
+    "sourceKind": "document",
+    "channel": "google-docs",
+    "fields": [
+      {
+        "field": "title",
+        "required": true,
+        "maxChars": 160
+      },
+      {
+        "field": "subtitle",
+        "required": false,
+        "maxChars": 240
+      },
+      {
+        "field": "documentType",
+        "required": true
+      },
+      {
+        "field": "audience",
+        "required": true
+      },
+      {
+        "field": "meeting",
+        "required": false
+      },
+      {
+        "field": "page",
+        "required": false
+      },
+      {
+        "field": "sections",
+        "required": true
+      },
+      {
+        "field": "claims",
+        "required": false
+      }
+    ],
+    "linkPolicy": "terminal",
+    "claimPolicy": "built-allowed",
+    "meta": {
+      "createdAt": "2026-10-19T00:00:00Z",
+      "lastUpdated": "2026-10-19T00:00:00Z",
+      "note": "d-2026-10-19-sr-document-content-kind. The same rendered document imported into Drive as an editable Google Doc. The record stays the source: a Doc is regenerated from it, and edits are made to the record (d-2026-10-19-bt-document-render)."
+    }
+  }
+]
