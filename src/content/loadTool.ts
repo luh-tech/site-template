@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { typesetRecord } from '../lib/typeset.js';
 
 export interface ToolFieldSpec {
   id: string;
@@ -50,5 +51,5 @@ export async function loadTool(path: string): Promise<LoadedTool> {
   const raw = readFileSync(path, 'utf-8');
   const instance = JSON.parse(raw);
 
-  return instance as LoadedTool;
+  return typesetRecord(instance) as LoadedTool;
 }

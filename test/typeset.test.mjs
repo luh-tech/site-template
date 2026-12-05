@@ -34,3 +34,10 @@ test('the post-build check refuses "--" in reader text, the title or the meta de
   assert.equal(msg(page('A title', 'One -- two, a description long enough to satisfy the seventy character minimum.', '<p>x</p>')).length, 1);
   assert.equal(msg(page('A title', 'A description that is long enough to satisfy the seventy character minimum.', '<p>one -- two</p>')).length, 1);
 });
+
+test('0.26.1: a citation in a field named for a ref is reader text; a bare id in any field is kept', () => {
+  const out = typesetRecord({ figures: [{ provenance: { sourceRef: 'USPTO -- adjustable acoustic panel systems' } }], brandRef: 'urn:luhtech:x--y', label: 'a--b' });
+  assert.equal(out.figures[0].provenance.sourceRef, 'USPTO — adjustable acoustic panel systems');
+  assert.equal(out.brandRef, 'urn:luhtech:x--y');
+  assert.equal(out.label, 'a--b', 'a single token with no space is kept as written');
+});
