@@ -45,7 +45,7 @@ test('buildSeoHead takes site name from the brand and theme colour from the grou
   assert.equal(bare.canonical, null);
 });
 
-const GOOD = `<!doctype html><html lang="en"><head><title>Hilja -- Acoustics that adapt</title>
+const GOOD = `<!doctype html><html lang="en"><head><title>Hilja — Acoustics that adapt</title>
 <meta name="description" content="Intelligent surfaces that tune a room to how it is being used, panel by panel, as the room changes.">
 <link rel="canonical" href="https://hilja.ai/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:image" content="https://example.com/og.png"></head><body><h1>Hilja</h1></body></html>`;
@@ -60,7 +60,7 @@ test('checkHtml errors on missing icon, canonical and og:image -- the live gaps'
 });
 
 test('checkHtml warns (does not error) on long titles, short descriptions and h1 count', () => {
-  const html = GOOD.replace('Hilja -- Acoustics that adapt', 'Q'.repeat(61))
+  const html = GOOD.replace('Hilja — Acoustics that adapt', 'Q'.repeat(61))
     .replace(/content="Intelligent[^"]*"/, 'content="Too short."')
     .replace('<h1>Hilja</h1>', '<h1>a</h1><h1>b</h1>');
   const { errors, warnings } = checkHtml(html);
@@ -111,4 +111,10 @@ test('buildIco writes a valid ICO directory pointing at each PNG', () => {
   assert.deepEqual(ico.subarray(6 + 32 + a.length), b);
   // 256 is encoded as 0
   assert.equal(buildIco([{ size: 256, data: a }]).readUInt8(6), 0);
+});
+
+test('checkHtml errors on a figure drawn as its "Not drawn yet" placeholder (0.26.0)', () => {
+  const html = GOOD.replace('</body>', '<svg><text>Not drawn yet: venture-loops</text></svg></body>');
+  assert.ok(html.includes('Not drawn yet'), 'the fixture carries the placeholder');
+  assert.ok(checkHtml(html).errors.some((e) => e.includes('Not drawn yet')));
 });

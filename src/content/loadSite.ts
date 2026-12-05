@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { typesetRecord } from '../lib/typeset.js';
 
 export interface LoadedSite {
   [key: string]: unknown;
@@ -13,5 +14,5 @@ export async function loadSite(path: string): Promise<LoadedSite> {
   const raw = readFileSync(path, 'utf-8');
   const instance = JSON.parse(raw);
 
-  return instance as LoadedSite;
+  return typesetRecord(instance) as LoadedSite;
 }

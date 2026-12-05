@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { typesetRecord } from '../lib/typeset.js';
 
 export interface PageBlock {
   blockType: string;
@@ -82,5 +83,5 @@ export async function loadPage(path: string): Promise<LoadedPage> {
   const raw = readFileSync(path, 'utf-8');
   const instance = JSON.parse(raw);
 
-  return instance as LoadedPage;
+  return typesetRecord(instance) as LoadedPage;
 }

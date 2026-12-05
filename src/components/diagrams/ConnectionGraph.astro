@@ -52,10 +52,45 @@ const returnEdges = edges.filter((_, i) => backEdges.has(i));
 const columns: Node[][] = Array.from({ length: maxLayer + 1 }, () => []);
 for (const n of nodes) columns[layer.get(n.id) ?? 0].push(n);
 
-const NODE_W = 148;
-const NODE_H = 56;
+// 0.26.0: every text in the graph reads at its drawn size. A node's label (14px) and sub (11px) wrap inside the
+// node, and the node grows to hold the longest of them; edge labels (11px) wrap to the gap between columns and
+// carry a halo in the page colour, so a line under them never runs through the letters. No text is drawn below
+// 11px or under 0.75 of the ink colour. Character widths are estimates (no text measurement at build time).
+const NODE_W = 184;
+const LABEL_PX = 14;
+const SUB_PX = 11;
+const EDGE_PX = 11;
+const LABEL_CH = LABEL_PX * 0.56;
+const SUB_CH = SUB_PX * 0.62;
+const EDGE_CH = EDGE_PX * 0.62;
+function wrap(text: string, maxChars: number): string[] {
+	const lines: string[] = [];
+	let line = '';
+	for (const word of text.split(/\s+/).filter(Boolean)) {
+		const next = line ? `${line} ${word}` : word;
+		if (next.length > maxChars && line) {
+			lines.push(line);
+			line = word;
+		} else line = next;
+	}
+	if (line) lines.push(line);
+	return lines;
+}
+const nodeText = new Map(
+	nodes.map((n) => [
+		n.id,
+		{
+			label: wrap(n.label, Math.floor((NODE_W - 20) / LABEL_CH)),
+			sub: n.sub ? wrap(n.sub, Math.floor((NODE_W - 20) / SUB_CH)) : [],
+		},
+	]),
+);
+const maxLabelLines = Math.max(1, ...Array.from(nodeText.values()).map((t) => t.label.length));
+const maxSubLines = Math.max(0, ...Array.from(nodeText.values()).map((t) => t.sub.length));
+const NODE_H = 20 + maxLabelLines * 18 + (maxSubLines ? 4 + maxSubLines * 14 : 0);
 const ROW_GAP = 28;
 const PAD = 24;
+const EDGE_WRAP = 24;
 // COL_GAP must fit the longest cross-column edge label or the label
 // overlaps both the node it leaves and the node it enters -- found live:
 // "resolve to the cells they occupy" (33 chars) collided with both
@@ -64,7 +99,7 @@ const PAD = 24;
 // text-measurement available at build time); same-column (bow) edges and
 // self-loops don't consume COL_GAP, so only cross-column labels count.
 const longestCrossLabel = Math.max(0, ...crossEdges.filter((e) => e.label).map((e) => e.label!.length));
-const COL_GAP = Math.max(96, longestCrossLabel * 5.4 + 24);
+const COL_GAP = Math.max(112, Math.min(longestCrossLabel, EDGE_WRAP) * EDGE_CH + 32);
 // A node's own label/sub can be wider than NODE_W (centered text overflows
 // evenly on both sides) -- for a node in the first or last column, that
 // overflow can extend past the SVG's own viewBox edge and get clipped by
@@ -74,11 +109,7 @@ const COL_GAP = Math.max(96, longestCrossLabel * 5.4 + 24);
 // leading "RF" off the left edge of the canvas. Same char-width-estimate
 // approach as COL_GAP above: Inter 600 12.5px runs wider per character
 // than JetBrains Mono 9px, so it gets its own (more generous) rate.
-const maxLabelOverflow = Math.max(
-	0,
-	...nodes.map((n) => (n.label.length * 7.3 - NODE_W) / 2),
-	...nodes.map((n) => (n.sub ? (n.sub.length * 5.4 - NODE_W) / 2 : 0)),
-);
+const maxLabelOverflow = 0; // 0.26.0: node text wraps inside the node, so nothing overflows its edge.
 const PAD_X = PAD + Math.ceil(Math.max(0, maxLabelOverflow)) + 8;
 // A self-loop draws its arc above the node and its label above the arc --
 // both need real vertical room, not just PAD, or they render past y=0 and
@@ -109,12 +140,12 @@ columns.forEach((col, ci) => {
 const longestReturnLabel = Math.max(0, ...returnEdges.filter((e) => e.label).map((e) => e.label!.length));
 const width = Math.max(
 	PAD_X * 2 + (maxLayer + 1) * NODE_W + maxLayer * COL_GAP,
-	longestReturnLabel * 5.4 + PAD * 2,
+	longestReturnLabel * EDGE_CH + PAD * 2,
 );
 // Each return edge runs along its own track under the nodes, its label just
 // below the track; reserved only when the graph has one, so every acyclic
 // diagram's canvas stays exactly as tight as before.
-const RETURN_TRACK = 26;
+const RETURN_TRACK = 32;
 const RETURN_ROOM = returnEdges.length > 0 ? returnEdges.length * RETURN_TRACK + 14 : 0;
 const height = topPad + PAD + colHeight + RETURN_ROOM;
 
@@ -183,6 +214,8 @@ const ariaLabel = `Connection graph: ${nodes.length} nodes -- ${nodes.map((n) =>
 	.map((e) => `${nodes.find((n) => n.id === e.from)?.label ?? e.from} to ${nodes.find((n) => n.id === e.to)?.label ?? e.to}${e.label ? ` (${e.label})` : ''}`)
 	.join('; ')}.`;
 ---
+{/* 0.26.0: on a phone the graph keeps its drawn size and scrolls sideways; this says so where it is cut off. */}
+{width > 390 && <p class="md:hidden text-xs text-ink/80 mb-1" aria-hidden="true">Scroll sideways to see the whole graph →</p>}
 <div
 	class="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded"
 	role="region"
@@ -208,25 +241,30 @@ const ariaLabel = `Connection graph: ${nodes.length} nodes -- ${nodes.map((n) =>
 	{drawnCrossEdges.map((e) => (
 		<g class="text-ink/50">
 			<path d={e.path} fill="none" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.4" marker-end={`url(#${markerId})`} />
-			{e.label && (
-				<text
-					x={(e.from.x + NODE_W + e.to.x) / 2}
-					y={(e.from.cy + e.to.cy) / 2 - 5}
-					text-anchor="middle"
-					font-family="JetBrains Mono, monospace"
-					font-size="9"
-					fill="currentColor"
-					fill-opacity="0.65"
-				>{e.label}</text>
-			)}
 		</g>
+	))}
+	{drawnCrossEdges.map((e) => e.label && (
+		<text
+			x={(e.from.x + NODE_W + e.to.x) / 2}
+			y={(e.from.cy + e.to.cy) / 2 - 6 - (wrap(e.label, EDGE_WRAP).length - 1) * 13}
+			text-anchor="middle"
+			font-family="JetBrains Mono, monospace"
+			font-size={EDGE_PX}
+			fill="currentColor"
+			fill-opacity="0.8"
+			stroke="var(--color-canvas)"
+			stroke-width="4"
+			stroke-linejoin="round"
+			paint-order="stroke"
+			class="text-ink"
+		>{wrap(e.label, EDGE_WRAP).map((l, i) => <tspan x={(e.from.x + NODE_W + e.to.x) / 2} dy={i === 0 ? 0 : 13}>{l}</tspan>)}</text>
 	))}
 
 	{drawnReturnEdges.map((e) => (
 		<g class="text-ink/50">
 			<path d={e.path} fill="none" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.4" stroke-dasharray="4 3" marker-end={`url(#${markerId})`} />
 			{e.label && (
-				<text x={e.lx} y={e.ly} text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">{e.label}</text>
+				<text x={e.lx} y={e.ly + 2} text-anchor="middle" font-family="JetBrains Mono, monospace" font-size={EDGE_PX} fill="currentColor" fill-opacity="0.8" class="text-ink">{e.label}</text>
 			)}
 		</g>
 	))}
@@ -235,7 +273,7 @@ const ariaLabel = `Connection graph: ${nodes.length} nodes -- ${nodes.map((n) =>
 		<g class="text-ink/50">
 			<path d={e.path} fill="none" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.4" marker-end={`url(#${markerId})`} />
 			{e.label && (
-				<text x={e.x} y={e.y - 5} text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">{e.label}</text>
+				<text x={e.x} y={e.y - 5} text-anchor="middle" font-family="JetBrains Mono, monospace" font-size={EDGE_PX} fill="currentColor" fill-opacity="0.8" class="text-ink">{e.label}</text>
 			)}
 		</g>
 	))}
@@ -258,25 +296,25 @@ const ariaLabel = `Connection graph: ${nodes.length} nodes -- ${nodes.map((n) =>
 			/>
 			<text
 				x={n.cx}
-				y={n.sub ? n.cy - 5 : n.cy + 4}
+				y={n.y + 10 + 14 + (maxLabelLines - nodeText.get(n.id)!.label.length) * 9}
 				text-anchor="middle"
 				font-family="Inter, sans-serif"
 				font-weight="600"
-				font-size="12.5"
+				font-size={LABEL_PX}
 				fill="currentColor"
 				class="text-ink"
-			>{n.label}</text>
+			>{nodeText.get(n.id)!.label.map((l, i) => <tspan x={n.cx} dy={i === 0 ? 0 : 18}>{l}</tspan>)}</text>
 			{n.sub && (
 				<text
 					x={n.cx}
-					y={n.cy + 13}
+					y={n.y + 10 + maxLabelLines * 18 + 4 + 11}
 					text-anchor="middle"
 					font-family="JetBrains Mono, monospace"
-					font-size="9"
+					font-size={SUB_PX}
 					fill="currentColor"
-					fill-opacity="0.55"
+					fill-opacity="0.8"
 					class="text-ink"
-				>{n.sub}</text>
+				>{nodeText.get(n.id)!.sub.map((l, i) => <tspan x={n.cx} dy={i === 0 ? 0 : 14}>{l}</tspan>)}</text>
 			)}
 		</g>
 	))}

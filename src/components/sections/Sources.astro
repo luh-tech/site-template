@@ -3,18 +3,22 @@
 // each figure's provenance.sourceRef rendered as a full citation.
 import SectionHeading from '../SectionHeading.astro';
 import { figureLabel } from '../../lib/figureLabel';
+import Block from '../Block.astro';
 
 export interface Props { section: any }
 const { section } = Astro.props;
 ---
 <section id={section.sectionId} class="py-8 border-t border-ink/10" data-reveal>
 	<SectionHeading eyebrow={section.eyebrow} heading={section.heading} headingClass="text-xl" class="mb-4" />
-	<ol class="space-y-2 text-sm text-ink/70">
+	{/* 0.26.0: a sources section whose citations are authored as blocks (a list block) renders them; it used to
+	    read only figures and showed its heading over an empty list. */}
+	{section.blocks?.map((b: any) => <Block block={b} class="mb-3 text-sm text-ink/80" />)}
+	{section.figures?.length > 0 && <ol class="space-y-2 text-sm text-ink/70">
 		{section.figures?.map((f: any) => (
 			<li>
 				<strong>{f.value}{figureLabel(f) ? ` ${figureLabel(f)}` : ''}</strong> — {f.provenance.sourceRef}
 				{f.provenance.observedAt && ` (observed ${f.provenance.observedAt})`}
 			</li>
 		))}
-	</ol>
+	</ol>}
 </section>

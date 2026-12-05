@@ -31,6 +31,15 @@ export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand): Loaded
       );
     }
     hero.heading = brand.identity.tagline;
+    // 0.26.0: an authored subheading was written for the authored heading the tagline replaces, so beside the
+    // tagline and the oneLiner it restated or contradicted them (two stacked intro lines on every venture site).
+    // On "/" the hero is the brand's two lines; an authored subheading is dropped with the same build warning.
+    if (hero.subheading) {
+      console.warn(
+        `[site-template] ${pageLabel}: sections[hero].subheading ("${hero.subheading}") ignored on route "/" -- the hero is brand.identity.tagline and oneLiner.`
+      );
+      delete hero.subheading;
+    }
 
     const blocks = [...(hero.blocks ?? [])];
     const ledeIdx = blocks.findIndex((b: any) => b.blockType === 'lede');
@@ -43,7 +52,7 @@ export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand): Loaded
   }
 
   const seo = { ...(bound.seo as { title?: string; description?: string }) };
-  const computedTitle = `${brand.identity.name} -- ${brand.identity.oneLiner}`;
+  const computedTitle = `${brand.identity.name} — ${brand.identity.oneLiner}`;
   if (seo.title && seo.title !== computedTitle) {
     console.warn(
       `[site-template] ${pageLabel}: seo.title ("${seo.title}") overridden on route "/" -- using brand-derived default.`

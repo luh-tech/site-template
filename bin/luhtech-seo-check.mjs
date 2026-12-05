@@ -54,6 +54,16 @@ export function checkHtml(html) {
   if (!hasLinkRel(html, 'icon')) errors.push('missing icon link');
   if (metaContent(html, 'property', 'og:image') === null) errors.push('missing og:image');
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) errors.push('missing <html lang>');
+  // 0.26.0 (L4 2026-12-05 "Real dash yes"): no "--" reaches the reader -- not in visible text, the title or the
+  // meta description. Scripts, styles, code and attributes are not reader text and are left out of the check.
+  const visible = html
+    .replace(/<(script|style|code|pre)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  const dashed = [visible, title ?? '', description ?? ''].find((t) => /\S ?--(?!-) ?\S/.test(t.replace(/<!--|-->/g, ' ')));
+  if (dashed !== undefined) errors.push('a double hyphen "--" reaches reader text, the title or the meta description; write a real dash');
+  // 0.26.0: a figure type the installed @luhtech/figures cannot draw renders a 'Not drawn yet' box; never ship one.
+  if (/Not drawn yet/.test(html)) errors.push('a figure renders its "Not drawn yet" placeholder (the installed @luhtech/figures cannot draw its type)');
   const h1 = (html.match(/<h1\b/gi) ?? []).length;
   if (h1 !== 1) warnings.push(`${h1} <h1> headings (expected 1)`);
   return { errors, warnings };
