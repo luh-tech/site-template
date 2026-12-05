@@ -214,6 +214,8 @@ const ariaLabel = `Connection graph: ${nodes.length} nodes -- ${nodes.map((n) =>
 	.map((e) => `${nodes.find((n) => n.id === e.from)?.label ?? e.from} to ${nodes.find((n) => n.id === e.to)?.label ?? e.to}${e.label ? ` (${e.label})` : ''}`)
 	.join('; ')}.`;
 ---
+{/* 0.26.0: on a phone the graph keeps its drawn size and scrolls sideways; this says so where it is cut off. */}
+{width > 390 && <p class="md:hidden text-xs text-ink/80 mb-1" aria-hidden="true">Scroll sideways to see the whole graph →</p>}
 <div
 	class="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded"
 	role="region"

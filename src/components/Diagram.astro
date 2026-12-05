@@ -20,6 +20,14 @@ export interface Props {
 }
 const { diagram, class: className = 'my-8' } = Astro.props;
 const named = diagram.figureRef ? figureFor(diagram.figureRef) : null;
+// 0.26.0: an inline diagram this component cannot draw used to render an empty figure with only its caption
+// (desconops.org /proof: a 'timeline'). It now fails the build, naming the diagram.
+const INLINE = ['ring-comparison', 'vector-sum', 'data-line-chart', 'connection-graph'];
+if (!named && !INLINE.includes(diagram.diagramType ?? '')) {
+	throw new Error(
+		`[site-template] diagram ${diagram.diagramId}: diagramType "${diagram.diagramType}" has no inline renderer (${INLINE.join(', ')}); name a figure record by figureRef or use one of these`,
+	);
+}
 ---
 {named && <Figure figure={named.record} theme={named.theme} class={className} />}
 {!named && (
