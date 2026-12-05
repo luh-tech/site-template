@@ -16,7 +16,9 @@ export function dash(s: string): string {
 }
 
 export function typesetRecord<T>(value: T, key = ''): T {
-  if (typeof value === 'string') return (KEEP_KEYS.has(key) || key.endsWith('Ref') || key.endsWith('Id') ? value : dash(value)) as T;
+  // 0.26.1: a value with no whitespace is an id, ref, slug or token and is kept; a field named for a ref can still
+  // hold reader text (provenance.sourceRef is a citation), so the field name alone no longer keeps a sentence.
+  if (typeof value === 'string') return (KEEP_KEYS.has(key) || !/\s/.test(value) ? value : dash(value)) as T;
   if (Array.isArray(value)) return value.map((v) => typesetRecord(v, key)) as T;
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {};
