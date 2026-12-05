@@ -1,0 +1,580 @@
+{
+  "$comment": "The LuhTech mark set's marks (portfolio/mark-set luhtech-marks 1.0.0, schema-registry d-2026-12-03-sr-mark-set OUT-3): one icon record per mark, bytes beside this file under mark-set/. Published by Ectropy-Business asset-bank-publish with the rest of LuhTech's bank.",
+  "records": [
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-coordination-wagon",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/coordination-wagon.svg",
+      "sha256": "7e0ca29e8e2b442d66f2acfb399a5179e6d1c7f666120181cd1df7206e2c1a60",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/coordination-wagon.svg -- the LuhTech mark 'coordination-wagon', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/coordination-wagon.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-coordination-zone",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/coordination-zone.svg",
+      "sha256": "b351f7cead536eb94b66bcc1199743df282a16439c68708276dcbbc68f2433b0",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/coordination-zone.svg -- the LuhTech mark 'coordination-zone', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/coordination-zone.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-exchange-agent-asx",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/exchange-agent-asx.svg",
+      "sha256": "4b70a1242c89b84064d908687237c7b0b827dfa2a67502d18c3b5c7295c9c25c",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/exchange-agent-asx.svg -- the LuhTech mark 'exchange-agent-asx', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/exchange-agent-asx.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-exchange-coordination-csx",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/exchange-coordination-csx.svg",
+      "sha256": "f65b7c4fdb3004dae8d5a6262cd93f03d7d2f5d5b27256d49ed34145ef60e882",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/exchange-coordination-csx.svg -- the LuhTech mark 'exchange-coordination-csx', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/exchange-coordination-csx.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-exchange-equipment-esx",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/exchange-equipment-esx.svg",
+      "sha256": "367e882b75680129d76ed798ef130730015ef95959e76bad9e288d4a8d83c56a",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/exchange-equipment-esx.svg -- the LuhTech mark 'exchange-equipment-esx', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/exchange-equipment-esx.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-exchange-governance-gsx",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/exchange-governance-gsx.svg",
+      "sha256": "7dceec8dd5d1b0b6ec1ef51fb8181019f158207da593fbc9fe9ceb8c77c7245b",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/exchange-governance-gsx.svg -- the LuhTech mark 'exchange-governance-gsx', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/exchange-governance-gsx.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-exchange-human-hsx",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/exchange-human-hsx.svg",
+      "sha256": "f19944948ea0a58928fb8d124f509bb529ad0b6ef2eac4c125ca1871e08c115f",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/exchange-human-hsx.svg -- the LuhTech mark 'exchange-human-hsx', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/exchange-human-hsx.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-exchange-inspection-isx",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/exchange-inspection-isx.svg",
+      "sha256": "34bb602fa9c956c864bf8a4a26735850c328e4e73047ee3e7a84518de2ba450a",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/exchange-inspection-isx.svg -- the LuhTech mark 'exchange-inspection-isx', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/exchange-inspection-isx.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-exchange-material-msx",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/exchange-material-msx.svg",
+      "sha256": "ce253d1b0502f02fffe0db59fe05c7b721b9e603421bf67957a3aeab878ec81b",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/exchange-material-msx.svg -- the LuhTech mark 'exchange-material-msx', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/exchange-material-msx.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-exchange-payment-psx",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/exchange-payment-psx.svg",
+      "sha256": "1f2bed1c9c13d15ddaee5de1b4a9f132d2bbfdb204875784589a8ac72513e4a7",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/exchange-payment-psx.svg -- the LuhTech mark 'exchange-payment-psx', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"; its amber recoloured from #F0A54A to #E8A33B, the brand's color.chart.accent.fill, per L4's amber ruling (lh-chat-mini 13:06: lb-cli-mbp's (a), the marks use the existing token)",
+        "sourcePath": "content/assets/marks/mark-set/exchange-payment-psx.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-exchange-robot-rsx",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/exchange-robot-rsx.svg",
+      "sha256": "f07f272e8307c2207b03f7b8c8e2fbb2c43bcda63f6ff058f9ea1895fc6860b7",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/exchange-robot-rsx.svg -- the LuhTech mark 'exchange-robot-rsx', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/exchange-robot-rsx.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-factor-carbon",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/factor-carbon.svg",
+      "sha256": "ec07617b3aa8b5d6a8b4195c46b9f0c26f655e0bed7088c92f4c35302a9bc545",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/factor-carbon.svg -- the LuhTech mark 'factor-carbon', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/factor-carbon.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-factor-cost",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/factor-cost.svg",
+      "sha256": "3e37f402723bc6a489cc89b57a12f2aed18a27e07c0230a9c027e95b3be17842",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/factor-cost.svg -- the LuhTech mark 'factor-cost', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/factor-cost.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-factor-decisions",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/factor-decisions.svg",
+      "sha256": "0b80f955a731d90e9f77cbb9111e2a19baba1edb52995468feb8afe63f13e4c5",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/factor-decisions.svg -- the LuhTech mark 'factor-decisions', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/factor-decisions.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-factor-schedule",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/factor-schedule.svg",
+      "sha256": "35fc06a1f3e92af2bdd93ec15a13a09fa4e2a6337eaa104dff263910c19bda89",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/factor-schedule.svg -- the LuhTech mark 'factor-schedule', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/factor-schedule.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-factor-work",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/factor-work.svg",
+      "sha256": "2ab8ab96540453598ec50141ef7b1082c8217c9b513add2418d867a6ae73d336",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/factor-work.svg -- the LuhTech mark 'factor-work', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/factor-work.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-foundation-voxel-box",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/foundation-voxel-box.svg",
+      "sha256": "b2ec078df85bb07b5a084a254c1f32a3f1d997d7bf16802e4ca40f335293dcef",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/foundation-voxel-box.svg -- the LuhTech mark 'foundation-voxel-box', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/foundation-voxel-box.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-measure-change",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/measure-change.svg",
+      "sha256": "48246e7e69be0a0a898c680a0c6a705704c19716d8f79429c3062858d797ac82",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/measure-change.svg -- the LuhTech mark 'measure-change', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/measure-change.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-measure-handoffs",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/measure-handoffs.svg",
+      "sha256": "43f0a09cfed635738f1af661cffb870fa3e1b138ab41dc9dff1c8c556fbf47c9",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/measure-handoffs.svg -- the LuhTech mark 'measure-handoffs', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/measure-handoffs.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-measure-rate",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/measure-rate.svg",
+      "sha256": "3957593b90fee503f9456a0ce45a0c3b8fa485c8034b37b3f01cf4067fe99310",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/measure-rate.svg -- the LuhTech mark 'measure-rate', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/measure-rate.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-measure-response",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/measure-response.svg",
+      "sha256": "132a03d990f3b04731529fdfa23ae049e9bb188b551e41a139f8a71d0c3202e7",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/measure-response.svg -- the LuhTech mark 'measure-response', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/measure-response.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-measure-rework",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/measure-rework.svg",
+      "sha256": "302972b751f9046cad48daa81d062eb22eaf61c988f96b1e09056bb07d836d3c",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/measure-rework.svg -- the LuhTech mark 'measure-rework', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/measure-rework.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-measure-sequence",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/measure-sequence.svg",
+      "sha256": "78d370a089ffe08f3e2bac61a356781907cde82451581cb8db5bf3d1e18841e5",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/measure-sequence.svg -- the LuhTech mark 'measure-sequence', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/measure-sequence.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-record-evidence",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/record-evidence.svg",
+      "sha256": "f33bac995f569c0015f3653ed8652b952b2d081dc250b6bf5a46a9803055743d",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-2.zip, marks2/record-evidence.svg -- the LuhTech mark 'record-evidence', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 2 (2026-12-03), approved by L4 2026-12-04 12:43 \"entire set aproved\"",
+        "sourcePath": "content/assets/marks/mark-set/record-evidence.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    },
+    {
+      "$schema": "https://schemas.luh.tech/portfolio/asset-bank.schema.json",
+      "assetId": "mark-record-snip",
+      "bankType": "icon",
+      "brandId": "luhtech-business",
+      "uri": "https://luhtech-production-asset-bank.sfo3.cdn.digitaloceanspaces.com/icon/luhtech-business/mark-set/record-snip.svg",
+      "sha256": "cf1c7710ad87eaaa38caf243ee8627df25e7d3b4a11b3bd4d48e0ced9238ed35",
+      "mimeType": "image/svg+xml",
+      "provenance": {
+        "origin": "authored",
+        "sourceFile": "Drive Marketing (shared drive)/Luhtech GTM content/Claude outputs/Surface-Voice-DesConOps-2026-12-03-coverage/luhtech-mark-language-pass-3.zip, marks3/record-snip.svg -- the LuhTech mark 'record-snip', drawn by lh-chat-mini in the set's grammar (64x64 viewBox, 2.8 stroke, brand tokens); pass 3 (2026-12-04): the snip redrawn as long-handled tin snips with rounded handle ends, approved by L4 12:43 (\"snips approved ... proceed with it\"); it replaces the pass-2 snip",
+        "sourcePath": "content/assets/marks/mark-set/record-snip.svg",
+        "attributionRequired": false
+      },
+      "usage": {
+        "contexts": [
+          "mark-set-luhtech-marks"
+        ],
+        "prohibitedUses": [
+          "never redrawn or recoloured outside the mark set; a change is a new mark-set version and a new record"
+        ]
+      }
+    }
+  ]
+}

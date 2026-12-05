@@ -49,9 +49,9 @@ const sections = paperSections(paper, slug);
 const shareUrl = shareUrlFor(new URL(route, Astro.site ?? Astro.url).href);
 const form = paper.feedbackForm;
 const open = feedbackOpen(leadCapture) && Boolean(form);
-const field = 'w-full px-3 py-2 rounded-md border border-ink/20 bg-canvas text-ink';
+const field = 'w-full px-3 py-2 rounded-md border border-rule bg-surface text-ink';
 const button = 'px-5 py-2.5 rounded-md bg-accent-primary text-canvas font-medium transition-all duration-200 hover:opacity-90 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-secondary focus-visible:rounded';
-const secondary = 'px-4 py-2 rounded-md border border-ink/20 text-ink font-medium hover:border-accent-primary';
+const secondary = 'px-4 py-2 rounded-md border border-rule text-ink font-medium hover:border-accent-primary';
 ---
 <div class="paper-landing" data-asset-request-endpoint={leadCapture.assetRequestEndpoint}>
 	{sections.map((s) => <Section section={s} site={site} />)}

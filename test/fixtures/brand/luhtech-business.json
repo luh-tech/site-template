@@ -1,0 +1,571 @@
+{
+  "$schema": "https://schemas.luh.tech/portfolio/brand-identity.schema.json",
+  "brandId": "luhtech-business",
+  "entityType": "holding",
+  "identity": {
+    "name": "LuhTech",
+    "oneLiner": "A construction technology venture studio.",
+    "tagline": "The venture studio for the built environment."
+  },
+  "color": {
+    "foundation": {
+      "ink": {
+        "oklch": "oklch(16% 0.000 0)",
+        "hex": "#0D0D0D"
+      },
+      "canvas": {
+        "oklch": "oklch(97% 0.007 107)",
+        "hex": "#F5F5F0"
+      }
+    },
+    "accent": {
+      "primary": {
+        "oklch": "oklch(21% 0.040 266)",
+        "hex": "#0F172A"
+      },
+      "secondary": {
+        "oklch": "oklch(62% 0.188 260)",
+        "hex": "#3B82F6"
+      }
+    },
+    "onDark": {
+      "foreground": {
+        "oklch": "oklch(97% 0.007 107)",
+        "hex": "#F5F5F0"
+      },
+      "background": {
+        "oklch": "oklch(16% 0.000 0)",
+        "hex": "#0D0D0D"
+      },
+      "contrastRatio": 17.77
+    },
+    "onLight": {
+      "foreground": {
+        "oklch": "oklch(16% 0.000 0)",
+        "hex": "#0D0D0D"
+      },
+      "background": {
+        "oklch": "oklch(97% 0.007 107)",
+        "hex": "#F5F5F0"
+      },
+      "contrastRatio": 17.77
+    },
+    "dark": {
+      "canvas": { "oklch": "oklch(22% 0.043 262)", "hex": "#0F1A2E" },
+      "surface": { "oklch": "oklch(26.5% 0.045 262)", "hex": "#19253B" },
+      "ink": { "oklch": "oklch(95% 0.012 265)", "hex": "#E9EDF5" },
+      "muted": { "oklch": "oklch(78% 0.025 262)", "hex": "#AFB8C8" },
+      "rule": { "oklch": "oklch(36% 0.04 262)", "hex": "#323D52" },
+      "accent": { "oklch": "oklch(74% 0.13 258)", "hex": "#76ACFC" }
+    },
+    "hueStop": 212,
+    "chart": {
+      "surfaces": {
+        "light": {
+          "surface": {
+            "oklch": "oklch(97% 0.007 107)",
+            "hex": "#F5F5F0"
+          },
+          "ink": {
+            "oklch": "oklch(16% 0.000 0)",
+            "hex": "#0D0D0D"
+          }
+        },
+        "dark": {
+          "surface": {
+            "oklch": "oklch(22% 0.043 262)",
+            "hex": "#0F1A2E"
+          },
+          "ink": {
+            "oklch": "oklch(95% 0.012 265)",
+            "hex": "#E9EDF5"
+          }
+        }
+      },
+      "planGhost": {
+        "fill": {
+          "oklch": "oklch(80% 0.016 266)",
+          "hex": "#B9BEC9"
+        },
+        "line": {
+          "oklch": "oklch(64% 0.017 270)",
+          "hex": "#888C97"
+        }
+      },
+      "accent": {
+        "fill": {
+          "oklch": "oklch(76% 0.141 73)",
+          "hex": "#E8A33B"
+        },
+        "line": {
+          "oklch": "oklch(64% 0.136 73)",
+          "hex": "#BE7E05"
+        }
+      },
+      "changeUp": {
+        "fill": {
+          "oklch": "oklch(61% 0.186 260)",
+          "hex": "#3B7FF2"
+        },
+        "line": {
+          "oklch": "oklch(61% 0.186 260)",
+          "hex": "#3B7FF2"
+        }
+      },
+      "changeDown": {
+        "fill": {
+          "oklch": "oklch(60% 0.182 25)",
+          "hex": "#D64545"
+        },
+        "line": {
+          "oklch": "oklch(60% 0.182 25)",
+          "hex": "#D64545"
+        }
+      },
+      "axis": {
+        "oklch": "oklch(55% 0.026 269)",
+        "hex": "#6A7080"
+      },
+      "grid": {
+        "oklch": "oklch(88% 0.011 107)",
+        "hex": "#D8D8D0"
+      }
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Sora",
+      "weightRange": [
+        "SemiBold",
+        "Bold"
+      ],
+      "license": "Google Fonts (OFL)"
+    },
+    "body": {
+      "family": "Inter",
+      "weightRange": [
+        "Regular",
+        "Medium"
+      ],
+      "license": "Google Fonts (OFL)"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weightRange": [
+        "Regular",
+        "Medium"
+      ],
+      "license": "Google Fonts (OFL)"
+    },
+    "figure": {
+      "title": "display",
+      "label": "body",
+      "stamp": "mono"
+    }
+  },
+  "logo": {
+    "requiredVariants": {
+      "primaryMark": "luhtech-logo-rod-ink",
+      "wordmark": "luhtech-logo-flat-ink",
+      "horizontalLockup": "luhtech-logo-cross-ink",
+      "monochromeBlack": "luhtech-logo-flat-ink",
+      "monochromeWhite": "luhtech-logo-flat-white",
+      "faviconReduction": "luhtech-logo-rod-ink"
+    },
+    "rules": {
+      "clearSpace": "1x mark-height on all sides",
+      "minSize": "24px digital, 0.5in print",
+      "prohibitedUses": [
+        "never re-spaced -- the H-to-T gap is +18 units, sized to seat the rod mark with 7 units of clearance",
+        "never used below 180px width in the 'cross' extruded variant -- use 'flat' below that width",
+        "'deep' extrusion is reserved for animation only, never a static placement"
+      ]
+    }
+  },
+  "iconSet": {
+    "iconSetId": "gtm-surface-line-icons-v1"
+  },
+  "print": {
+    "letterhead": {
+      "logoSlot": "wordmark",
+      "logoHeightIn": 0.3,
+      "entityLine": "LuhTech Holdings",
+      "metaLines": [
+        "PO Box 12808 · La Jolla, CA 92039",
+        "luh.tech"
+      ],
+      "rule": true
+    },
+    "footer": {
+      "line": "LuhTech Holdings · luh.tech",
+      "pageLabel": true
+    },
+    "margins": {
+      "topIn": 0.6,
+      "bottomIn": 0.6,
+      "sideIn": 0.8
+    },
+    "paper": [
+      "letter",
+      "a4"
+    ],
+    "markings": {
+      "confidential-partner": "Confidential — partner discussion",
+      "confidential-internal": "Confidential — not for distribution"
+    },
+    "disclosures": {
+      "patents-pending": "Protected by pending US patent applications.",
+      "forward-looking": "This material contains forward-looking statements, including plans, projections and modeled figures. They are estimates, not guarantees, and actual results may differ materially. LuhTech undertakes no obligation to update them.",
+      "not-an-offer": "Informational. Not an offer to sell or a solicitation of an offer to buy securities."
+    }
+  },
+  "themes": {
+    "team-deck": {
+      "description": "Internal deck series that explain what LuhTech has, how it works and how data moves (business-tools tools/team-deck). The holdings brand updated slightly: the brand's canvas, ink, accent, faces and marks, with a navy band for covers and rules and a quiet grey scale for secondary text. Its scale records the parti of the Team Overview series of 2026-11-05; the near-duplicate rule greys it drew collapse to the brand grid, and its ink and accent blue to the brand's.",
+      "surface": "slides",
+      "audience": "internal",
+      "scale": {
+        "band_800": { "oklch": "oklch(26% 0.043 270)", "hex": "#1B2238" },
+        "band_700": { "oklch": "oklch(34% 0.056 271)", "hex": "#2E3756" },
+        "bandink_200": { "oklch": "oklch(86% 0.026 269)", "hex": "#C9D0E2" },
+        "bandink_400": { "oklch": "oklch(73% 0.046 268)", "hex": "#9AA6C4" },
+        "blue_300": { "oklch": "oklch(73% 0.123 264)", "hex": "#7FA6F5" },
+        "blue_050": { "oklch": "oklch(96% 0.014 264)", "hex": "#EEF3FD" },
+        "raised_050": { "oklch": "oklch(100% 0.000 0)", "hex": "#FFFFFF" },
+        "ink_700": { "oklch": "oklch(28% 0.034 270)", "hex": "#22283A" },
+        "muted_600": { "oklch": "oklch(44% 0.035 268)", "hex": "#4A5266" },
+        "muted_500": { "oklch": "oklch(50% 0.034 266)", "hex": "#5B6478" },
+        "muted_400": { "oklch": "oklch(61% 0.032 268)", "hex": "#7A8296" },
+        "alert_600": { "oklch": "oklch(52% 0.155 24)", "hex": "#B23B3B" },
+        "alert_200": { "oklch": "oklch(79% 0.094 19)", "hex": "#F2A3A3" }
+      },
+      "roles": {
+        "canvas": "color.foundation.canvas",
+        "ink": "color.foundation.ink",
+        "band": "scale.band_800",
+        "bandRule": "scale.band_700",
+        "onBand": "color.onDark.foreground",
+        "onBandSecondary": "scale.bandink_200",
+        "onBandTertiary": "scale.bandink_400",
+        "onBandAccent": "scale.blue_300",
+        "accent": "color.accent.secondary",
+        "highlightFill": "scale.blue_050",
+        "raised": "scale.raised_050",
+        "text": "scale.ink_700",
+        "textSecondary": "scale.muted_600",
+        "textMuted": "scale.muted_500",
+        "textSource": "scale.muted_400",
+        "rule": "color.chart.grid",
+        "openItem": "color.chart.accent.fill",
+        "openItemText": "color.chart.accent.line",
+        "marking": "scale.alert_600",
+        "markingOnBand": "scale.alert_200"
+      },
+      "typography": {
+        "title": { "face": "display", "weight": "SemiBold" },
+        "body": { "face": "body", "weight": "Regular" },
+        "label": { "face": "mono", "weight": "Medium" }
+      },
+      "slide": {
+        "canvasPx": { "width": 1920, "height": 1080 },
+        "logoSlot": { "onLight": "wordmark", "onDark": "monochromeWhite" },
+        "footerLine": "LuhTech Holdings",
+        "pageLabel": true,
+        "marking": "confidential-internal",
+        "disclosures": ["forward-looking"]
+      }
+    }
+  },
+  "voice": {
+    "register": "Direct, systems-first. A problem is named as a property of the system -- fragmented data, no shared source of truth, disconnected tools -- never as a failing of the person using it. No hedging. A number without a named source doesn't ship.",
+    "lexicon": {
+      "preferred": [
+        "venture studio",
+        "infrastructure company",
+        "portfolio",
+        "system",
+        "coordination",
+        "decision",
+        "shared source of truth",
+        "funding round",
+        "strategic capital allocation",
+        "capital draw",
+        "draw gate",
+        "close"
+      ],
+      "prohibited": [
+        { "term": "fork", "surfaces": ["page", "article", "deck", "social", "email", "video"] },
+        "forks Ectropy",
+        "code carries over",
+        "7-tier",
+        "tier authority",
+        "decision archive",
+        "sibling venture",
+        "underneath every LuhTech Holdings venture",
+        "mirror image of",
+        "intended to",
+        "is planned to",
+        "DAO",
+        "governance token",
+        "blockchain",
+        "smart contract",
+        "XaaS",
+        "GaaS",
+        "CaaS",
+        "PaaS",
+        "HaaS",
+        "RaaS",
+        "AaaS",
+        "EaaS",
+        "MaaS",
+        "IaaS",
+        "frustrated",
+        "chaotic",
+        "chaos",
+        "confused",
+        "overwhelmed",
+        "incompetent",
+        "pilot agreement",
+        "first partner site",
+        "fails the moment",
+        "real crews",
+        "early access",
+        "traction",
+        "$1.6T waste",
+        "authority cascade",
+        "claim ceiling",
+        "eb-agent",
+        "Employee Console",
+        {
+          "term": "pilot",
+          "surfaces": [
+            "page",
+            "article",
+            "social"
+          ]
+        },
+        {
+          "term": "why not",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "alternatives",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "instead of",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Ectropy",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "JobsiteControl",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Qullqa",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Viiva",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Siltana",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Ohjaus",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Raizal",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Hilja",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Replique",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Pelto",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "Investor Pitch",
+          "surfaces": [
+            "page"
+          ]
+        },
+        {
+          "term": "pitch deck",
+          "surfaces": [
+            "page"
+          ]
+        },
+        "tranche",
+        "drawdown"
+      ],
+      "spellings": [
+        {
+          "term": "Sepp\u00e4",
+          "variants": [
+            "Seppa"
+          ],
+          "matchCase": false
+        },
+        {
+          "term": "SNx"
+        },
+        {
+          "term": "ASx"
+        },
+        {
+          "term": "AgtSx"
+        },
+        {
+          "term": "CSx"
+        },
+        {
+          "term": "CorSx"
+        },
+        {
+          "term": "ESx"
+        },
+        {
+          "term": "EqpSx"
+        },
+        {
+          "term": "GSx"
+        },
+        {
+          "term": "GovSx"
+        },
+        {
+          "term": "HSx"
+        },
+        {
+          "term": "HumSx"
+        },
+        {
+          "term": "ISx"
+        },
+        {
+          "term": "InsSx"
+        },
+        {
+          "term": "MSx"
+        },
+        {
+          "term": "MatSx"
+        },
+        {
+          "term": "PSx"
+        },
+        {
+          "term": "PaySx"
+        },
+        {
+          "term": "RSx"
+        },
+        {
+          "term": "RobSx"
+        }
+      ],
+      "glosses": [
+        {
+          "term": "Fragments",
+          "gloss": "That Open Company format"
+        },
+        {
+          "term": "strategic capital allocation",
+          "gloss": "capital pre-approved once per market or program, three to five years out",
+          "surfaces": [
+            "deck",
+            "page"
+          ]
+        },
+        {
+          "term": "capital draw",
+          "gloss": "a pre-defined, gated portion of allocated capital, made available when its draw gate is met and sized by performance",
+          "surfaces": [
+            "deck",
+            "page"
+          ]
+        },
+        {
+          "term": "draw gate",
+          "gloss": "the rule a capital draw must meet: thresholds and evidence, read at a close",
+          "surfaces": [
+            "deck",
+            "page"
+          ]
+        }
+      ],
+      "prohibitedPatterns": [
+        {
+          "id": "vendor-failure-frame",
+          "pattern": "\\b(Procore|Autodesk)\\b[^.!?]*\\b(fail\\w*|broken|gaps?|replac\\w*)\\b|\\b(fail\\w*|broken|gaps?|replac\\w*)\\b[^.!?]*\\b(Procore|Autodesk)\\b",
+          "message": "Procore or Autodesk named in a failure frame. Name the data gap, not the vendor."
+        },
+        {
+          "id": "pilot-claim",
+          "pattern": "\\b(our|first|live|paid|active|ongoing|current|successful)\\s+pilots?\\b|\\bpilot(ing|ed)\\b|\\bpilots?\\s+(with|at|customers?|sites?|programs?|projects?|partners?|results?)\\b",
+          "message": "Pilot asserted as a claim. No pilot exists (L4 ruling 2026-09-06).",
+          "surfaces": [
+            "deck"
+          ]
+        },
+        {
+          "id": "aas-exchange",
+          "pattern": "\\b(exchanges?|\\w*Sx)\\b[^.!?]*\\bas[- ]a[- ]service\\b|\\bas[- ]a[- ]service\\b[^.!?]*\\bexchanges?\\b",
+          "message": "'as-a-Service' applied to an exchange. Exchanges are not branded as-a-Service."
+        },
+        {
+          "id": "release-as-money",
+          "pattern": "\\b(funding|capital|financing)\\s+releases?\\b|\\breleases?\\s+R[0-9]\\b|\\bR[0-9]\\s+release\\b",
+          "message": "release means software and deliverable bundles; money is drawn -- say capital draw (D1, D2, ...) (d-2026-11-10-sr-capital-lexicon)"
+        }
+      ]
+    }
+  },
+  "meta": {
+    "createdAt": "2026-09-02T00:00:00Z",
+    "createdBy": "claude-code-arc-gtm-surface-brand-identity",
+    "updatedAt": "2026-11-06T00:00:00Z",
+    "updatedBy": "d-2026-11-06-sr-brand-design-themes (team-deck theme; confidential-internal marking; forward-looking and not-an-offer disclosures)",
+    "version": 7,
+    "instanceKind": "real"
+  }
+}

@@ -425,6 +425,52 @@ Two bins go with it:
   install chromium`. `SiteLayout` emits the web-app meta for an installable
   site.
 
+## The sites stand on the brand's ground, and draw the mark set and boards (0.25.0)
+
+d-2026-12-04-lb-site-ground-and-marks (LuhTech-Business). Dark only: there
+is no light variant, no `prefers-color-scheme` branch and no toggle.
+
+- **The ground.** `luhtech-tokens` writes the brand's `color.dark` set into
+  the same `@theme` block under the same role names -- `--color-canvas` is
+  `color.dark.canvas`, `--color-ink` `color.dark.ink`, both accents
+  `color.dark.accent` -- plus `--color-surface`, `--color-muted` and
+  `--color-rule`, and sets `color-scheme: dark` on `:root`. Each value names
+  its record and JSON pointer. A brand with no `color.dark` names the record
+  it stands on: `luhtech-tokens <brand.json> <out.css> --ground <brand.json>`;
+  it keeps its own accent only where that passes 4.5:1 on the ground, else
+  the ground's accent. With neither, the generator fails naming the brandId.
+  The text pairs (ink, muted and accent on canvas and surface; canvas on each
+  accent) are held to WCAG 2.2 AA 4.5:1 with `@luhtech/figures` `contrast()`,
+  so every site's prebuild checks them.
+- **Every element on the ground.** `SiteLayout`'s header and footer are
+  `bg-canvas text-ink`, divided by `border-rule`; inputs and panels take
+  `bg-surface`, their borders `border-rule`; the photo heroes stay, their
+  text `text-ink`. `theme-color` and `luhtech-sync-icons`' manifest and
+  apple-touch background read the ground (`SiteLayout` and
+  `luhtech-sync-icons` take the same `ground` / `--ground` record).
+  `configureFigures` refuses a figure theme not built with
+  `buildTheme(brand, families, cells, 'dark')`.
+- **`luhtech-sync-mark-set <mark-set.json> <asset-bank records>... [--out] [--bytes]`**
+  fetches each member's bytes from its asset-bank record's own uri, refuses
+  any whose sha256 differs, and writes the bytes unaltered and a manifest
+  into `src/generated/mark-set`. A draft member, a missing record, a
+  mismatch, a wrong viewBox, or a mark carrying a `<style>`, `<script>`, a
+  style or `on*` attribute fails the build naming the markId.
+  **`<Mark markId="..." class? label? />`** inlines it (re-hashed at build;
+  an unknown markId fails the build) with `role="img"` and the member's line
+  as its name. `inlinedMarkProblems(html, loadMarkSet())`
+  (`@luhtech/site-template/lib/markSet`) hashes a built page's inlined marks
+  against the manifest.
+- **`luhtech-sync-boards <channel-renders.json> <asset-bank records>... --board <assetId>...`**
+  reads the board rule from schema-registry channel-renders deck-react
+  `meta.boardLayout`, verifies each board's sha256, size and aspect, and
+  writes it to `public/boards` with a manifest. **`<Board assetId alt text
+  minTextScale />`** draws it at its own aspect, no narrower than the width
+  at which its smallest type meets the legibility floor (scrolling sideways
+  inside its figure where the column is narrower), with its words as data
+  in a `<details>`. `boardDrawnProblems` (`@luhtech/site-template/lib/boards`)
+  judges a board as a page check measures it.
+
 ## A content-security policy arrives as a response header (0.24.0)
 
 Astro renders a hash-based policy as a `<meta>` element at the end of `<head>`, so anything earlier in `<head>` is not covered by it. That includes SiteLayout's no-js script, the fonts stylesheet and a page's head slot. A header comes before the document, so it covers all of it.

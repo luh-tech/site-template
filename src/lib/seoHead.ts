@@ -24,7 +24,20 @@ export type IconFile = (typeof ICON_FILES)[keyof typeof ICON_FILES];
 
 export interface BrandLike {
   identity?: { name?: string };
-  color?: { foundation?: { ink?: { hex?: string }; canvas?: { hex?: string } } };
+  brandId?: string;
+  color?: {
+    foundation?: { ink?: { hex?: string }; canvas?: { hex?: string } };
+    /** brand-identity color.dark (0.25.0): the ground every site stands on. */
+    dark?: { canvas?: { hex?: string } };
+  };
+}
+
+/**
+ * The ground's hex (0.25.0, d-2026-12-04-lb-site-ground-and-marks OUT-2): the brand's own color.dark.canvas, or
+ * -- for a brand that carries none -- that of the ground record the site names (luhtech-tokens --ground).
+ */
+export function groundCanvasHex(brand?: BrandLike, ground?: BrandLike): string | null {
+  return brand?.color?.dark?.canvas?.hex ?? ground?.color?.dark?.canvas?.hex ?? null;
 }
 
 export interface SeoHeadInput {
@@ -33,6 +46,8 @@ export interface SeoHeadInput {
   /** Astro.url.pathname for the page being rendered. */
   pathname: string;
   brand?: BrandLike;
+  /** The ground record, for a brand that carries no color.dark (the file luhtech-tokens --ground reads). */
+  ground?: BrandLike;
   /** Which ICON_FILES exist in the consuming site's public/ directory. */
   publicFiles: ReadonlySet<string>;
   locale?: string;
@@ -97,8 +112,8 @@ export function buildSeoHead(input: SeoHeadInput): SeoHead {
     canonical,
     siteName,
     locale: input.locale ?? 'en_US',
-    // The header renders on bg-ink, so the browser chrome matches it.
-    themeColor: brand?.color?.foundation?.ink?.hex ?? null,
+    // 0.25.0: the header stands on the ground, so the browser chrome matches it.
+    themeColor: groundCanvasHex(brand, input.ground),
     links,
     metas,
   };

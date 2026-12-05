@@ -17,7 +17,7 @@ const sectionIcon = icons?.section?.[section.sectionId];
 	<SectionHeading eyebrow={section.eyebrow} heading={section.heading} icon={sectionIcon} class="mb-4" />
 	<div class="grid gap-4 sm:grid-cols-2">
 		{section.blocks?.map((b: any) => (
-			<div class="rounded-md border border-ink/15 p-4">
+			<div class="rounded-md border border-rule p-4">
 				{icons?.block?.[b.label] && (
 					<Icon name={icons.block[b.label]} class="w-7 h-7 text-accent-primary mb-2" />
 				)}
