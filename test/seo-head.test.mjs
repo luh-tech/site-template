@@ -112,3 +112,9 @@ test('buildIco writes a valid ICO directory pointing at each PNG', () => {
   // 256 is encoded as 0
   assert.equal(buildIco([{ size: 256, data: a }]).readUInt8(6), 0);
 });
+
+test('checkHtml errors on a figure drawn as its "Not drawn yet" placeholder (0.26.0)', () => {
+  const html = GOOD.replace('</body>', '<svg><text>Not drawn yet: venture-loops</text></svg></body>');
+  assert.ok(html.includes('Not drawn yet'), 'the fixture carries the placeholder');
+  assert.ok(checkHtml(html).errors.some((e) => e.includes('Not drawn yet')));
+});
