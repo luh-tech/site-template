@@ -1,0 +1,82 @@
+---
+// 0.28.5: the split layout (SiteLayout layout="split"; L4 2026-12-06 11:33 "the text needs the same left right of the
+// slides with the title on the left", lh-chat-mini's 11:50 spec item 2). At desktop the eyebrow and heading sit on the
+// left (about 340 px) and the body on the right; a board, diagram or image runs full width under that row, and text
+// after it returns to the right column. One column below lg. Sections are separated by a rule. Audiences definitions
+// keep their cards (two up in the right column); a tagged list draws as numbered rows (Block listStyle "rows").
+// No section icon beside the heading: the design has none, and it narrowed the left column.
+// Every sectionKind except hero, cta, legal, article and sources renders here when the page asks for split.
+import Block from '../Block.astro';
+import Diagram from '../Diagram.astro';
+import Icon from '../Icon.astro';
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionIcons } from '../Section.astro';
+
+export interface Props { section: any; icons?: SectionIcons }
+const { section, icons } = Astro.props;
+const blocks: any[] = section.blocks ?? [];
+const referencedDiagramIds = new Set(blocks.filter((b) => b.blockType === 'diagram').map((b) => b.diagramId));
+const unreferencedDiagrams = (section.diagrams ?? []).filter((d: any) => !referencedDiagramIds.has(d.diagramId));
+const FIGURE_KINDS = new Set(['board', 'diagram', 'image']);
+
+// Consecutive text blocks form one run in the right column; each figure is its own full-width run. Order is kept.
+type Run = { kind: 'text'; blocks: any[] } | { kind: 'figure'; block: any };
+const runs: Run[] = [];
+for (const b of blocks) {
+	if (FIGURE_KINDS.has(b.blockType)) runs.push({ kind: 'figure', block: b });
+	else if (runs.length && runs[runs.length - 1].kind === 'text') (runs[runs.length - 1] as { kind: 'text'; blocks: any[] }).blocks.push(b);
+	else runs.push({ kind: 'text', blocks: [b] });
+}
+if (!runs.length || runs[0].kind !== 'text') runs.unshift({ kind: 'text', blocks: [] });
+const audiences = section.sectionKind === 'audiences';
+const muted = section.sectionKind === 'status';
+---
+<section id={section.sectionId} class="py-14 lg:py-20 border-t border-rule" data-reveal data-section-layout="split">
+	{runs.map((run, i) =>
+		run.kind === 'figure' ? (
+			run.block.blockType === 'board' ? (
+				<Block block={run.block} crossLinks={section.crossLinks} diagrams={section.diagrams} class="mt-10" />
+			) : (
+				<div class="mt-10 w-full">
+					<Block block={run.block} crossLinks={section.crossLinks} diagrams={section.diagrams} />
+				</div>
+			)
+		) : (
+			<div class={`flex flex-col gap-y-6 lg:flex-row lg:gap-x-[72px] ${i > 0 ? 'mt-10' : ''}`}>
+				<div class="lg:flex-[0_1_340px] lg:min-w-[260px]">
+					{i === 0 && (
+						<SectionHeading
+							eyebrow={section.eyebrow}
+							heading={section.heading}
+							subheading={section.subheading}
+							tone={muted ? 'muted' : 'default'}
+							headingClass="text-3xl lg:text-4xl leading-tight"
+							class="mb-0"
+						/>
+					)}
+				</div>
+				<div class={`min-w-0 flex-1 ${i === 0 ? 'lg:pt-8' : ''}`}>
+					{audiences ? (
+						<div class="grid gap-4 sm:grid-cols-2">
+							{run.blocks.map((b: any) => (
+								<div class="rounded-md border border-rule p-4">
+									{icons?.block?.[b.label] && <Icon name={icons.block[b.label]} class="w-7 h-7 text-accent-primary mb-2" />}
+									<Block block={b} crossLinks={section.crossLinks} />
+								</div>
+							))}
+						</div>
+					) : (
+						run.blocks.map((b: any) => (
+							<Block block={b} crossLinks={section.crossLinks} diagrams={section.diagrams} listStyle="rows" class={`mb-4 ${muted ? 'text-ink/80' : ''}`} />
+						))
+					)}
+				</div>
+			</div>
+		)
+	)}
+	{unreferencedDiagrams.length > 0 && (
+		<div class="space-y-8 mt-10">
+			{unreferencedDiagrams.map((d: any) => <Diagram diagram={d} />)}
+		</div>
+	)}
+</section>

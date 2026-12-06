@@ -52,8 +52,10 @@ export interface Props {
 	// is "diagram" -- the block is a position, diagrams[] stays the data.
 	diagrams?: { diagramId: string; diagramType?: string; caption?: string; data?: any; figureRef?: string }[];
 	class?: string;
+	/** 0.28.5: 'rows' draws a tagged list (items[]) as numbered rows with a rule between them (the split layout). */
+	listStyle?: 'stack' | 'rows';
 }
-const { block, diagrams = [], crossLinks = [], class: className = '' } = Astro.props;
+const { block, diagrams = [], crossLinks = [], class: className = '', listStyle = 'stack' } = Astro.props;
 const items = block.blockType === 'list' && !block.items ? (block.text ?? '').split('\n').filter(Boolean) : [];
 const taggedItems = block.blockType === 'list' && block.items
 	? block.items.map((it, i) => ({ ...it, tagLabel: it.tag ? statusLabel(it.tag.status, `list item ${i}`) : null }))
@@ -107,7 +109,23 @@ if (block.blockType === 'diagram') {
 				{items.map((item) => <li set:html={formatInlineMarkdown(item)} />)}
 			</ul>
 		)}
-		{taggedItems.length > 0 && (
+		{taggedItems.length > 0 && listStyle === 'rows' && (
+			<ol class="border-t border-rule" data-tagged-list data-list-style="rows">
+				{taggedItems.map((it, i) => (
+					<li class="flex flex-wrap items-start gap-x-5 gap-y-2 py-6 border-b border-rule">
+						<span class="w-7 shrink-0 font-mono text-sm leading-7 text-accent-primary" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+						<div class="min-w-0 flex-1 basis-64">
+							{it.label && <p class="font-display text-xl font-semibold leading-snug">{it.label}</p>}
+							<p class="mt-1 leading-relaxed text-ink/80" set:html={formatInlineMarkdown(it.text)} />
+						</div>
+						{it.tagLabel && (
+							<span class="shrink-0 self-start rounded-sm border border-rule px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-ink" data-status={it.tag!.status}>{it.tagLabel}</span>
+						)}
+					</li>
+				))}
+			</ol>
+		)}
+		{taggedItems.length > 0 && listStyle !== 'rows' && (
 			<ul class="space-y-4" data-tagged-list>
 				{taggedItems.map((it) => (
 					<li class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
