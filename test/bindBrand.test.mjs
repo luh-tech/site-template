@@ -109,3 +109,22 @@ test("heroSubheading 'page' with no authored subheading fails the build; an unkn
     assert.throws(() => applyBrandDefaults(page('/'), brand, { heroSubheading: 'keep' }), /must be 'drop' or 'page'/);
   } finally { console.warn = warn; }
 });
+
+// 0.28.7: options.heroHeading 'page' keeps the home's own H1 on "/"; the default stays the tagline.
+test("heroHeading 'page' keeps the authored heading on \"/\"; the default is the tagline", () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    assert.equal(applyBrandDefaults(page('/'), brand, { heroHeading: 'page' }).sections[0].heading, 'Authored heading');
+    assert.equal(applyBrandDefaults(page('/'), brand, { heroHeading: 'brand' }).sections[0].heading, 'The tagline.');
+    assert.equal(applyBrandDefaults(page('/'), brand).sections[0].heading, 'The tagline.');
+  } finally { console.warn = warn; }
+});
+
+test("heroHeading 'page' with no authored heading fails the build; an unknown value is refused", () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    const p = page('/'); delete p.sections[0].heading;
+    assert.throws(() => applyBrandDefaults(p, brand, { heroHeading: 'page' }), /heroHeading 'page'/);
+    assert.throws(() => applyBrandDefaults(page('/'), brand, { heroHeading: 'keep' }), /must be 'brand' or 'page'/);
+  } finally { console.warn = warn; }
+});
