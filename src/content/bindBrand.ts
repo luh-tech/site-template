@@ -23,10 +23,21 @@ import type { LoadedBrand } from './loadBrand.js';
  */
 export interface BrandDefaultsOptions {
   heroLede?: 'brand' | 'page';
+  /**
+   * 0.28.2: 'brand' (the default) is today's behaviour, seo on "/" is name -- oneLiner. 'page' keeps the home record's
+   * own seo.title and seo.description (page.schema.json requires both, so they are always present). It is an opt-in
+   * because every home record already carries an seo, so reading it unconditionally would change every site's title
+   * on upgrade; a site moves only when it passes 'page'.
+   */
+  seo?: 'brand' | 'page';
 }
 
 export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand, options: BrandDefaultsOptions = {}): LoadedPage {
   const heroLede = options.heroLede ?? 'brand';
+  const seoFrom = options.seo ?? 'brand';
+  if (seoFrom !== 'brand' && seoFrom !== 'page') {
+    throw new Error(`[site-template] applyBrandDefaults: options.seo must be 'brand' or 'page', not ${JSON.stringify(seoFrom)}`);
+  }
   if (heroLede !== 'brand' && heroLede !== 'page') {
     throw new Error(`[site-template] applyBrandDefaults: options.heroLede must be 'brand' or 'page', not ${JSON.stringify(heroLede)}`);
   }
@@ -75,6 +86,13 @@ export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand, options
   }
 
   const seo = { ...(bound.seo as { title?: string; description?: string }) };
+  if (seoFrom === 'page') {
+    if (!seo.title || !seo.description) {
+      throw new Error(`[site-template] ${pageLabel}: seo 'page' on route "/" needs seo.title and seo.description in the page record.`);
+    }
+    bound.seo = seo;
+    return bound;
+  }
   const computedTitle = `${brand.identity.name} — ${brand.identity.oneLiner}`;
   if (seo.title && seo.title !== computedTitle) {
     console.warn(
