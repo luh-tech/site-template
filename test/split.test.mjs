@@ -33,3 +33,9 @@ test('0.28.5: a tagged list in rows style is a numbered, ruled ordered list; the
   assert.match(block, /String\(i \+ 1\)\.padStart\(2, '0'\)/);
   assert.match(block, /border-b border-rule/);
 });
+
+test('0.28.6: in a split audiences section, a list draws as numbered rows, not inside a card; definitions stay cards', () => {
+  const split = read('components/sections/SplitSection.astro');
+  assert.match(split, /audiences && run\.blocks\.some\(\(b: any\) => b\.blockType !== 'list'\)/);
+  assert.match(split, /b\.blockType === 'list' \? \(\s*<div class="sm:col-span-2"><Block block=\{b\} crossLinks=\{section\.crossLinks\} listStyle="rows" \/><\/div>/);
+});
