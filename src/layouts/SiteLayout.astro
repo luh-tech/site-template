@@ -130,7 +130,9 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 		<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-accent-primary focus:text-canvas focus:rounded-md">
 			Skip to content
 		</a>
-		<header class={split ? 'absolute inset-x-0 top-0 z-30 text-ink' : 'bg-canvas text-ink border-b border-rule'} data-header-layout={layout}>
+		{/* 0.28.7: over a bright hero photo the split header's links lost contrast (Qullqa, 2026-12-06), so it carries a soft
+		     fade from the ground at the top to clear -- no bar, no rule, and the hero still runs to the top of the page. */}
+		<header class={split ? 'absolute inset-x-0 top-0 z-30 text-ink bg-gradient-to-b from-canvas/90 via-canvas/60 to-transparent pb-6' : 'bg-canvas text-ink border-b border-rule'} data-header-layout={layout}>
 			{/* 0.28.4: the header row spans the 1140 px figure column (FIGURE_COLUMN_PX), not the 896 px text column, with a
 			     gap between the mark and the links and the links held to one line; below lg (1024 px) the links collapse to
 			     the menu. At 896 px a lockup and a five-item nav touched and wrapped (eb-cli-mini, live ectropy.ai, 2026-12-06). */}
