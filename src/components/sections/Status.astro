@@ -11,5 +11,5 @@ const { section } = Astro.props;
 ---
 <section id={section.sectionId} class="py-8 border-t border-ink/10" data-reveal>
 	<SectionHeading eyebrow={section.eyebrow} heading={section.heading} tone="muted" headingClass="text-xl" class="mb-2" />
-	{section.blocks?.map((b: any) => <Block block={b} class="text-ink/80" />)}
+	{section.blocks?.map((b: any) => <Block block={b} crossLinks={section.crossLinks} class="text-ink/80" />)}
 </section>

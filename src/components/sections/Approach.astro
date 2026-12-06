@@ -30,7 +30,7 @@ const unreferencedDiagrams = (section.diagrams ?? []).filter((d: any) => !refere
 ---
 <section id={section.sectionId} class="py-8" data-reveal>
 	<SectionHeading eyebrow={section.eyebrow} heading={section.heading} subheading={section.subheading} icon={sectionIcon} />
-	{section.blocks?.map((b: any) => <Block block={b} diagrams={section.diagrams} class="mb-3" />)}
+	{section.blocks?.map((b: any) => <Block block={b} crossLinks={section.crossLinks} diagrams={section.diagrams} class="mb-3" />)}
 	{unreferencedDiagrams.length > 0 && (
 		<div class="space-y-8 mt-8">
 			{unreferencedDiagrams.map((d: any) => <Diagram diagram={d} />)}

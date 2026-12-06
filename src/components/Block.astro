@@ -29,19 +29,36 @@
 // venture's own site (the schema's own href pattern reserves bare "/"
 // and "#" paths for same-site) -- it opens in a new tab and gets a
 // small external-link marker, the "nice links" treatment.
+//
+// 0.28.0 (content/page 2.12.0): a list may carry items[], each with an optional status tag drawn beside
+// it in the words statusTags.ts holds; a board block draws a banked board through Board.astro, its
+// words resolved by boardWords.ts (a sibling drawn on the board is named from the section's crossLinks).
 import Diagram from './Diagram.astro';
+import Board from './Board.astro';
 import Icon from './Icon.astro';
 import { formatInlineMarkdown } from '../lib/formatInlineMarkdown';
+import { statusLabel } from '../lib/statusTags';
+import { resolveBoardWords, type BoardWord } from '../lib/boardWords';
 
 export interface Props {
-	block: { blockType: string; text?: string; label?: string; href?: string; diagramId?: string; src?: string; alt?: string; caption?: string; name?: string; title?: string };
+	block: {
+		blockType: string; text?: string; label?: string; href?: string; diagramId?: string; src?: string; alt?: string; caption?: string; name?: string; title?: string;
+		items?: { text: string; label?: string; tag?: { status: string; featureRef?: string; source?: string } }[];
+		assetId?: string; words?: BoardWord[]; minTextScale?: number;
+	};
+	// The section's crossLinks: the only place a sibling may be named, read by a board's sibling words.
+	crossLinks?: { brandRef: string }[];
 	// This section's own diagrams[] array, only needed when block.blockType
 	// is "diagram" -- the block is a position, diagrams[] stays the data.
 	diagrams?: { diagramId: string; diagramType?: string; caption?: string; data?: any; figureRef?: string }[];
 	class?: string;
 }
-const { block, diagrams = [], class: className = '' } = Astro.props;
-const items = block.blockType === 'list' ? (block.text ?? '').split('\n').filter(Boolean) : [];
+const { block, diagrams = [], crossLinks = [], class: className = '' } = Astro.props;
+const items = block.blockType === 'list' && !block.items ? (block.text ?? '').split('\n').filter(Boolean) : [];
+const taggedItems = block.blockType === 'list' && block.items
+	? block.items.map((it, i) => ({ ...it, tagLabel: it.tag ? statusLabel(it.tag.status, `list item ${i}`) : null }))
+	: [];
+const boardWords = block.blockType === 'board' ? resolveBoardWords(block.words ?? [], crossLinks, `board ${block.assetId}`) : [];
 // d-2026-09-16-sr-inline-markdown-rendering: every text-bearing block type
 // gets real **bold**/_italic_/[link](url) rendering instead of literal
 // markdown characters -- see formatInlineMarkdown's own doc comment for
@@ -85,9 +102,26 @@ if (block.blockType === 'diagram') {
 {block.blockType === 'list' && (
 	<div class={className}>
 		{block.label && <p class="font-display font-semibold mb-1">{block.label}</p>}
-		<ul class="list-disc list-inside space-y-1">
-			{items.map((item) => <li set:html={formatInlineMarkdown(item)} />)}
-		</ul>
+		{items.length > 0 && (
+			<ul class="list-disc list-inside space-y-1">
+				{items.map((item) => <li set:html={formatInlineMarkdown(item)} />)}
+			</ul>
+		)}
+		{taggedItems.length > 0 && (
+			<ul class="space-y-4" data-tagged-list>
+				{taggedItems.map((it) => (
+					<li class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+						<div class="min-w-0 flex-1">
+							{it.label && <p class="font-display font-semibold">{it.label}</p>}
+							<p class="leading-relaxed" set:html={formatInlineMarkdown(it.text)} />
+						</div>
+						{it.tagLabel && (
+							<span class="shrink-0 rounded-sm border border-rule px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-ink" data-status={it.tag!.status}>{it.tagLabel}</span>
+						)}
+					</li>
+				))}
+			</ul>
+		)}
 	</div>
 )}
 {block.blockType === 'stat' && (
@@ -97,6 +131,9 @@ if (block.blockType === 'diagram') {
 	<p class={`leading-relaxed border-t border-ink/10 pt-6 ${className}`} set:html={text} />
 )}
 {block.blockType === 'diagram' && resolvedDiagram && <Diagram diagram={resolvedDiagram} class={`my-8 ${className}`} />}
+{block.blockType === 'board' && (
+	<Board assetId={block.assetId!} alt={block.alt ?? ''} text={boardWords} minTextScale={block.minTextScale as number} class={`my-8 ${className}`} />
+)}
 {block.blockType === 'image' && (
 	<figure class={`my-8 ${className}`}>
 		<img src={block.src} alt={block.alt} class="w-full rounded-md" loading="lazy" />

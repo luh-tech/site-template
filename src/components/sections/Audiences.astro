@@ -21,7 +21,7 @@ const sectionIcon = icons?.section?.[section.sectionId];
 				{icons?.block?.[b.label] && (
 					<Icon name={icons.block[b.label]} class="w-7 h-7 text-accent-primary mb-2" />
 				)}
-				<Block block={b} />
+				<Block block={b} crossLinks={section.crossLinks} />
 			</div>
 		))}
 	</div>

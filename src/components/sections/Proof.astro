@@ -30,10 +30,10 @@ for (const b of section.blocks ?? []) {
 	{blockRuns.map((run) =>
 		run.kind === 'bio' ? (
 			<div class="grid gap-4 sm:grid-cols-2 mb-3">
-				{run.blocks.map((b) => <Block block={b} />)}
+				{run.blocks.map((b) => <Block block={b} crossLinks={section.crossLinks} />)}
 			</div>
 		) : (
-			run.blocks.map((b) => <Block block={b} class="mb-3" />)
+			run.blocks.map((b) => <Block block={b} crossLinks={section.crossLinks} class="mb-3" />)
 		)
 	)}
 	{section.claims?.length > 0 && (
