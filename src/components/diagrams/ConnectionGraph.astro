@@ -100,7 +100,14 @@ const maxSubLines = Math.max(0, ...Array.from(nodeText.values()).map((t) => t.su
 // when any node has one, every node gets the row, so labels stay on one line across the graph.
 const ICON_BOX = 28;
 const ICON_GLYPH = 18;
-const nodeIcons = new Map(nodes.filter((n) => n.icon).map((n) => [n.id, icons[iconFor(n.icon!, `${diagramId} node ${n.id}`)]]));
+const nodeIcons = new Map(nodes.filter((n) => n.icon).map((n) => {
+	const lucideName = iconFor(n.icon!, `${diagramId} node ${n.id}`);
+	const glyph = (icons as Record<string, unknown>)[lucideName];
+	// 0.28.8: an icon whose lucide name the installed @lucide/astro does not export fails here, naming it -- not as an
+	// undefined component at render (found on ohjaus.ai: 'building' mapped to Building2, removed in lucide 1.46).
+	if (!glyph) throw new Error(`[site-template] ${diagramId} node ${n.id}: icon "${n.icon}" maps to lucide "${lucideName}", which the installed @lucide/astro does not export`);
+	return [n.id, glyph];
+}));
 const ICON_ROW = nodeIcons.size > 0 ? ICON_BOX + 8 : 0;
 const NODE_H = 20 + ICON_ROW + maxLabelLines * 18 + (maxSubLines ? 4 + maxSubLines * 14 : 0);
 const ROW_GAP = 28;

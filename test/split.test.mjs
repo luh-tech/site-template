@@ -47,3 +47,12 @@ test('0.28.8: a split section heading carries no accent bar; SectionHeading keep
   assert.match(heading, /rule = true,/);
   assert.match(heading, /\) : rule \? \(/);
 });
+
+test('0.28.8: every icon in the shared set names a lucide icon the installed @lucide/astro exports (building -> Building)', async () => {
+  const src = read('lib/icons.ts');
+  assert.match(src, /'building': 'Building',/);
+  const index = readFileSync(new URL('../node_modules/@lucide/astro/src/icons/index.ts', import.meta.url), 'utf8');
+  for (const [, name] of src.matchAll(/'[a-z0-9-]+': '([A-Za-z0-9]+)'/g)) {
+    assert.match(index, new RegExp(`default as ${name} \\}`), `lucide exports ${name}`);
+  }
+});
