@@ -124,12 +124,15 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 			Skip to content
 		</a>
 		<header class="bg-canvas text-ink border-b border-rule">
-			<nav class="max-w-4xl mx-auto flex items-center justify-between px-6 py-4">
-				<a href="/" class="flex items-center gap-2 font-display font-semibold tracking-tight transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded">
+			{/* 0.28.4: the header row spans the 1140 px figure column (FIGURE_COLUMN_PX), not the 896 px text column, with a
+			     gap between the mark and the links and the links held to one line; below lg (1024 px) the links collapse to
+			     the menu. At 896 px a lockup and a five-item nav touched and wrapped (eb-cli-mini, live ectropy.ai, 2026-12-06). */}
+			<nav class="max-w-[1140px] mx-auto flex items-center justify-between gap-6 px-6 py-4">
+				<a href="/" class="shrink-0 flex items-center gap-2 font-display font-semibold tracking-tight transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded">
 					<slot name="logo" />
 				</a>
 				<div class="flex items-center gap-4">
-					<ul class="hidden md:flex items-center gap-6 text-sm">
+					<ul class="hidden lg:flex items-center gap-6 text-sm whitespace-nowrap">
 						{linkItems.map((item) => (
 							<li><a href={item.href} class="hover:text-accent-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded">{item.label}</a></li>
 						))}
@@ -148,7 +151,7 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 							{ctaItem.label}
 						</a>
 					)}
-					{/* Mobile nav trigger -- below md (768px, same breakpoint
+					{/* Mobile nav trigger -- below lg (1024px since 0.28.4; was md, 768px, the same breakpoint
 					     every other responsive class in this file/the wider
 					     LuhTech dashboard already uses). The nav's own natural
 					     width (a typical 7-8 item venture nav, ~585-590px)
@@ -164,14 +167,14 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 						aria-expanded="false"
 						aria-controls="mobile-nav-panel"
 						aria-label="Open navigation"
-						class="md:hidden flex items-center justify-center w-9 h-9 rounded-md hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary"
+						class="lg:hidden flex items-center justify-center w-9 h-9 rounded-md hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary"
 					>
 						<svg id="nav-icon-open" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
 						<svg id="nav-icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="6" y1="18" x2="18" y2="6"></line></svg>
 					</button>
 				</div>
 			</nav>
-			<ul id="mobile-nav-panel" class="hidden md:hidden gap-1 px-6 pb-4 text-sm">
+			<ul id="mobile-nav-panel" class="hidden lg:hidden gap-1 px-6 pb-4 text-sm">
 				{linkItems.map((item) => (
 					<li><a href={item.href} class="block py-2 hover:text-accent-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded">{item.label}</a></li>
 				))}
