@@ -3,7 +3,7 @@
 // slides with the title on the left", lh-chat-mini's 11:50 spec item 2). At desktop the eyebrow and heading sit on the
 // left (about 340 px) and the body on the right; a board, diagram or image runs full width under that row, and text
 // after it returns to the right column. One column below lg. Sections are separated by a rule. Audiences definitions
-// keep their cards (two up in the right column); a tagged list draws as numbered rows (Block listStyle "rows").
+// keep their cards (two up in the right column); a list (also in audiences, 0.28.6) draws as numbered rows (Block listStyle "rows").
 // No section icon beside the heading: the design has none, and it narrowed the left column.
 // Every sectionKind except hero, cta, legal, article and sources renders here when the page asks for split.
 import Block from '../Block.astro';
@@ -56,9 +56,11 @@ const muted = section.sectionKind === 'status';
 					)}
 				</div>
 				<div class={`min-w-0 flex-1 ${i === 0 ? 'lg:pt-8' : ''}`}>
-					{audiences ? (
+					{audiences && run.blocks.some((b: any) => b.blockType !== 'list') ? (
 						<div class="grid gap-4 sm:grid-cols-2">
-							{run.blocks.map((b: any) => (
+							{run.blocks.map((b: any) => b.blockType === 'list' ? (
+								<div class="sm:col-span-2"><Block block={b} crossLinks={section.crossLinks} listStyle="rows" /></div>
+							) : (
 								<div class="rounded-md border border-rule p-4">
 									{icons?.block?.[b.label] && <Icon name={icons.block[b.label]} class="w-7 h-7 text-accent-primary mb-2" />}
 									<Block block={b} crossLinks={section.crossLinks} />
