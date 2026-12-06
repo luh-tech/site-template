@@ -39,3 +39,11 @@ test('0.28.6: in a split audiences section, a list draws as numbered rows, not i
   assert.match(split, /audiences && run\.blocks\.some\(\(b: any\) => b\.blockType !== 'list'\)/);
   assert.match(split, /b\.blockType === 'list' \? \(\s*<div class="sm:col-span-2"><Block block=\{b\} crossLinks=\{section\.crossLinks\} listStyle="rows" \/><\/div>/);
 });
+
+test('0.28.8: a split section heading carries no accent bar; SectionHeading keeps it by default', () => {
+  const split = read('components/sections/SplitSection.astro');
+  assert.match(split, /rule=\{false\}/);
+  const heading = read('components/SectionHeading.astro');
+  assert.match(heading, /rule = true,/);
+  assert.match(heading, /\) : rule \? \(/);
+});
