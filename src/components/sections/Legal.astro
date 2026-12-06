@@ -7,5 +7,5 @@ export interface Props { section: any }
 const { section } = Astro.props;
 ---
 <section id={section.sectionId} class="py-6 text-xs text-ink/60" data-reveal>
-	{section.blocks?.map((b: any) => <Block block={b} />)}
+	{section.blocks?.map((b: any) => <Block block={b} crossLinks={section.crossLinks} />)}
 </section>

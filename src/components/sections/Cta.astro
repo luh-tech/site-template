@@ -30,7 +30,7 @@ if (section.assetRequest && !leadCapture?.assetRequestEndpoint) {
 ---
 <section id={section.sectionId} class="py-12 text-center border-t border-ink/10" data-reveal>
 	<SectionHeading eyebrow={section.eyebrow} heading={section.heading} subheading={section.subheading} icon={sectionIcon} center class="mb-3" />
-	{section.blocks?.map((b: any) => <Block block={b} class="mb-4 max-w-xl mx-auto text-left" />)}
+	{section.blocks?.map((b: any) => <Block block={b} crossLinks={section.crossLinks} class="mb-4 max-w-xl mx-auto text-left" />)}
 	{section.assetRequest && leadCapture?.assetRequestEndpoint ? (
 		// d-2026-10-01-st-asset-request-form: a gated asset cta (page.schema.json
 		// v2.5.0 assetRequest) renders the asset form against the capture service.

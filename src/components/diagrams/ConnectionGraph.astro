@@ -19,6 +19,8 @@ export interface Node {
 	sub?: string;
 	hub?: boolean;
 	rail?: boolean;
+	/** 0.28.0 (content/page 2.12.0): an id from the shared line-icon set, drawn in a plain box above the label. */
+	icon?: string;
 }
 export interface Edge {
 	from: string;
@@ -26,6 +28,8 @@ export interface Edge {
 	label?: string;
 }
 import { layerGraph } from '../../lib/graphLayout';
+import { icons } from '@lucide/astro';
+import { iconFor } from '../../lib/icons';
 export interface Props {
 	diagramId: string;
 	nodes: Node[];
@@ -92,7 +96,13 @@ const nodeText = new Map(
 );
 const maxLabelLines = Math.max(1, ...Array.from(nodeText.values()).map((t) => t.label.length));
 const maxSubLines = Math.max(0, ...Array.from(nodeText.values()).map((t) => t.sub.length));
-const NODE_H = 20 + maxLabelLines * 18 + (maxSubLines ? 4 + maxSubLines * 14 : 0);
+// 0.28.0: a node with an icon draws it in a plain box (an outline, no fill behind the glyph) above its label;
+// when any node has one, every node gets the row, so labels stay on one line across the graph.
+const ICON_BOX = 28;
+const ICON_GLYPH = 18;
+const nodeIcons = new Map(nodes.filter((n) => n.icon).map((n) => [n.id, icons[iconFor(n.icon!, `${diagramId} node ${n.id}`)]]));
+const ICON_ROW = nodeIcons.size > 0 ? ICON_BOX + 8 : 0;
+const NODE_H = 20 + ICON_ROW + maxLabelLines * 18 + (maxSubLines ? 4 + maxSubLines * 14 : 0);
 const ROW_GAP = 28;
 const PAD = 24;
 const EDGE_WRAP = 24;
@@ -300,9 +310,18 @@ const ariaLabel = `Connection graph: ${nodes.length} nodes — ${nodes.map((n) =
 				stroke-width={n.hub ? 2 : 1.25}
 				stroke-dasharray={n.rail ? '3 3' : undefined}
 			/>
+			{nodeIcons.has(n.id) && (() => {
+				const Glyph = nodeIcons.get(n.id)!;
+				return (
+					<g class="text-ink" data-node-icon={n.icon}>
+						<rect x={n.cx - ICON_BOX / 2} y={n.y + 10} width={ICON_BOX} height={ICON_BOX} rx="5" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.25" />
+						<Glyph x={n.cx - ICON_GLYPH / 2} y={n.y + 10 + (ICON_BOX - ICON_GLYPH) / 2} width={ICON_GLYPH} height={ICON_GLYPH} stroke-width="1.75" aria-hidden="true" />
+					</g>
+				);
+			})()}
 			<text
 				x={n.cx}
-				y={n.y + 10 + 14 + (maxLabelLines - nodeText.get(n.id)!.label.length) * 9}
+				y={n.y + 10 + ICON_ROW + 14 + (maxLabelLines - nodeText.get(n.id)!.label.length) * 9}
 				text-anchor="middle"
 				font-family="Inter, sans-serif"
 				font-weight="600"
@@ -313,7 +332,7 @@ const ariaLabel = `Connection graph: ${nodes.length} nodes — ${nodes.map((n) =
 			{n.sub && (
 				<text
 					x={n.cx}
-					y={n.y + 10 + maxLabelLines * 18 + 4 + 11}
+					y={n.y + 10 + ICON_ROW + maxLabelLines * 18 + 4 + 11}
 					text-anchor="middle"
 					font-family="JetBrains Mono, monospace"
 					font-size={SUB_PX}

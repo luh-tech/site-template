@@ -55,7 +55,7 @@ const unreferencedDiagrams = (section.diagrams ?? []).filter((d: any) => !refere
 		class="mb-3 max-w-2xl"
 	/>
 	<div class="max-w-2xl space-y-5">
-		{section.blocks?.map((b: any) => <Block block={b} diagrams={section.diagrams} />)}
+		{section.blocks?.map((b: any) => <Block block={b} crossLinks={section.crossLinks} diagrams={section.diagrams} />)}
 	</div>
 	{unreferencedDiagrams.length > 0 && (
 		<div class="max-w-2xl space-y-8 mt-8">
