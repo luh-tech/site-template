@@ -70,8 +70,13 @@ export function intrinsicSize(bytes, mimeType) {
   return null;
 }
 
-/** Verifies every named board. Returns { boards: [...], problems: [] }. */
-export async function verifyBoards(ids, records, rule, read) {
+/**
+ * Verifies every named board. Returns { boards: [...], problems: [] }. 0.28.3: an id in `figures` is a site figure
+ * (a board trimmed to its content, LuhTech-Business d-2026-12-05-lb-luhtech-home-ventures-programs, lh-chat-mini
+ * 2026-12-06 10:00 under L4's 08:52): its sha256 and its size against the record are checked as a board's are,
+ * but not the deck board's aspect, since a trimmed figure has its own.
+ */
+export async function verifyBoards(ids, records, rule, read, figures = new Set()) {
   const problems = [];
   const boards = [];
   const fitAspect = rule.fitWidth / rule.fitHeight;
@@ -96,12 +101,13 @@ export async function verifyBoards(ids, records, rule, read) {
       problems.push(`${id}: bytes are ${size.width} x ${size.height}, its record says ${d.width} x ${d.height}`);
       continue;
     }
+    const figure = figures.has(id);
     const aspect = size.width / size.height;
-    if (Math.abs(aspect - fitAspect) / fitAspect > rule.aspectTolerance) {
+    if (!figure && Math.abs(aspect - fitAspect) / fitAspect > rule.aspectTolerance) {
       problems.push(`${id}: aspect ${aspect.toFixed(4)} differs from the board fit's ${fitAspect.toFixed(4)} by more than ${rule.aspectTolerance} -- refused, never stretched or cropped`);
       continue;
     }
-    boards.push({ assetId: id, sha256: sha256(bytes), mimeType: rec.mimeType, width: size.width, height: size.height, file: `${id}.${ext}`, bytes });
+    boards.push({ assetId: id, sha256: sha256(bytes), mimeType: rec.mimeType, width: size.width, height: size.height, file: `${id}.${ext}`, bytes, figure });
   }
   return { boards, problems };
 }
@@ -113,7 +119,7 @@ export function buildManifest(rule, boards, base, out) {
     /** Where the bytes are, relative to the site root: Board.astro re-hashes them there at build. */
     out,
     boards: Object.fromEntries(boards.map((b) => [b.assetId, {
-      sha256: b.sha256, mimeType: b.mimeType, width: b.width, height: b.height, file: b.file, src: `${base.replace(/\/$/, '')}/${b.file}`,
+      sha256: b.sha256, mimeType: b.mimeType, width: b.width, height: b.height, file: b.file, src: `${base.replace(/\/$/, '')}/${b.file}`, ...(b.figure ? { figure: true } : {}),
     }])),
   };
 }
@@ -130,22 +136,24 @@ export function parseArgs(argv) {
   };
   const boards = [];
   for (let b = take('--board'); b !== null; b = take('--board')) boards.push(b);
+  const figures = [];
+  for (let f = take('--figure'); f !== null; f = take('--figure')) figures.push(f);
   const out = take('--out') ?? DEFAULTS.out;
   const base = take('--base') ?? DEFAULTS.base;
   const manifest = take('--manifest') ?? DEFAULTS.manifest;
   const bytes = take('--bytes');
   const [renders, ...records] = args;
-  return { renders, records, boards, out, base, manifest, bytes };
+  return { renders, records, boards, figures, out, base, manifest, bytes };
 }
 
 export async function run(argv, cwd = process.cwd()) {
   const o = parseArgs(argv);
-  if (!o.renders || o.records.length === 0 || o.boards.length === 0) {
-    throw new Error('Usage: luhtech-sync-boards <channel-renders.json> <asset-bank records file|dir>... --board <assetId>... [--out <dir>] [--base <url path>] [--manifest <file>] [--bytes <dir>]');
+  if (!o.renders || o.records.length === 0 || o.boards.length + o.figures.length === 0) {
+    throw new Error('Usage: luhtech-sync-boards <channel-renders.json> <asset-bank records file|dir>... --board <assetId>... --figure <assetId>... [--out <dir>] [--base <url path>] [--manifest <file>] [--bytes <dir>]');
   }
   const rule = boardRule(JSON.parse(readFileSync(resolve(cwd, o.renders), 'utf-8')), o.renders);
   const records = loadAssetRecords(o.records.map((p) => resolve(cwd, p)));
-  const { boards, problems } = await verifyBoards(o.boards, records, rule, byteReader(o.bytes ? resolve(cwd, o.bytes) : null));
+  const { boards, problems } = await verifyBoards([...o.boards, ...o.figures], records, rule, byteReader(o.bytes ? resolve(cwd, o.bytes) : null), new Set(o.figures));
   if (problems.length) throw new Error(`boards refused:\n  - ${problems.join('\n  - ')}`);
   const outDir = resolve(cwd, o.out);
   mkdirSync(outDir, { recursive: true });

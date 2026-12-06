@@ -9,11 +9,12 @@
 // drawn at that width; where the viewport is narrower the board holds that width and scrolls sideways inside its
 // figure (as ConnectionGraph does on a phone). The deck's legibility floor (channel-renders deck-react
 // meta.boardLayout) still refuses a board record below it and checks its word budget, but no longer sets the
-// width a page draws it at. The alt comes from the page record; the board's words are data beside it, in a details element, so
+// width a page draws it at. 0.28.3: a site figure (a board trimmed to its content, synced with --figure) keeps the
+// board's scale and is drawn at its own width (drawWidth), capped at the column. The alt comes from the page record; the board's words are data beside it, in a details element, so
 // the words a reader of the image sees are in the page. A board with no alt, no words, a minTextScale below the
 // floor or more words than the rule's budget fails the build. No style attribute and no script: a site's
 // content-security policy needs nothing new.
-import { boardAuthoringProblems, boardFor, FIGURE_COLUMN_PX, type BoardText } from '../lib/boards';
+import { boardAuthoringProblems, boardFor, drawWidth, type BoardText } from '../lib/boards';
 
 export interface Props {
 	/** The asset-bank record's assetId, synced by luhtech-sync-boards. */
@@ -32,7 +33,7 @@ const { assetId, alt, text, minTextScale, wordsLabel = 'The words on this board'
 const board = boardFor(assetId);
 const problems = boardAuthoringProblems(board, alt, text, minTextScale);
 if (problems.length) throw new Error(`Board refused: ${problems.join('; ')}`);
-const width = FIGURE_COLUMN_PX;
+const width = drawWidth(board);
 const height = Math.round((width * board.height) / board.width);
 ---
 <figure class={`relative left-1/2 -translate-x-1/2 w-[min(1140px,calc(100vw-2rem))] max-w-none ${className}`} data-board={assetId} data-board-min-text-scale={minTextScale} data-board-width={width}>
