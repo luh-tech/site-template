@@ -30,11 +30,22 @@ export interface BrandDefaultsOptions {
    * on upgrade; a site moves only when it passes 'page'.
    */
   seo?: 'brand' | 'page';
+  /**
+   * 0.28.5: 'drop' (the default) is today's behaviour, an authored hero subheading on "/" is dropped with a warning.
+   * 'page' keeps it: the H1 stays the brand tagline and the subheading is the home's own second line (L4 2026-12-06
+   * 12:08, luh.tech "A venture studio for the built environment. A shared record for buildings."). With 'page' and no
+   * authored subheading the build fails.
+   */
+  heroSubheading?: 'drop' | 'page';
 }
 
 export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand, options: BrandDefaultsOptions = {}): LoadedPage {
   const heroLede = options.heroLede ?? 'brand';
   const seoFrom = options.seo ?? 'brand';
+  const heroSubheading = options.heroSubheading ?? 'drop';
+  if (heroSubheading !== 'drop' && heroSubheading !== 'page') {
+    throw new Error(`[site-template] applyBrandDefaults: options.heroSubheading must be 'drop' or 'page', not ${JSON.stringify(heroSubheading)}`);
+  }
   if (seoFrom !== 'brand' && seoFrom !== 'page') {
     throw new Error(`[site-template] applyBrandDefaults: options.seo must be 'brand' or 'page', not ${JSON.stringify(seoFrom)}`);
   }
@@ -60,7 +71,13 @@ export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand, options
     // 0.26.0: an authored subheading was written for the authored heading the tagline replaces, so beside the
     // tagline and the oneLiner it restated or contradicted them (two stacked intro lines on every venture site).
     // On "/" the hero is the brand's two lines; an authored subheading is dropped with the same build warning.
-    if (hero.subheading) {
+    if (heroSubheading === 'page') {
+      if (!String(hero.subheading ?? '').trim()) {
+        throw new Error(
+          `[site-template] ${pageLabel}: heroSubheading 'page' on route "/" needs an authored subheading in sections[hero]; there is none.`
+        );
+      }
+    } else if (hero.subheading) {
       console.warn(
         `[site-template] ${pageLabel}: sections[hero].subheading ("${hero.subheading}") ignored on route "/" -- the hero is brand.identity.tagline and oneLiner.`
       );

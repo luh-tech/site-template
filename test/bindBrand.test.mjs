@@ -88,3 +88,24 @@ test("seo 'page' with no title fails the build, and an unknown value is refused"
   assert.throws(() => applyBrandDefaults({ ...page('/'), seo: { description: 'd' } }, brand, { seo: 'page' }), /seo 'page' on route "\/" needs seo\.title/);
   assert.throws(() => applyBrandDefaults(page('/'), brand, { seo: 'own' }), /options\.seo must be 'brand' or 'page'/);
 });
+
+// 0.28.5: options.heroSubheading 'page' keeps the authored subheading on "/" beside the tagline H1; the default drops it.
+test("heroSubheading 'page' keeps the authored subheading on \"/\"; the H1 stays the tagline", () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    const hero = applyBrandDefaults(page('/'), brand, { heroLede: 'page', heroSubheading: 'page' }).sections[0];
+    assert.equal(hero.heading, 'The tagline.');
+    assert.equal(hero.subheading, 'Authored subheading');
+    const dropped = applyBrandDefaults(page('/'), brand, { heroSubheading: 'drop' }).sections[0];
+    assert.equal('subheading' in dropped, false);
+  } finally { console.warn = warn; }
+});
+
+test("heroSubheading 'page' with no authored subheading fails the build; an unknown value is refused", () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    const p = page('/'); delete p.sections[0].subheading;
+    assert.throws(() => applyBrandDefaults(p, brand, { heroSubheading: 'page' }), /heroSubheading 'page'/);
+    assert.throws(() => applyBrandDefaults(page('/'), brand, { heroSubheading: 'keep' }), /must be 'drop' or 'page'/);
+  } finally { console.warn = warn; }
+});
