@@ -113,13 +113,18 @@ test('tampered board bytes after the sync are caught at build', async () => {
   assert.throws(() => loadBoards(root), /board board-a: board-a\.png hashes to/);
 });
 
-test('Board.astro draws at its own aspect and legible width, words as data, alt from the page, no style or script', () => {
+test('Board.astro draws at its own aspect in the 1140 px figure column, words as data, alt from the page, no style or script', () => {
   const src = readFileSync(new URL('../src/components/Board.astro', import.meta.url), 'utf8');
   const front = src.slice(0, src.indexOf('---', 3));
   const markup = src.slice(src.indexOf('---', 3) + 3);
   assert.match(front, /const board = boardFor\(assetId\);/);
   assert.match(front, /if \(problems\.length\) throw new Error/);
-  assert.match(front, /const width = legibleWidth\(board\.rule, minTextScale\);/);
+  // 0.28.1 (L4 2026-12-06 06:00): the page draws a board at the figure column, not at the deck floor's width.
+  assert.match(front, /const width = FIGURE_COLUMN_PX;/);
+  assert.doesNotMatch(front, /legibleWidth\(/);
+  const fig = markup.match(/<figure\b[^>]*>/)[0];
+  assert.match(fig, /w-\[min\(1140px,calc\(100vw-2rem\)\)\]/);
+  assert.match(fig, /left-1\/2 -translate-x-1\/2/);
   assert.match(front, /const height = Math\.round\(\(width \* board\.height\) \/ board\.width\);/);
   const img = markup.match(/<img\b[^>]*>/)[0];
   for (const a of [/src=\{board\.src\}/, /alt=\{alt\}/, /width=\{width\}/, /height=\{height\}/, /\bmax-w-none\b/, /\bh-auto\b/]) assert.match(img, a);
@@ -128,4 +133,9 @@ test('Board.astro draws at its own aspect and legible width, words as data, alt 
   for (const a of [/overflow-x-auto/, /role="region"/, /tabindex="0"/, /aria-label=\{alt\}/]) assert.match(region, a);
   assert.match(markup, /<details\b[\s\S]*\{text\.map\(/);
   assert.doesNotMatch(markup, /\sstyle=|<style|<script|\son[a-z]+=/i);
+});
+
+test('0.28.1: the figure column is 1140 px, the width the figures were approved at on the design canvas', async () => {
+  const { FIGURE_COLUMN_PX } = await import('../src/lib/boards.ts');
+  assert.equal(FIGURE_COLUMN_PX, 1140);
 });

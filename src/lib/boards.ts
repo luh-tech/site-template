@@ -70,6 +70,14 @@ export function scaleAt(rule: BoardRule, minTextScale: number, drawnWidth: numbe
 }
 
 /** The narrowest width (CSS px, whole) at which the board's smallest type still meets the floor. */
+/**
+ * 0.28.1 (L4 2026-12-06 06:00, "Approved template bump"): on a page a board is drawn in the site's figure
+ * column, the width the figures are drawn at on the design canvas where they were approved, and scales to fit
+ * it. The deck's legibility floor (minTextScale) stays the rule for decks and for banking; on a site it does not
+ * set the display width. Below this width the board holds it and scrolls sideways inside its own region.
+ */
+export const FIGURE_COLUMN_PX = 1140;
+
 export function legibleWidth(rule: BoardRule, minTextScale: number): number {
   return Math.ceil((rule.fitWidth * rule.minTextScaleFloor) / minTextScale - 1e-9);
 }

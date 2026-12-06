@@ -4,14 +4,16 @@
 //
 // An asset-bank diagram record (bankType diagram), its bytes verified against the record's sha256 by
 // bin/luhtech-sync-boards.mjs and re-hashed at build (src/lib/boards.ts), drawn on the ground at its own aspect
-// -- width and height from the bytes, never stretched or cropped -- and no narrower than the width at which its
-// smallest type meets the legibility floor of schema-registry channel-renders deck-react meta.boardLayout. Where
-// the column is narrower the board scrolls sideways inside its figure at that size (as ConnectionGraph does on
-// a phone). The alt comes from the page record; the board's words are data beside it, in a details element, so
+// -- width and height from the bytes, never stretched or cropped. 0.28.1: it breaks out of the text column to the
+// site's figure column (FIGURE_COLUMN_PX, 1140 px: the width the figures are drawn at on the design canvas) and is
+// drawn at that width; where the viewport is narrower the board holds that width and scrolls sideways inside its
+// figure (as ConnectionGraph does on a phone). The deck's legibility floor (channel-renders deck-react
+// meta.boardLayout) still refuses a board record below it and checks its word budget, but no longer sets the
+// width a page draws it at. The alt comes from the page record; the board's words are data beside it, in a details element, so
 // the words a reader of the image sees are in the page. A board with no alt, no words, a minTextScale below the
 // floor or more words than the rule's budget fails the build. No style attribute and no script: a site's
 // content-security policy needs nothing new.
-import { boardAuthoringProblems, boardFor, legibleWidth, type BoardText } from '../lib/boards';
+import { boardAuthoringProblems, boardFor, FIGURE_COLUMN_PX, type BoardText } from '../lib/boards';
 
 export interface Props {
 	/** The asset-bank record's assetId, synced by luhtech-sync-boards. */
@@ -30,10 +32,10 @@ const { assetId, alt, text, minTextScale, wordsLabel = 'The words on this board'
 const board = boardFor(assetId);
 const problems = boardAuthoringProblems(board, alt, text, minTextScale);
 if (problems.length) throw new Error(`Board refused: ${problems.join('; ')}`);
-const width = legibleWidth(board.rule, minTextScale);
+const width = FIGURE_COLUMN_PX;
 const height = Math.round((width * board.height) / board.width);
 ---
-<figure class={className} data-board={assetId} data-board-min-text-scale={minTextScale} data-board-width={width}>
+<figure class={`relative left-1/2 -translate-x-1/2 w-[min(1140px,calc(100vw-2rem))] max-w-none ${className}`} data-board={assetId} data-board-min-text-scale={minTextScale} data-board-width={width}>
 	<div class="overflow-x-auto" role="region" aria-label={alt} tabindex="0" data-board-scroll>
 		<img src={board.src} alt={alt} width={width} height={height} class="block max-w-none h-auto mx-auto" loading="lazy" decoding="async" />
 	</div>
