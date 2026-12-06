@@ -56,3 +56,21 @@ test('0.28.8: every icon in the shared set names a lucide icon the installed @lu
     assert.match(index, new RegExp(`default as ${name} \\}`), `lucide exports ${name}`);
   }
 });
+
+test('0.29.0 (content/page 2.13.0): a row draws its eyebrow, its icon in a plain box and its title as a link', () => {
+  const block = read('components/Block.astro');
+  assert.match(block, /it\.eyebrow && <p class="font-mono text-xs uppercase tracking-wide text-accent-primary mb-1">\{it\.eyebrow\}<\/p>/);
+  assert.match(block, /data-row-icon=\{it\.icon\}/);
+  assert.match(block, /<Icon name=\{it\.icon\}/);
+  assert.match(block, /it\.label && it\.href && \(/);
+});
+
+test('0.29.0: board link areas are real anchors in an SVG overlay, named by their label, with no style attribute', () => {
+  const board = read('components/Board.astro');
+  assert.match(board, /viewBox="0 0 1 1" preserveAspectRatio="none"/);
+  assert.match(board, /<a href=\{l\.href\} aria-label=\{l\.label\}/);
+  assert.match(board, /<rect x=\{l\.x\} y=\{l\.y\} width=\{l\.w\} height=\{l\.h\}/);
+  assert.match(board, /group-focus-visible:stroke-accent-primary/);
+  const markup = board.split('---').slice(2).join('---');
+  assert.doesNotMatch(markup, /\sstyle=/);
+});

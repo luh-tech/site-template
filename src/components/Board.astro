@@ -27,9 +27,11 @@ export interface Props {
 	minTextScale: number;
 	/** The details element's summary. */
 	wordsLabel?: string;
+	/** 0.29.0 (content/page 2.13.0): link areas over the board, in fractions of it; each is a real anchor with its label as its name. */
+	links?: { label: string; href: string; x: number; y: number; w: number; h: number; brandRef?: string }[];
 	class?: string;
 }
-const { assetId, alt, text, minTextScale, wordsLabel = 'The words on this board', class: className = 'my-8' } = Astro.props;
+const { assetId, alt, text, minTextScale, wordsLabel = 'The words on this board', links = [], class: className = 'my-8' } = Astro.props;
 const board = boardFor(assetId);
 const problems = boardAuthoringProblems(board, alt, text, minTextScale);
 if (problems.length) throw new Error(`Board refused: ${problems.join('; ')}`);
@@ -38,7 +40,19 @@ const height = Math.round((width * board.height) / board.width);
 ---
 <figure class={`relative left-1/2 -translate-x-1/2 w-[min(1140px,calc(100vw-2rem))] max-w-none ${className}`} data-board={assetId} data-board-min-text-scale={minTextScale} data-board-width={width}>
 	<div class="overflow-x-auto" role="region" aria-label={alt} tabindex="0" data-board-scroll>
-		<img src={board.src} alt={alt} width={width} height={height} class="block max-w-none h-auto mx-auto" loading="lazy" decoding="async" />
+		<div class="relative mx-auto w-fit" data-board-links={links.length || undefined}>
+			<img src={board.src} alt={alt} width={width} height={height} class="block max-w-none h-auto mx-auto" loading="lazy" decoding="async" />
+			{links.length > 0 && (
+				<svg class="absolute inset-0 w-full h-full" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="false">
+					{links.map((l) => (
+						<a href={l.href} aria-label={l.label} class="group outline-none" data-board-link={l.brandRef ?? ''} {...(l.href.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+							<rect x={l.x} y={l.y} width={l.w} height={l.h} rx="0.004" vector-effect="non-scaling-stroke"
+								class="fill-transparent stroke-transparent [stroke-width:2] transition-all duration-150 group-hover:stroke-accent-primary group-hover:fill-accent-primary/10 group-focus-visible:stroke-accent-primary group-focus-visible:fill-accent-primary/10 group-hover:drop-shadow-[0_0_8px_rgba(118,172,252,0.6)] group-focus-visible:drop-shadow-[0_0_8px_rgba(118,172,252,0.6)]" />
+						</a>
+					))}
+				</svg>
+			)}
+		</div>
 	</div>
 	{/* 0.28.5 (L4 2026-12-06 11:33, "the drop down of 'words on this page' needs to come off"): the words stay in the
 	     page for screen readers and the lexicon check reads them from the record, but nothing is shown. */}
