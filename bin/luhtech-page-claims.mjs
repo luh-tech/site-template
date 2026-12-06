@@ -20,6 +20,11 @@
  * Exit 0: every built claim's sourcedStatus <= real feature status (or null,
  *         which skips the ceiling but still requires featureRef to resolve).
  * Exit 1: any built claim exceeds real status, or featureRef is dangling.
+ *
+ * 0.28.0 (content/page 2.12.0): a list item's status tag is held to the same ceiling. A tag whose status
+ * asserts built or running work names its feature in featureRef, and the status's rung must sit at or
+ * below the feature's real one: built -> operational; demonstration, in-development, in-progress ->
+ * partial. Other statuses (planned, concept, not-built ...) assert nothing built and are not resolved.
  */
 import { readFileSync } from 'node:fs';
 
@@ -55,8 +60,19 @@ const ROADMAP_STATUS_TO_LADDER = {
 // PRODUCTION, etc.) -> the same ladder.
 const FEATURE_JSON_STATUS_TO_LADDER = {
   PLANNED: 'planned',
+  // 0.28.0: feature.schema.json's enum carries IN_DEVELOPMENT (built in part, not complete), which this
+  // map lacked, so a featureRef to such a feature threw "unrecognized status" instead of resolving.
+  IN_DEVELOPMENT: 'partial',
   BETA: 'partial',
   PRODUCTION: 'operational',
+};
+
+// content/page 2.12.0 statusTag: the rung each built-asserting status claims.
+const TAG_STATUS_TO_LADDER = {
+  built: 'operational',
+  demonstration: 'partial',
+  'in-development': 'partial',
+  'in-progress': 'partial',
 };
 
 const [, , pagePath] = process.argv;
@@ -152,7 +168,34 @@ async function main() {
     }
   }
 
-  console.log(`\nluhtech-page-claims: ${claims.length} claim(s), ${checked} built-claim(s) resolved, ${violations} violation(s).`);
+  const tags = (page.sections ?? []).flatMap((s) =>
+    (s.blocks ?? []).flatMap((b, bi) => (b.items ?? []).map((it, ii) => ({ ...(it.tag ?? {}), where: `${s.sectionId}/blocks[${bi}].items[${ii}]` }))),
+  ).filter((t) => t.status && TAG_STATUS_TO_LADDER[t.status]);
+  for (const tag of tags) {
+    if (!tag.featureRef) {
+      console.error(`[VIOLATION] ${tag.where}: status "${tag.status}" with no featureRef (schema should have rejected this)`);
+      violations++;
+      continue;
+    }
+    checked++;
+    let realStatus;
+    try {
+      realStatus = await resolveFeatureStatus(tag.featureRef);
+    } catch (err) {
+      console.error(`[VIOLATION] ${tag.where}: ${err.message}`);
+      violations++;
+      continue;
+    }
+    const claimed = TAG_STATUS_TO_LADDER[tag.status];
+    if (ladderIndex(claimed) > ladderIndex(realStatus)) {
+      console.error(`[VIOLATION] ${tag.where}: tag "${tag.status}" claims ${claimed} but real feature status is "${realStatus}" (${tag.featureRef})`);
+      violations++;
+    } else {
+      console.log(`[ok] ${tag.where}: tag "${tag.status}" (${claimed}) <= real "${realStatus}"`);
+    }
+  }
+
+  console.log(`\nluhtech-page-claims: ${claims.length} claim(s), ${tags.length} built-status tag(s), ${checked} resolved, ${violations} violation(s).`);
   if (violations > 0) process.exit(1);
 }
 
