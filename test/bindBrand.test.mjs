@@ -31,3 +31,42 @@ test('an interior page keeps its own heading and subheading', () => {
   assert.equal(hero.heading, 'Authored heading');
   assert.equal(hero.subheading, 'Authored subheading');
 });
+
+// 0.27.0: options.heroLede 'page' keeps the authored lede on "/"; the default is unchanged.
+test("heroLede 'page' keeps the authored lede on \"/\"; the H1, subheading and seo stay brand-derived", () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    const bound = applyBrandDefaults(page('/'), brand, { heroLede: 'page' });
+    const hero = bound.sections[0];
+    assert.equal(hero.heading, 'The tagline.');
+    assert.equal('subheading' in hero, false);
+    assert.deepEqual(hero.blocks, [{ blockType: 'lede', text: 'Authored lede' }]);
+    assert.equal(bound.seo.description, 'The one line.');
+    assert.equal(bound.seo.title, 'Acme — The one line.');
+  } finally { console.warn = warn; }
+});
+
+test("the default (and heroLede 'brand') still sets the lede to the oneLiner", () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    for (const opts of [undefined, { heroLede: 'brand' }]) {
+      const hero = applyBrandDefaults(page('/'), brand, opts).sections[0];
+      assert.deepEqual(hero.blocks, [{ blockType: 'lede', text: 'The one line.' }]);
+    }
+  } finally { console.warn = warn; }
+});
+
+test("heroLede 'page' with no authored lede fails the build, with no fallback to the oneLiner", () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    const p = page('/'); p.sections[0].blocks = [];
+    assert.throws(() => applyBrandDefaults(p, brand, { heroLede: 'page' }), /heroLede 'page'/);
+    assert.throws(() => applyBrandDefaults(page('/'), brand, { heroLede: 'banner' }), /must be 'brand' or 'page'/);
+  } finally { console.warn = warn; }
+});
+
+test("heroLede 'page' changes nothing on an interior page", () => {
+  const hero = applyBrandDefaults(page('/about'), brand, { heroLede: 'page' }).sections[0];
+  assert.equal(hero.heading, 'Authored heading');
+  assert.deepEqual(hero.blocks, [{ blockType: 'lede', text: 'Authored lede' }]);
+});

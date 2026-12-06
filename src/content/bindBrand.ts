@@ -14,7 +14,22 @@ import type { LoadedBrand } from './loadBrand.js';
  * instances, not a runtime override, for the same schema-required-field
  * reason the "/" override can't be a conditional "if empty" check either.
  */
-export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand): LoadedPage {
+/**
+ * 0.27.0: options.heroLede. 'brand' (the default) is the behaviour above: on "/" the lede is brand.identity.oneLiner.
+ * 'page' keeps the hero's own authored lede block on "/" -- a site opts in when its home opening is longer than the
+ * roster descriptor the oneLiner is (brand-identity caps it at 150 characters). The H1 stays the tagline, the subheading
+ * is still dropped and seo stays brand-derived either way. With 'page' and no authored lede the build fails: there is
+ * no silent fallback to the oneLiner.
+ */
+export interface BrandDefaultsOptions {
+  heroLede?: 'brand' | 'page';
+}
+
+export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand, options: BrandDefaultsOptions = {}): LoadedPage {
+  const heroLede = options.heroLede ?? 'brand';
+  if (heroLede !== 'brand' && heroLede !== 'page') {
+    throw new Error(`[site-template] applyBrandDefaults: options.heroLede must be 'brand' or 'page', not ${JSON.stringify(heroLede)}`);
+  }
   const route = page.route as string;
   const pageLabel = (page.pageId ?? page.$id ?? '(page)') as string;
   const sections = ((page.sections as any[]) ?? []).map((s) => ({ ...s }));
@@ -43,9 +58,17 @@ export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand): Loaded
 
     const blocks = [...(hero.blocks ?? [])];
     const ledeIdx = blocks.findIndex((b: any) => b.blockType === 'lede');
-    const ledeBlock = { blockType: 'lede', text: brand.identity.oneLiner };
-    if (ledeIdx !== -1) blocks[ledeIdx] = ledeBlock;
-    else blocks.unshift(ledeBlock);
+    if (heroLede === 'page') {
+      if (ledeIdx === -1 || !String(blocks[ledeIdx].text ?? '').trim()) {
+        throw new Error(
+          `[site-template] ${pageLabel}: heroLede 'page' on route "/" needs an authored lede block in sections[hero]; there is none, and the oneLiner is not used in its place.`
+        );
+      }
+    } else {
+      const ledeBlock = { blockType: 'lede', text: brand.identity.oneLiner };
+      if (ledeIdx !== -1) blocks[ledeIdx] = ledeBlock;
+      else blocks.unshift(ledeBlock);
+    }
     hero.blocks = blocks;
 
     sections[heroIdx] = hero;
