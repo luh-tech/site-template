@@ -12,7 +12,7 @@ export const ICONS = {
 	'integration-plug': 'Plug',
 	'sync-loop': 'RefreshCw',
 	'hard-hat': 'HardHat',
-	'building': 'Building2',
+	'building': 'Building', // 0.28.8: Building2 was renamed BuildingComplex in @lucide/astro 1.46 and is gone from its icons; Building exists in every 1.x
 	'field-team': 'Construction',
 	'zone-map': 'Map',
 	'audit-trail': 'ClipboardList',
