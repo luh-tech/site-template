@@ -70,3 +70,21 @@ test("heroLede 'page' changes nothing on an interior page", () => {
   assert.equal(hero.heading, 'Authored heading');
   assert.deepEqual(hero.blocks, [{ blockType: 'lede', text: 'Authored lede' }]);
 });
+
+// 0.28.2: options.seo 'page' keeps the home record's own title and description on "/"; the default is unchanged.
+test("seo 'page' keeps the home record's seo on \"/\"; the default stays brand-derived", () => {
+  const withSeo = { ...page('/'), seo: { title: 'Ectropy · One record, tied to its place in the building', description: 'The lede.' } };
+  const own = applyBrandDefaults(withSeo, brand, { seo: 'page' });
+  assert.equal(own.seo.title, 'Ectropy · One record, tied to its place in the building');
+  assert.equal(own.seo.description, 'The lede.');
+  for (const opts of [undefined, { seo: 'brand' }]) {
+    const b = applyBrandDefaults(withSeo, brand, opts);
+    assert.equal(b.seo.title, `${brand.identity.name} — ${brand.identity.oneLiner}`);
+    assert.equal(b.seo.description, brand.identity.oneLiner);
+  }
+});
+
+test("seo 'page' with no title fails the build, and an unknown value is refused", () => {
+  assert.throws(() => applyBrandDefaults({ ...page('/'), seo: { description: 'd' } }, brand, { seo: 'page' }), /seo 'page' on route "\/" needs seo\.title/);
+  assert.throws(() => applyBrandDefaults(page('/'), brand, { seo: 'own' }), /options\.seo must be 'brand' or 'page'/);
+});
