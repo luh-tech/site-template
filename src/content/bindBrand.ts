@@ -37,12 +37,22 @@ export interface BrandDefaultsOptions {
    * authored subheading the build fails.
    */
   heroSubheading?: 'drop' | 'page';
+  /**
+   * 0.28.7: 'brand' (the default) is today's behaviour, the H1 on "/" is brand.identity.tagline. 'page' keeps the hero's
+   * own authored heading as the H1 -- for a home whose reviewed headline is not the brand's tagline (ectropy.ai's locked
+   * home, L4 2026-12-06 12:35; the venture homes). With 'page' and no authored heading the build fails.
+   */
+  heroHeading?: 'brand' | 'page';
 }
 
 export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand, options: BrandDefaultsOptions = {}): LoadedPage {
   const heroLede = options.heroLede ?? 'brand';
   const seoFrom = options.seo ?? 'brand';
   const heroSubheading = options.heroSubheading ?? 'drop';
+  const heroHeading = options.heroHeading ?? 'brand';
+  if (heroHeading !== 'brand' && heroHeading !== 'page') {
+    throw new Error(`[site-template] applyBrandDefaults: options.heroHeading must be 'brand' or 'page', not ${JSON.stringify(heroHeading)}`);
+  }
   if (heroSubheading !== 'drop' && heroSubheading !== 'page') {
     throw new Error(`[site-template] applyBrandDefaults: options.heroSubheading must be 'drop' or 'page', not ${JSON.stringify(heroSubheading)}`);
   }
@@ -62,12 +72,18 @@ export function applyBrandDefaults(page: LoadedPage, brand: LoadedBrand, options
   const heroIdx = sections.findIndex((s) => s.sectionKind === 'hero');
   if (heroIdx !== -1) {
     const hero = { ...sections[heroIdx] };
-    if (hero.heading && hero.heading !== brand.identity.tagline) {
-      console.warn(
-        `[site-template] ${pageLabel}: sections[hero].heading ("${hero.heading}") ignored on route "/" -- using brand.identity.tagline instead.`
-      );
+    if (heroHeading === 'page') {
+      if (!String(hero.heading ?? '').trim()) {
+        throw new Error(`[site-template] ${pageLabel}: heroHeading 'page' on route "/" needs an authored heading in sections[hero]; there is none.`);
+      }
+    } else {
+      if (hero.heading && hero.heading !== brand.identity.tagline) {
+        console.warn(
+          `[site-template] ${pageLabel}: sections[hero].heading ("${hero.heading}") ignored on route "/" -- using brand.identity.tagline instead.`
+        );
+      }
+      hero.heading = brand.identity.tagline;
     }
-    hero.heading = brand.identity.tagline;
     // 0.26.0: an authored subheading was written for the authored heading the tagline replaces, so beside the
     // tagline and the oneLiner it restated or contradicted them (two stacked intro lines on every venture site).
     // On "/" the hero is the brand's two lines; an authored subheading is dropped with the same build warning.
