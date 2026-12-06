@@ -31,6 +31,8 @@ export interface Props {
 	center?: boolean;
 	headingClass?: string;
 	subheadingClass?: string;
+	/** 0.28.8: false drops the accent bar beside the heading (the split layout; L4 2026-12-06 14:14 on luh.tech's 'The portfolio'). */
+	rule?: boolean;
 	class?: string;
 }
 const {
@@ -44,6 +46,7 @@ const {
 	headingClass = 'text-2xl',
 	subheadingClass = '',
 	class: rowClass = 'mb-3',
+	rule = true,
 } = Astro.props;
 const Heading = level;
 const muted = tone === 'muted';
@@ -58,9 +61,9 @@ const ruleTone = muted ? 'bg-ink/25' : 'bg-accent-primary';
 	<div class={`flex items-center gap-3 ${center ? 'justify-center' : ''} ${rowClass}`}>
 		{icon ? (
 			<Icon name={icon} class={`w-7 h-7 ${accentTone} shrink-0`} />
-		) : (
+		) : rule ? (
 			<span class={`w-1 self-stretch min-h-[1.4em] ${ruleTone} rounded-full shrink-0`} aria-hidden="true" />
-		)}
+		) : null}
 		<Heading class={`font-display font-bold ${headingClass}`}>{heading}</Heading>
 	</div>
 )}
