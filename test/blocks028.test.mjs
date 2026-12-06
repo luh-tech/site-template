@@ -56,3 +56,8 @@ test('every section passes its crossLinks to its blocks, so a board can name a l
 		for (const m of src.matchAll(/<Block [^>]*>/g)) assert.match(m[0], /crossLinks=\{section\.crossLinks\}/, `${s}: ${m[0]}`);
 	}
 });
+
+test('a board block draws its caption under the board', () => {
+	const src = read('components/Block.astro');
+	assert.match(src, /data-board-block[\s\S]*<Board\b[\s\S]*block\.caption && <p/);
+});
