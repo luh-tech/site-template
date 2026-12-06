@@ -18,6 +18,7 @@ import Cta from './sections/Cta.astro';
 import Legal from './sections/Legal.astro';
 import Article from './sections/Article.astro';
 import VentureCard from './VentureCard.astro';
+import SplitSection from './sections/SplitSection.astro';
 
 const SECTION_COMPONENTS: Record<string, any> = {
 	hero: Hero,
@@ -68,14 +69,20 @@ export interface Props {
 	// the first is the page's real H1. Same passthrough shape as the
 	// tool-related props above; every other sectionKind ignores it.
 	headingLevel?: 'h1' | 'h2';
+	/** 0.28.5: 'split' (pass the same value SiteLayout gets) draws heading left, body right (SplitSection). */
+	layout?: 'column' | 'split';
 }
-const { section, site, companyLabel, icons, tool, toolSubmitEndpoint, route, ventureRef, headingLevel } = Astro.props;
+const { section, site, companyLabel, icons, tool, toolSubmitEndpoint, route, ventureRef, headingLevel, layout = 'column' } = Astro.props;
+const SPLIT_KINDS = new Set(['problem', 'approach', 'proof', 'audiences', 'open', 'status']);
+const split = layout === 'split' && SPLIT_KINDS.has(section.sectionKind);
 const Component = SECTION_COMPONENTS[section.sectionKind];
 if (!Component) {
 	throw new Error(`Section.astro: unknown sectionKind "${section.sectionKind}" (id: ${section.sectionId})`);
 }
 ---
-{section.sectionKind === 'cta' ? (
+{split ? (
+	<SplitSection section={section} icons={icons} />
+) : section.sectionKind === 'cta' ? (
 	<Cta section={section} leadCapture={site?.leadCapture} companyLabel={companyLabel} icons={icons} />
 ) : section.sectionKind === 'article' ? (
 	<Component section={section} icons={icons} tool={tool} toolSubmitEndpoint={toolSubmitEndpoint} route={route} ventureRef={ventureRef} headingLevel={headingLevel} />

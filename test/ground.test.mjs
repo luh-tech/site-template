@@ -9,7 +9,9 @@ const layout = read('layouts/SiteLayout.astro');
 const LB = JSON.parse(readFileSync(new URL('./fixtures/brand/luhtech-business.json', import.meta.url), 'utf8'));
 
 test('the header and footer stand on the ground, divided by the rule, not the inverted ink band', () => {
-  assert.match(layout, /<header class="bg-canvas text-ink border-b border-rule">/);
+  // 0.28.5: the default (column) header keeps the ground and the rule; layout="split" (lh-chat-mini's 11:50 spec item 1,
+  // L4 11:49 "smooth top with no bar") sits over the hero with no background or rule, and nothing else.
+  assert.match(layout, /<header class=\{split \? 'absolute inset-x-0 top-0 z-30 text-ink' : 'bg-canvas text-ink border-b border-rule'\}/);
   assert.match(layout, /<footer class="bg-canvas text-ink border-t border-rule">/);
   assert.match(layout, /<body class="bg-canvas text-ink /);
   assert.doesNotMatch(layout, /bg-ink|text-canvas\/|border-canvas|bg-canvas\//);

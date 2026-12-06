@@ -1,0 +1,35 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (p) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
+
+test('0.28.5: SiteLayout layout="split" widens main to 1200 px and is off by default', () => {
+  const layout = read('layouts/SiteLayout.astro');
+  assert.match(layout, /layout\?: 'column' \| 'split';/);
+  assert.match(layout, /layout = 'column'/);
+  assert.match(layout, /split \? 'flex-1 max-w-\[1200px\] mx-auto w-full px-6 sm:px-8 pb-16' : 'flex-1 max-w-4xl mx-auto w-full px-6 py-16'/);
+});
+
+test('0.28.5: Section draws the split kinds through SplitSection only when asked; hero, cta, legal, article and sources keep their own', () => {
+  const section = read('components/Section.astro');
+  assert.match(section, /const SPLIT_KINDS = new Set\(\['problem', 'approach', 'proof', 'audiences', 'open', 'status'\]\);/);
+  assert.match(section, /const split = layout === 'split' && SPLIT_KINDS\.has\(section\.sectionKind\);/);
+  assert.match(section, /\{split \? \(\s*<SplitSection section=\{section\} icons=\{icons\} \/>/);
+});
+
+test('0.28.5: SplitSection keeps block order, puts the heading left and figures full width', () => {
+  const split = read('components/sections/SplitSection.astro');
+  assert.match(split, /const FIGURE_KINDS = new Set\(\['board', 'diagram', 'image'\]\);/);
+  assert.match(split, /lg:flex-\[0_1_340px\]/);
+  assert.match(split, /listStyle="rows"/);
+  assert.doesNotMatch(split, /\sstyle=|<style|<script/i);
+});
+
+test('0.28.5: a tagged list in rows style is a numbered, ruled ordered list; the default stays a stack', () => {
+  const block = read('components/Block.astro');
+  assert.match(block, /listStyle = 'stack'/);
+  assert.match(block, /<ol class="border-t border-rule" data-tagged-list data-list-style="rows">/);
+  assert.match(block, /String\(i \+ 1\)\.padStart\(2, '0'\)/);
+  assert.match(block, /border-b border-rule/);
+});

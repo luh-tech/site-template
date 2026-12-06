@@ -10,7 +10,7 @@
 // figure (as ConnectionGraph does on a phone). The deck's legibility floor (channel-renders deck-react
 // meta.boardLayout) still refuses a board record below it and checks its word budget, but no longer sets the
 // width a page draws it at. 0.28.3: a site figure (a board trimmed to its content, synced with --figure) keeps the
-// board's scale and is drawn at its own width (drawWidth), capped at the column. The alt comes from the page record; the board's words are data beside it, in a details element, so
+// board's scale and is drawn at its own width (drawWidth), capped at the column. The alt comes from the page record; the board's words are data beside it, visually hidden since 0.28.5, so
 // the words a reader of the image sees are in the page. A board with no alt, no words, a minTextScale below the
 // floor or more words than the rule's budget fails the build. No style attribute and no script: a site's
 // content-security policy needs nothing new.
@@ -40,10 +40,12 @@ const height = Math.round((width * board.height) / board.width);
 	<div class="overflow-x-auto" role="region" aria-label={alt} tabindex="0" data-board-scroll>
 		<img src={board.src} alt={alt} width={width} height={height} class="block max-w-none h-auto mx-auto" loading="lazy" decoding="async" />
 	</div>
-	<details class="mt-3 text-sm text-muted">
-		<summary class="cursor-pointer">{wordsLabel}</summary>
-		<ul class="mt-2 space-y-1">
+	{/* 0.28.5 (L4 2026-12-06 11:33, "the drop down of 'words on this page' needs to come off"): the words stay in the
+	     page for screen readers and the lexicon check reads them from the record, but nothing is shown. */}
+	<div class="sr-only">
+		<p>{wordsLabel}</p>
+		<ul>
 			{text.map((t) => <li>{typeof t === 'string' ? t : t.value}</li>)}
 		</ul>
-	</details>
+	</div>
 </figure>

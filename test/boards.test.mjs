@@ -131,7 +131,9 @@ test('Board.astro draws at its own aspect in the 1140 px figure column, words as
   assert.doesNotMatch(img, /object-(cover|fill)|w-full/, 'never stretched or cropped');
   const region = markup.match(/<div\b[^>]*data-board-scroll[^>]*>/)[0];
   for (const a of [/overflow-x-auto/, /role="region"/, /tabindex="0"/, /aria-label=\{alt\}/]) assert.match(region, a);
-  assert.match(markup, /<details\b[\s\S]*\{text\.map\(/);
+  // 0.28.5 (L4 2026-12-06 11:33): no visible disclosure; the words stay in the page, visually hidden, for screen readers.
+  assert.match(markup, /<div class="sr-only">[\s\S]*\{text\.map\(/);
+  assert.doesNotMatch(markup, /<details\b/);
   assert.doesNotMatch(markup, /\sstyle=|<style|<script|\son[a-z]+=/i);
 });
 

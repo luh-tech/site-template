@@ -34,8 +34,15 @@ export interface Props {
 	 * reads the page CSP context and logs no warning. Turning it on without security.csp fails the build.
 	 */
 	cspMarkHashes?: boolean;
+	/**
+	 * 0.28.5 (L4 2026-12-06 11:33 and 11:49; lh-chat-mini's 11:50 spec items 1 and 2): 'split' draws the header with no
+	 * bar over the page's first section (the hero image runs to the top), widens main to 1200 px and is the value each
+	 * <Section layout> takes. 'column' (the default) is the layout every site has today.
+	 */
+	layout?: 'column' | 'split';
 }
-const { site, page, brand, ground, cspMarkHashes = false } = Astro.props as Props;
+const { site, page, brand, ground, cspMarkHashes = false, layout = 'column' } = Astro.props as Props;
+const split = layout === 'split';
 
 if (cspMarkHashes) {
 	const csp = Astro.csp;
@@ -119,11 +126,11 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 		/>
 		<slot name="head" />
 	</head>
-	<body class="bg-canvas text-ink min-h-screen flex flex-col font-body">
+	<body class="bg-canvas text-ink min-h-screen flex flex-col font-body relative">
 		<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-accent-primary focus:text-canvas focus:rounded-md">
 			Skip to content
 		</a>
-		<header class="bg-canvas text-ink border-b border-rule">
+		<header class={split ? 'absolute inset-x-0 top-0 z-30 text-ink' : 'bg-canvas text-ink border-b border-rule'} data-header-layout={layout}>
 			{/* 0.28.4: the header row spans the 1140 px figure column (FIGURE_COLUMN_PX), not the 896 px text column, with a
 			     gap between the mark and the links and the links held to one line; below lg (1024 px) the links collapse to
 			     the menu. At 896 px a lockup and a five-item nav touched and wrapped (eb-cli-mini, live ectropy.ai, 2026-12-06). */}
@@ -174,17 +181,17 @@ const linkItems = nav.filter((item) => item !== ctaItem);
 					</button>
 				</div>
 			</nav>
-			<ul id="mobile-nav-panel" class="hidden lg:hidden gap-1 px-6 pb-4 text-sm">
+			<ul id="mobile-nav-panel" class={`hidden lg:hidden gap-1 px-6 pb-4 text-sm ${split ? 'bg-canvas' : ''}`}>
 				{linkItems.map((item) => (
 					<li><a href={item.href} class="block py-2 hover:text-accent-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded">{item.label}</a></li>
 				))}
 			</ul>
 		</header>
-		<main id="main-content" class="flex-1 max-w-4xl mx-auto w-full px-6 py-16">
+		<main id="main-content" class={split ? 'flex-1 max-w-[1200px] mx-auto w-full px-6 sm:px-8 pb-16' : 'flex-1 max-w-4xl mx-auto w-full px-6 py-16'} data-layout={layout}>
 			<slot />
 		</main>
 		<footer class="bg-canvas text-ink border-t border-rule">
-			<div class="max-w-4xl mx-auto px-6 py-8 text-sm text-muted flex items-center justify-between flex-wrap gap-3">
+			<div class={`${split ? 'max-w-[1200px] sm:px-8' : 'max-w-4xl'} mx-auto px-6 py-8 text-sm text-muted flex items-center justify-between flex-wrap gap-3`}>
 				{!footer.parentHref && <span>{footer.legalLine}</span>}
 				{footer.parentHref && (
 					<a href={footer.parentHref} class="hover:text-ink transition-colors">{footer.legalLine}</a>
