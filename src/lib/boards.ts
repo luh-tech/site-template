@@ -32,6 +32,8 @@ export interface BoardEntry {
   height: number;
   src: string;
   rule: BoardRule;
+  /** 0.28.3: a site figure, a board trimmed to its content (synced with --figure). */
+  figure?: boolean;
 }
 
 export type BoardText = string | { role?: string; value: string };
@@ -50,7 +52,7 @@ export function loadBoards(siteRoot: string = process.cwd()): { rule: BoardRule;
   for (const [assetId, b] of Object.entries<any>(manifest.boards ?? {})) {
     const got = createHash('sha256').update(readFileSync(join(siteRoot, manifest.out, b.file))).digest('hex');
     if (got !== b.sha256) throw new Error(`board ${assetId}: ${b.file} hashes to ${got}, the manifest says ${b.sha256} -- re-run luhtech-sync-boards`);
-    boards[assetId] = { assetId, sha256: b.sha256, mimeType: b.mimeType, width: b.width, height: b.height, src: b.src, rule };
+    boards[assetId] = { assetId, sha256: b.sha256, mimeType: b.mimeType, width: b.width, height: b.height, src: b.src, rule, figure: b.figure === true };
   }
   const out = { rule, boards };
   cache.set(siteRoot, out);
@@ -77,6 +79,16 @@ export function scaleAt(rule: BoardRule, minTextScale: number, drawnWidth: numbe
  * set the display width. Below this width the board holds it and scrolls sideways inside its own region.
  */
 export const FIGURE_COLUMN_PX = 1140;
+
+/**
+ * 0.28.3: the width a board or figure is drawn at on a page. A board fills the figure column. A site figure keeps
+ * the board's scale (its pixels over the board's 2x frame width, times the column), so its type is the size the
+ * framed board's was, and is capped at the column.
+ */
+export function drawWidth(b: Pick<BoardEntry, 'width' | 'figure' | 'rule'>): number {
+  if (!b.figure) return FIGURE_COLUMN_PX;
+  return Math.min(FIGURE_COLUMN_PX, Math.round((b.width * FIGURE_COLUMN_PX) / (2 * b.rule.fitWidth)));
+}
 
 export function legibleWidth(rule: BoardRule, minTextScale: number): number {
   return Math.ceil((rule.fitWidth * rule.minTextScaleFloor) / minTextScale - 1e-9);

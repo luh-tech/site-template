@@ -120,7 +120,7 @@ test('Board.astro draws at its own aspect in the 1140 px figure column, words as
   assert.match(front, /const board = boardFor\(assetId\);/);
   assert.match(front, /if \(problems\.length\) throw new Error/);
   // 0.28.1 (L4 2026-12-06 06:00): the page draws a board at the figure column, not at the deck floor's width.
-  assert.match(front, /const width = FIGURE_COLUMN_PX;/);
+  assert.match(front, /const width = drawWidth\(board\);/);
   assert.doesNotMatch(front, /legibleWidth\(/);
   const fig = markup.match(/<figure\b[^>]*>/)[0];
   assert.match(fig, /w-\[min\(1140px,calc\(100vw-2rem\)\)\]/);
@@ -138,4 +138,25 @@ test('Board.astro draws at its own aspect in the 1140 px figure column, words as
 test('0.28.1: the figure column is 1140 px, the width the figures were approved at on the design canvas', async () => {
   const { FIGURE_COLUMN_PX } = await import('../src/lib/boards.ts');
   assert.equal(FIGURE_COLUMN_PX, 1140);
+});
+
+test('0.28.3: a site figure keeps the board scale and is capped at the column; a board fills it', async () => {
+  const { drawWidth } = await import('../src/lib/boards.ts');
+  const rule = { fitWidth: 1776 };
+  assert.equal(drawWidth({ width: 3552, figure: false, rule }), 1140);
+  assert.equal(drawWidth({ width: 3552, figure: true, rule }), 1140);
+  assert.equal(drawWidth({ width: 2565, figure: true, rule }), 823);
+  assert.equal(drawWidth({ width: 2068, figure: true, rule }), 664);
+  assert.equal(drawWidth({ width: 8000, figure: true, rule }), 1140);
+});
+
+test('0.28.3: --figure verifies sha256 and size but not the deck aspect; --board still refuses a trimmed aspect', async () => {
+  const root = site({ 'strip': { bytes: png(3552, 565) } });
+  await assert.rejects(run(args('strip'), root), /strip: aspect .* refused/);
+  const a = args('strip'); const i = a.indexOf('--board'); a.splice(i, 2, '--figure', 'strip');
+  const { count } = await run(a, root);
+  assert.equal(count, 1);
+  const m = JSON.parse(readFileSync(join(root, 'src/generated/boards/manifest.json'), 'utf8'));
+  assert.equal(m.boards.strip.figure, true);
+  assert.equal(m.boards.strip.height, 565);
 });
