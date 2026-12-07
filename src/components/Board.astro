@@ -15,6 +15,7 @@
 // floor or more words than the rule's budget fails the build. No style attribute and no script: a site's
 // content-security policy needs nothing new.
 import { boardAuthoringProblems, boardFor, drawWidth, type BoardText } from '../lib/boards';
+import { VENTURE_DIRECTORY } from '../lib/venture-directory.generated';
 
 export interface Props {
 	/** The asset-bank record's assetId, synced by luhtech-sync-boards. */
@@ -37,6 +38,12 @@ const problems = boardAuthoringProblems(board, alt, text, minTextScale);
 if (problems.length) throw new Error(`Board refused: ${problems.join('; ')}`);
 const width = drawWidth(board);
 const height = Math.round((width * board.height) / board.width);
+// 0.30.0: a link with brandRef is named by the venture's name from its own brand record, then its label (e.g.
+// "Qullqa, Steps 01 to 08"), so the page text never carries a sibling's name: the lexicon reads links[].label.
+const linkName = (l: { label: string; brandRef?: string }): string => {
+	const name = l.brandRef ? (VENTURE_DIRECTORY as Record<string, { name?: string }>)[l.brandRef]?.name : undefined;
+	return name ? `${name}, ${l.label}` : l.label;
+};
 ---
 <figure class={`relative left-1/2 -translate-x-1/2 w-[min(1140px,calc(100vw-2rem))] max-w-none ${className}`} data-board={assetId} data-board-min-text-scale={minTextScale} data-board-width={width}>
 	<div class="overflow-x-auto" role="region" aria-label={alt} tabindex="0" data-board-scroll>
@@ -45,7 +52,7 @@ const height = Math.round((width * board.height) / board.width);
 			{links.length > 0 && (
 				<svg class="absolute inset-0 w-full h-full" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="false">
 					{links.map((l) => (
-						<a href={l.href} aria-label={l.label} class="group outline-none" data-board-link={l.brandRef ?? ''} {...(l.href.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+						<a href={l.href} aria-label={linkName(l)} class="group outline-none" data-board-link={l.brandRef ?? ''} {...(l.href.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
 							<rect x={l.x} y={l.y} width={l.w} height={l.h} rx="0.004" vector-effect="non-scaling-stroke"
 								class="fill-transparent stroke-transparent [stroke-width:2] transition-all duration-150 group-hover:stroke-accent-primary group-hover:fill-accent-primary/10 group-focus-visible:stroke-accent-primary group-focus-visible:fill-accent-primary/10 group-hover:drop-shadow-[0_0_8px_rgba(118,172,252,0.6)] group-focus-visible:drop-shadow-[0_0_8px_rgba(118,172,252,0.6)]" />
 						</a>
