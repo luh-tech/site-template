@@ -1,0 +1,26 @@
+---
+// 0.30.0: the mini twelve-step strip on a row (content/page 2.15.0 items[].steps). Twelve cells, the row's steps lit,
+// and a release mark in the gap after step 5 (issue for construction) and after step 10 (handover), the two steps that
+// carry a releaseRef in DesConOps edition 1.1 production-system.json, where the portfolio figure draws its releases. {beside: true} draws no cells, only the label.
+export interface Props { steps: { from: number; to: number } | { beside: true }; class?: string }
+const { steps, class: className = '' } = Astro.props;
+const RELEASE_STEPS = new Set([5, 10]);
+const beside = 'beside' in steps;
+const from = beside ? 0 : (steps as { from: number }).from;
+const to = beside ? 0 : (steps as { to: number }).to;
+const pad = (n: number) => String(n).padStart(2, '0');
+const label = beside ? 'Beside the line' : from === 1 && to === 12 ? 'All twelve steps' : from === to ? `Step ${pad(from)}` : `Steps ${pad(from)}–${pad(to)}`;
+---
+<div class={`flex items-center gap-3 ${className}`} data-step-strip={beside ? 'beside' : `${from}-${to}`}>
+	{!beside && (
+		<ol class="flex gap-[3px] py-[3px]" aria-hidden="true">
+			{Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+				<li class="relative">
+					<span class={`block w-4 h-2 rounded-[2px] ${n >= from && n <= to ? 'bg-accent-primary' : 'bg-rule'}`} data-step-lit={n >= from && n <= to ? 'true' : 'false'} />
+					{RELEASE_STEPS.has(n) && <span class="absolute -right-[2px] -top-[3px] block w-px h-[14px] bg-accent-secondary" data-release-tick={n} />}
+				</li>
+			))}
+		</ol>
+	)}
+	<span class="font-mono text-xs text-ink/70">{label}</span>
+</div>

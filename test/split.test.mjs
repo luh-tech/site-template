@@ -74,3 +74,25 @@ test('0.29.0: board link areas are real anchors in an SVG overlay, named by thei
   const markup = board.split('---').slice(2).join('---');
   assert.doesNotMatch(markup, /\sstyle=/);
 });
+
+test('0.30.0 (content/page 2.15.0): a row with brandRef draws its venture mark in place of an icon, and steps draw the mini strip', () => {
+  const block = read('components/Block.astro');
+  assert.match(block, /data-row-mark=\{it\.brandRef\}/);
+  assert.match(block, /<VentureMark brandRef=\{it\.brandRef\}/);
+  assert.match(block, /it\.icon && !it\.brandRef && \(/);
+  assert.match(block, /it\.steps && <StepStrip steps=\{it\.steps\}/);
+  const strip = read('components/StepStrip.astro');
+  assert.match(strip, /RELEASE_STEPS = new Set\(\[5, 10\]\)/);
+  assert.match(strip, /length: 12/);
+  assert.match(strip, /'Beside the line'/);
+  assert.match(strip, /'All twelve steps'/);
+  assert.match(strip, /`Steps \$\{pad\(from\)\}–\$\{pad\(to\)\}`/);
+  assert.doesNotMatch(strip.split('---').slice(2).join('---'), /\sstyle=/);
+});
+
+test('0.30.0: a crossLink already drawn as a board link or a linked row gets no venture card', () => {
+  const section = read('components/Section.astro');
+  assert.match(section, /\(b\.links \?\? \[\]\)\.map\(\(l: any\) => l\.brandRef\)/);
+  assert.match(section, /it\.href\)\.map\(\(it: any\) => it\.brandRef\)/);
+  assert.match(section, /cardCrossLinks\.map\(\(cl: any\) => <VentureCard crossLink=\{cl\} \/>\)/);
+});
