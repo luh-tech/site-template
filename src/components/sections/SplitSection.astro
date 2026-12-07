@@ -27,15 +27,18 @@ for (const b of blocks) {
 	else if (runs.length && runs[runs.length - 1].kind === 'text') (runs[runs.length - 1] as { kind: 'text'; blocks: any[] }).blocks.push(b);
 	else runs.push({ kind: 'text', blocks: [b] });
 }
-if (!runs.length || runs[0].kind !== 'text') runs.unshift({ kind: 'text', blocks: [] });
+// 0.30.0: a section with no eyebrow or heading (luh.tech /ventures' figure under the intro) opens on its first run, with
+// no empty heading row above it.
+const headless = !section.eyebrow && !section.heading;
+if (!headless && (!runs.length || runs[0].kind !== 'text')) runs.unshift({ kind: 'text', blocks: [] });
 const audiences = section.sectionKind === 'audiences';
 const muted = section.sectionKind === 'status';
 ---
-<section id={section.sectionId} class="py-14 lg:py-20 border-t border-rule" data-reveal data-section-layout="split">
+<section id={section.sectionId} class={headless ? 'pb-14 lg:pb-20' : 'py-14 lg:py-20 border-t border-rule'} data-reveal data-section-layout="split">
 	{runs.map((run, i) =>
 		run.kind === 'figure' ? (
 			run.block.blockType === 'board' ? (
-				<Block block={run.block} crossLinks={section.crossLinks} diagrams={section.diagrams} class="mt-10" />
+				<Block block={run.block} crossLinks={section.crossLinks} diagrams={section.diagrams} class={headless && i === 0 ? 'mt-0' : 'mt-10'} />
 			) : (
 				<div class="mt-10 w-full">
 					<Block block={run.block} crossLinks={section.crossLinks} diagrams={section.diagrams} />

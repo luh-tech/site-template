@@ -11,7 +11,7 @@ const to = beside ? 0 : (steps as { to: number }).to;
 const pad = (n: number) => String(n).padStart(2, '0');
 const label = beside ? 'Beside the line' : from === 1 && to === 12 ? 'All twelve steps' : from === to ? `Step ${pad(from)}` : `Steps ${pad(from)}–${pad(to)}`;
 ---
-<div class={`flex items-center gap-3 ${className}`} data-step-strip={beside ? 'beside' : `${from}-${to}`}>
+<div class={`flex flex-wrap items-center gap-x-3 gap-y-1 ${className}`} data-step-strip={beside ? 'beside' : `${from}-${to}`}>
 	{!beside && (
 		<ol class="flex gap-[3px] py-[3px]" aria-hidden="true">
 			{Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
@@ -22,5 +22,5 @@ const label = beside ? 'Beside the line' : from === 1 && to === 12 ? 'All twelve
 			))}
 		</ol>
 	)}
-	<span class="font-mono text-xs text-ink/70">{label}</span>
+	<span class="font-mono text-xs text-ink/70 whitespace-nowrap">{label}</span>
 </div>

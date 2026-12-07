@@ -62,7 +62,7 @@ test('0.29.0 (content/page 2.13.0): a row draws its eyebrow, its icon in a plain
   assert.match(block, /it\.eyebrow && <p class="font-mono text-xs uppercase tracking-wide text-accent-primary mb-1">\{it\.eyebrow\}<\/p>/);
   assert.match(block, /data-row-icon=\{it\.icon\}/);
   assert.match(block, /<Icon name=\{it\.icon\}/);
-  assert.match(block, /it\.label && it\.href && \(/);
+  assert.match(block, /rowTitle\(it\) && it\.href && \(/);
 });
 
 test('0.29.0: board link areas are real anchors in an SVG overlay, named by their label, with no style attribute', () => {
@@ -81,6 +81,7 @@ test('0.30.0 (content/page 2.15.0): a row with brandRef draws its venture mark i
   assert.match(block, /<VentureMark brandRef=\{it\.brandRef\}/);
   assert.match(block, /it\.icon && !it\.brandRef && \(/);
   assert.match(block, /it\.steps && <StepStrip steps=\{it\.steps\}/);
+  assert.match(block, /it\.label \?\? \(it\.brandRef \? \(\(VENTURE_DIRECTORY as Record<string, \{ name\?: string \}>\)\[it\.brandRef\]\?\.name/);
   const strip = read('components/StepStrip.astro');
   assert.match(strip, /RELEASE_STEPS = new Set\(\[5, 10\]\)/);
   assert.match(strip, /length: 12/);
@@ -95,4 +96,11 @@ test('0.30.0: a crossLink already drawn as a board link or a linked row gets no 
   assert.match(section, /\(b\.links \?\? \[\]\)\.map\(\(l: any\) => l\.brandRef\)/);
   assert.match(section, /it\.href\)\.map\(\(it: any\) => it\.brandRef\)/);
   assert.match(section, /cardCrossLinks\.map\(\(cl: any\) => <VentureCard crossLink=\{cl\} \/>\)/);
+});
+
+test('0.30.0: a split section with no eyebrow or heading opens on its first run, with no empty heading row or rule', () => {
+  const split = read('components/sections/SplitSection.astro');
+  assert.match(split, /const headless = !section\.eyebrow && !section\.heading;/);
+  assert.match(split, /if \(!headless && \(!runs\.length \|\| runs\[0\]\.kind !== 'text'\)\)/);
+  assert.match(split, /headless \? 'pb-14 lg:pb-20' : 'py-14 lg:py-20 border-t border-rule'/);
 });
