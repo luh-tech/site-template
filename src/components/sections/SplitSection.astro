@@ -12,8 +12,9 @@ import Icon from '../Icon.astro';
 import SectionHeading from '../SectionHeading.astro';
 import type { SectionIcons } from '../Section.astro';
 
-export interface Props { section: any; icons?: SectionIcons }
-const { section, icons } = Astro.props;
+/** 0.34.0: numbered={false} drops the row numbers from this section's lists (Block numbered). */
+export interface Props { section: any; icons?: SectionIcons; numbered?: boolean }
+const { section, icons, numbered = true } = Astro.props;
 const blocks: any[] = section.blocks ?? [];
 const referencedDiagramIds = new Set(blocks.filter((b) => b.blockType === 'diagram').map((b) => b.diagramId));
 const unreferencedDiagrams = (section.diagrams ?? []).filter((d: any) => !referencedDiagramIds.has(d.diagramId));
@@ -63,7 +64,7 @@ const muted = section.sectionKind === 'status';
 					{audiences && run.blocks.some((b: any) => b.blockType !== 'list') ? (
 						<div class="grid gap-4 sm:grid-cols-2">
 							{run.blocks.map((b: any) => b.blockType === 'list' ? (
-								<div class="sm:col-span-2"><Block block={b} crossLinks={section.crossLinks} listStyle="rows" /></div>
+								<div class="sm:col-span-2"><Block block={b} crossLinks={section.crossLinks} listStyle="rows" numbered={numbered} /></div>
 							) : (
 								<div class="rounded-md border border-rule p-4">
 									{icons?.block?.[b.label] && <Icon name={icons.block[b.label]} class="w-7 h-7 text-accent-primary mb-2" />}
@@ -73,7 +74,7 @@ const muted = section.sectionKind === 'status';
 						</div>
 					) : (
 						run.blocks.map((b: any) => (
-							<Block block={b} crossLinks={section.crossLinks} diagrams={section.diagrams} listStyle="rows" class={`mb-4 ${muted ? 'text-ink/80' : ''}`} />
+							<Block block={b} crossLinks={section.crossLinks} diagrams={section.diagrams} listStyle="rows" numbered={numbered} class={`mb-4 ${muted ? 'text-ink/80' : ''}`} />
 						))
 					)}
 				</div>

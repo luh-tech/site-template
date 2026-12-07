@@ -15,7 +15,7 @@ test('0.28.5: Section draws the split kinds through SplitSection only when asked
   const section = read('components/Section.astro');
   assert.match(section, /const SPLIT_KINDS = new Set\(\['problem', 'approach', 'proof', 'audiences', 'open', 'status'\]\);/);
   assert.match(section, /const split = layout === 'split' && SPLIT_KINDS\.has\(section\.sectionKind\);/);
-  assert.match(section, /\{split \? \(\s*<SplitSection section=\{section\} icons=\{icons\} \/>/);
+  assert.match(section, /\{split \? \(\s*<SplitSection section=\{section\} icons=\{icons\} numbered=\{numbered\} \/>/);
 });
 
 test('0.28.5: SplitSection keeps block order, puts the heading left and figures full width', () => {
@@ -37,7 +37,7 @@ test('0.28.5: a tagged list in rows style is a numbered, ruled ordered list; the
 test('0.28.6: in a split audiences section, a list draws as numbered rows, not inside a card; definitions stay cards', () => {
   const split = read('components/sections/SplitSection.astro');
   assert.match(split, /audiences && run\.blocks\.some\(\(b: any\) => b\.blockType !== 'list'\)/);
-  assert.match(split, /b\.blockType === 'list' \? \(\s*<div class="sm:col-span-2"><Block block=\{b\} crossLinks=\{section\.crossLinks\} listStyle="rows" \/><\/div>/);
+  assert.match(split, /b\.blockType === 'list' \? \(\s*<div class="sm:col-span-2"><Block block=\{b\} crossLinks=\{section\.crossLinks\} listStyle="rows" numbered=\{numbered\} \/><\/div>/);
 });
 
 test('0.28.8: a split section heading carries no accent bar; SectionHeading keeps it by default', () => {
@@ -143,4 +143,15 @@ test('0.33.0 (content/page 2.18.0): a step strip lights exactly the listed steps
   assert.match(s, /const lit = \(n: number\) => \(litList \? litList\.includes\(n\) : n >= from && n <= to\);/);
   assert.match(s, /data-step-lit=\{lit\(n\) \? 'true' : 'false'\}/);
   assert.match(s, /\$\{litList\.length === 1 \? 'Step' : 'Steps'\} \$\{runs\(litList\)\}/);
+});
+
+test('0.34.0: numbered={false} drops the row numbers; the default keeps them', () => {
+  const block = read('components/Block.astro');
+  assert.match(block, /listStyle = 'stack', numbered = true \} = Astro\.props;/);
+  assert.match(block, /\{numbered && <span class="w-7 shrink-0[^"]*" aria-hidden="true">\{String\(i \+ 1\)\.padStart\(2, '0'\)\}<\/span>\}/);
+  const split = read('components/sections/SplitSection.astro');
+  assert.match(split, /numbered = true \} = Astro\.props;/);
+  assert.equal((split.match(/listStyle="rows" numbered=\{numbered\}/g) ?? []).length, 2);
+  const section = read('components/Section.astro');
+  assert.match(section, /<SplitSection section=\{section\} icons=\{icons\} numbered=\{numbered\} \/>/);
 });
