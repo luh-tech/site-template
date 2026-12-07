@@ -130,3 +130,9 @@ test('0.32.0 (content/page 2.17.0): a bio draws its photo when it carries one, t
   assert.match(block, /class="flex flex-col items-start gap-3 mb-3 sm:flex-row sm:items-center" data-bio/);
   assert.match(block, /\.slice\(0, 2\)\.toUpperCase\(\)/);
 });
+
+test('0.32.1: a linked bio draws its external-link arrow beside the name, not below the card', () => {
+  const block = read('components/Block.astro');
+  assert.match(block, /\{block\.name\}\s*\{isExternalLink && \(\s*<Icon name="external-link"[^>]*data-bio-link/);
+  assert.match(block, /\{isExternalLink && block\.blockType !== 'bio' && \(/);
+});

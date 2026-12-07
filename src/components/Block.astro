@@ -214,14 +214,21 @@ const rowTitle = (it: { label?: string; brandRef?: string }): string | undefined
 				</span>
 			)}
 			<div>
-				{block.name && <p class="font-display font-semibold leading-tight">{block.name}</p>}
+				{block.name && (
+					<p class="font-display font-semibold leading-tight">
+						{block.name}
+						{isExternalLink && (
+							<Icon name="external-link" class="inline-block w-3.5 h-3.5 ml-1 align-text-top text-accent-primary/70" data-bio-link />
+						)}
+					</p>
+				)}
 				{block.title && <p class="text-sm text-accent-secondary font-mono uppercase tracking-wide">{block.title}</p>}
 			</div>
 		</div>
 		<p class="text-sm text-ink/80 leading-relaxed" set:html={text} />
 	</div>
 )}
-{isExternalLink && (
+{isExternalLink && block.blockType !== 'bio' && (
 	<Icon name="external-link" class="inline-block w-3.5 h-3.5 ml-1 align-text-top text-accent-primary/70" />
 )}
 </Wrapper>
