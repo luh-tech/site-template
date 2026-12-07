@@ -68,7 +68,7 @@ test('0.29.0 (content/page 2.13.0): a row draws its eyebrow, its icon in a plain
 test('0.29.0: board link areas are real anchors in an SVG overlay, named by their label, with no style attribute', () => {
   const board = read('components/Board.astro');
   assert.match(board, /viewBox="0 0 1 1" preserveAspectRatio="none"/);
-  assert.match(board, /<a href=\{l\.href\} aria-label=\{l\.label\}/);
+  assert.match(board, /<a href=\{l\.href\} aria-label=\{linkName\(l\)\}/);
   assert.match(board, /<rect x=\{l\.x\} y=\{l\.y\} width=\{l\.w\} height=\{l\.h\}/);
   assert.match(board, /group-focus-visible:stroke-accent-primary/);
   const markup = board.split('---').slice(2).join('---');
@@ -103,4 +103,10 @@ test('0.30.0: a split section with no eyebrow or heading opens on its first run,
   assert.match(split, /const headless = !section\.eyebrow && !section\.heading;/);
   assert.match(split, /if \(!headless && \(!runs\.length \|\| runs\[0\]\.kind !== 'text'\)\)/);
   assert.match(split, /headless \? 'pb-14 lg:pb-20' : 'py-14 lg:py-20 border-t border-rule'/);
+});
+
+test('0.30.0: a board link with brandRef is named by the venture name from its brand record, then its label', () => {
+  const board = read('components/Board.astro');
+  assert.match(board, /\(VENTURE_DIRECTORY as Record<string, \{ name\?: string \}>\)\[l\.brandRef\]\?\.name/);
+  assert.match(board, /return name \? `\$\{name\}, \$\{l\.label\}` : l\.label;/);
 });
