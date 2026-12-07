@@ -193,13 +193,26 @@ const rowTitle = (it: { label?: string; brandRef?: string }): string | undefined
 )}
 {block.blockType === 'bio' && (
 	<div class={`rounded-md border border-rule p-5 ${className}`}>
-		<div class="flex items-center gap-3 mb-3">
-			<span
-				class="flex items-center justify-center w-10 h-10 rounded-full bg-accent-primary/10 text-accent-primary font-display font-bold text-sm shrink-0"
-				aria-hidden="true"
-			>
-				{(block.name ?? '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()}
-			</span>
+		<div class="flex flex-col items-start gap-3 mb-3 sm:flex-row sm:items-center" data-bio>
+			{block.src ? (
+				<img
+					src={block.src}
+					alt={block.alt}
+					width="64"
+					height="64"
+					loading="lazy"
+					decoding="async"
+					class="w-16 h-16 rounded-full object-cover shrink-0"
+					data-bio-photo
+				/>
+			) : (
+				<span
+					class="flex items-center justify-center w-10 h-10 rounded-full bg-accent-primary/10 text-accent-primary font-display font-bold text-sm shrink-0"
+					aria-hidden="true"
+				>
+					{(block.name ?? '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()}
+				</span>
+			)}
 			<div>
 				{block.name && <p class="font-display font-semibold leading-tight">{block.name}</p>}
 				{block.title && <p class="text-sm text-accent-secondary font-mono uppercase tracking-wide">{block.title}</p>}
