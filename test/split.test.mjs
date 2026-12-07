@@ -136,3 +136,11 @@ test('0.32.1: a linked bio draws its external-link arrow beside the name, not be
   assert.match(block, /\{block\.name\}\s*\{isExternalLink && \(\s*<Icon name="external-link"[^>]*data-bio-link/);
   assert.match(block, /\{isExternalLink && block\.blockType !== 'bio' && \(/);
 });
+
+test('0.33.0 (content/page 2.18.0): a step strip lights exactly the listed steps, labelled by runs', () => {
+  const s = read('components/StepStrip.astro');
+  assert.match(s, /\{ lit: number\[\] \}/);
+  assert.match(s, /const lit = \(n: number\) => \(litList \? litList\.includes\(n\) : n >= from && n <= to\);/);
+  assert.match(s, /data-step-lit=\{lit\(n\) \? 'true' : 'false'\}/);
+  assert.match(s, /\$\{litList\.length === 1 \? 'Step' : 'Steps'\} \$\{runs\(litList\)\}/);
+});
