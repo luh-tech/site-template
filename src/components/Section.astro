@@ -71,8 +71,10 @@ export interface Props {
 	headingLevel?: 'h1' | 'h2';
 	/** 0.28.5: 'split' (pass the same value SiteLayout gets) draws heading left, body right (SplitSection). */
 	layout?: 'column' | 'split';
+	/** 0.34.0: false draws a split section's rows without numbers (SplitSection numbered). */
+	numbered?: boolean;
 }
-const { section, site, companyLabel, icons, tool, toolSubmitEndpoint, route, ventureRef, headingLevel, layout = 'column' } = Astro.props;
+const { section, site, companyLabel, icons, tool, toolSubmitEndpoint, route, ventureRef, headingLevel, layout = 'column', numbered = true } = Astro.props;
 const SPLIT_KINDS = new Set(['problem', 'approach', 'proof', 'audiences', 'open', 'status']);
 const split = layout === 'split' && SPLIT_KINDS.has(section.sectionKind);
 const Component = SECTION_COMPONENTS[section.sectionKind];
@@ -88,7 +90,7 @@ const drawnAsLinks = new Set<string>(
 const cardCrossLinks = (section.crossLinks ?? []).filter((cl: any) => !drawnAsLinks.has(cl.brandRef));
 ---
 {split ? (
-	<SplitSection section={section} icons={icons} />
+	<SplitSection section={section} icons={icons} numbered={numbered} />
 ) : section.sectionKind === 'cta' ? (
 	<Cta section={section} leadCapture={site?.leadCapture} companyLabel={companyLabel} icons={icons} />
 ) : section.sectionKind === 'article' ? (
