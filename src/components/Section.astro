@@ -79,6 +79,13 @@ const Component = SECTION_COMPONENTS[section.sectionKind];
 if (!Component) {
 	throw new Error(`Section.astro: unknown sectionKind "${section.sectionKind}" (id: ${section.sectionId})`);
 }
+const drawnAsLinks = new Set<string>(
+	(section.blocks ?? []).flatMap((b: any) => [
+		...((b.links ?? []).map((l: any) => l.brandRef)),
+		...((b.items ?? []).filter((it: any) => typeof it === 'object' && it.href).map((it: any) => it.brandRef)),
+	]).filter(Boolean),
+);
+const cardCrossLinks = (section.crossLinks ?? []).filter((cl: any) => !drawnAsLinks.has(cl.brandRef));
 ---
 {split ? (
 	<SplitSection section={section} icons={icons} />
@@ -102,9 +109,13 @@ if (!Component) {
 	// mark to the left of a real display name (identity.name from the
 	// venture's own brand.json via VENTURE_DIRECTORY), not the raw
 	// brandRef slug stacked above it.
-	section.crossLinks?.length > 0 && (
+	//
+	// 0.30.0: a crossLink the section already draws as a link -- a board link's brandRef (content/page 2.14.0) or a
+	// row's brandRef (2.15.0) -- gets no card, so the venture is linked once (L4 2026-12-06 14:14: the card grid comes
+	// off once the tiles link). The crossLink stays in the record; content_validate's CROSSLINKS rule still needs it.
+	cardCrossLinks.length > 0 && (
 		<div class="grid gap-3 sm:grid-cols-2 mt-4" data-reveal>
-			{section.crossLinks.map((cl: any) => <VentureCard crossLink={cl} />)}
+			{cardCrossLinks.map((cl: any) => <VentureCard crossLink={cl} />)}
 		</div>
 	)
 }
