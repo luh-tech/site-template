@@ -17,7 +17,7 @@ const { section, icons } = Astro.props;
 const blocks: any[] = section.blocks ?? [];
 const referencedDiagramIds = new Set(blocks.filter((b) => b.blockType === 'diagram').map((b) => b.diagramId));
 const unreferencedDiagrams = (section.diagrams ?? []).filter((d: any) => !referencedDiagramIds.has(d.diagramId));
-const FIGURE_KINDS = new Set(['board', 'diagram', 'image']);
+const FIGURE_KINDS = new Set(['board', 'diagram', 'image', 'timeline']);
 
 // Consecutive text blocks form one run in the right column; each figure is its own full-width run. Order is kept.
 type Run = { kind: 'text'; blocks: any[] } | { kind: 'figure'; block: any };

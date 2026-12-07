@@ -39,6 +39,7 @@ import Icon from './Icon.astro';
 import VentureMark from './VentureMark.astro';
 import { VENTURE_DIRECTORY } from '../lib/venture-directory.generated';
 import StepStrip from './StepStrip.astro';
+import Timeline from './Timeline.astro';
 import { formatInlineMarkdown } from '../lib/formatInlineMarkdown';
 import { statusLabel } from '../lib/statusTags';
 import { resolveBoardWords, type BoardWord } from '../lib/boardWords';
@@ -46,6 +47,7 @@ import { resolveBoardWords, type BoardWord } from '../lib/boardWords';
 export interface Props {
 	block: {
 		blockType: string; text?: string; label?: string; href?: string; diagramId?: string; src?: string; alt?: string; caption?: string; name?: string; title?: string;
+		steps?: { title: string; line: string; icon?: string }[];
 		items?: { text: string; label?: string; eyebrow?: string; icon?: string; href?: string; brandRef?: string; steps?: { from: number; to: number } | { beside: true }; tag?: { status: string; featureRef?: string; source?: string } }[];
 		assetId?: string; words?: BoardWord[]; minTextScale?: number;
 		links?: { label: string; href: string; x: number; y: number; w: number; h: number; brandRef?: string }[];
@@ -98,6 +100,7 @@ const rowTitle = (it: { label?: string; brandRef?: string }): string | undefined
 		<p class="leading-relaxed" set:html={text} />
 	</div>
 )}
+{block.blockType === 'timeline' && block.steps && <Timeline steps={block.steps} caption={block.caption} class={className} />}
 {block.blockType === 'lede' && <p class={`text-lg leading-relaxed ${className}`} set:html={text} />}
 {block.blockType === 'pullquote' && (
 	<blockquote class={`border-l-4 border-accent-primary pl-4 italic text-lg ${className}`} set:html={text} />

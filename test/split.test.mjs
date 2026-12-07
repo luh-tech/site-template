@@ -20,7 +20,7 @@ test('0.28.5: Section draws the split kinds through SplitSection only when asked
 
 test('0.28.5: SplitSection keeps block order, puts the heading left and figures full width', () => {
   const split = read('components/sections/SplitSection.astro');
-  assert.match(split, /const FIGURE_KINDS = new Set\(\['board', 'diagram', 'image'\]\);/);
+  assert.match(split, /const FIGURE_KINDS = new Set\(\['board', 'diagram', 'image', 'timeline'\]\);/);
   assert.match(split, /lg:flex-\[0_1_340px\]/);
   assert.match(split, /listStyle="rows"/);
   assert.doesNotMatch(split, /\sstyle=|<style|<script/i);
@@ -109,4 +109,16 @@ test('0.30.0: a board link with brandRef is named by the venture name from its b
   const board = read('components/Board.astro');
   assert.match(board, /\(VENTURE_DIRECTORY as Record<string, \{ name\?: string \}>\)\[l\.brandRef\]\?\.name/);
   assert.match(board, /return name \? `\$\{name\}, \$\{l\.label\}` : l\.label;/);
+});
+
+test('0.31.0 (content/page 2.16.0): a timeline block draws its steps as one figure, the last in the accent, with no inline style', () => {
+  const block = read('components/Block.astro');
+  assert.match(block, /block\.blockType === 'timeline' && block\.steps && <Timeline steps=\{block\.steps\} caption=\{block\.caption\}/);
+  const tl = read('components/Timeline.astro');
+  assert.match(tl, /data-timeline-step=\{i \+ 1\}/);
+  assert.match(tl, /i === last \? 'border-accent-primary ring-2 ring-accent-primary\/40' : 'border-rule'/);
+  assert.match(tl, /s\.icon \? <Icon name=\{s\.icon\}/);
+  assert.doesNotMatch(tl.split('---').slice(2).join('---'), /\sstyle=/);
+  const split = read('components/sections/SplitSection.astro');
+  assert.match(split, /new Set\(\['board', 'diagram', 'image', 'timeline'\]\)/);
 });

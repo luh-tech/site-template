@@ -1,0 +1,32 @@
+---
+// 0.31.0: the timeline block (content/page 2.16.0; L4 2026-12-06 "go on the timeline block (2.16.0)"): a short sequence
+// of moves drawn as one figure -- a circle per step on one line, the step's number, title and line under it, the last
+// step in the accent -- for the inner pages of Drive 66, 67 and 68. Its words are page text, so the lexicon reads them.
+// At lg it runs across; below lg it stacks down a vertical line. No inline style (the CSP rule).
+import Icon from './Icon.astro';
+
+export interface Props { steps: { title: string; line: string; icon?: string }[]; caption?: string; class?: string }
+const { steps, caption, class: className = '' } = Astro.props;
+const last = steps.length - 1;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<figure class={`my-8 ${className}`} data-timeline={steps.length}>
+	<ol class="relative flex flex-col gap-6 lg:flex-row lg:gap-0">
+		{steps.map((s, i) => (
+			<li class="relative flex gap-4 lg:flex-1 lg:flex-col lg:items-center lg:gap-0 lg:text-center" data-timeline-step={i + 1}>
+				{i < last && (
+					<span class="absolute left-[27px] top-14 bottom-[-24px] w-px bg-rule lg:left-[calc(50%+28px)] lg:right-[calc(-50%+28px)] lg:top-7 lg:bottom-auto lg:h-px lg:w-auto lg:bg-accent-primary/50" aria-hidden="true" />
+				)}
+				<span class={`relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border bg-surface ${i === last ? 'border-accent-primary ring-2 ring-accent-primary/40' : 'border-rule'}`} aria-hidden="true">
+					{s.icon ? <Icon name={s.icon} class="h-6 w-6 text-accent-primary" /> : <span class="font-mono text-sm text-accent-primary">{pad(i + 1)}</span>}
+				</span>
+				<div class="min-w-0 lg:mt-4 lg:px-2">
+					{s.icon && <p class="font-mono text-xs text-accent-primary">{pad(i + 1)}</p>}
+					<p class="font-display text-lg font-semibold leading-snug">{s.title}</p>
+					<p class="text-sm text-ink/70">{s.line}</p>
+				</div>
+			</li>
+		))}
+	</ol>
+	{caption && <figcaption class="mt-6 font-mono text-xs uppercase tracking-wide text-ink/70">{caption}</figcaption>}
+</figure>
