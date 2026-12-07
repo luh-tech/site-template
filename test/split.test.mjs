@@ -122,3 +122,11 @@ test('0.31.0 (content/page 2.16.0): a timeline block draws its steps as one figu
   const split = read('components/sections/SplitSection.astro');
   assert.match(split, /new Set\(\['board', 'diagram', 'image', 'timeline'\]\)/);
 });
+
+test('0.32.0 (content/page 2.17.0): a bio draws its photo when it carries one, the initials otherwise, stacked at phone width', () => {
+  const block = read('components/Block.astro');
+  assert.match(block, /block\.src \? \(\s*<img\s+src=\{block\.src\}\s+alt=\{block\.alt\}/);
+  assert.match(block, /data-bio-photo/);
+  assert.match(block, /class="flex flex-col items-start gap-3 mb-3 sm:flex-row sm:items-center" data-bio/);
+  assert.match(block, /\.slice\(0, 2\)\.toUpperCase\(\)/);
+});
