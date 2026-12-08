@@ -84,7 +84,8 @@ if (!Component) {
 const drawnAsLinks = new Set<string>(
 	(section.blocks ?? []).flatMap((b: any) => [
 		...((b.links ?? []).map((l: any) => l.brandRef)),
-		...((b.items ?? []).filter((it: any) => typeof it === 'object' && it.href).map((it: any) => it.brandRef)),
+		// 0.35.0: a brandRef row links to its venture from the crossLink itself (Block rowHref), href or not.
+		...((b.items ?? []).filter((it: any) => typeof it === 'object' && (it.href || it.brandRef)).map((it: any) => it.brandRef)),
 	]).filter(Boolean),
 );
 const cardCrossLinks = (section.crossLinks ?? []).filter((cl: any) => !drawnAsLinks.has(cl.brandRef));

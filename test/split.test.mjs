@@ -62,7 +62,7 @@ test('0.29.0 (content/page 2.13.0): a row draws its eyebrow, its icon in a plain
   assert.match(block, /it\.eyebrow && <p class="font-mono text-xs uppercase tracking-wide text-accent-primary mb-1">\{it\.eyebrow\}<\/p>/);
   assert.match(block, /data-row-icon=\{it\.icon\}/);
   assert.match(block, /<Icon name=\{it\.icon\}/);
-  assert.match(block, /rowTitle\(it\) && it\.href && \(/);
+  assert.match(block, /rowTitle\(it\) && rowHref\(it\) && \(/);
 });
 
 test('0.29.0: board link areas are real anchors in an SVG overlay, named by their label, with no style attribute', () => {
@@ -94,7 +94,7 @@ test('0.30.0 (content/page 2.15.0): a row with brandRef draws its venture mark i
 test('0.30.0: a crossLink already drawn as a board link or a linked row gets no venture card', () => {
   const section = read('components/Section.astro');
   assert.match(section, /\(b\.links \?\? \[\]\)\.map\(\(l: any\) => l\.brandRef\)/);
-  assert.match(section, /it\.href\)\.map\(\(it: any\) => it\.brandRef\)/);
+  assert.match(section, /\(it\.href \|\| it\.brandRef\)\)\.map\(\(it: any\) => it\.brandRef\)/);
   assert.match(section, /cardCrossLinks\.map\(\(cl: any\) => <VentureCard crossLink=\{cl\} \/>\)/);
 });
 
@@ -154,4 +154,14 @@ test('0.34.0: numbered={false} drops the row numbers; the default keeps them', (
   assert.equal((split.match(/listStyle="rows" numbered=\{numbered\}/g) ?? []).length, 2);
   const section = read('components/Section.astro');
   assert.match(section, /<SplitSection section=\{section\} icons=\{icons\} numbered=\{numbered\} \/>/);
+});
+
+test('0.35.0: a brandRef row links to its venture from the section crossLink; a row href still wins', () => {
+  const block = read('components/Block.astro');
+  assert.match(block, /crossLinks\?: \{ brandRef: string; href\?: string \}\[\];/);
+  assert.match(block, /const rowHref = \(it: \{ href\?: string; brandRef\?: string \}\): string \| undefined =>\n\tit\.href \?\? \(it\.brandRef \? crossLinks\.find\(\(c\) => c\.brandRef === it\.brandRef\)\?\.href : undefined\);/);
+  assert.match(block, /\{rowTitle\(it\) && rowHref\(it\) && \(/);
+  assert.match(block, /<a href=\{rowHref\(it\)\}/);
+  assert.match(block, /\{rowTitle\(it\) && !rowHref\(it\) && <p/);
+  assert.doesNotMatch(block, /it\.href &&/);
 });

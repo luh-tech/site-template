@@ -53,7 +53,7 @@ export interface Props {
 		links?: { label: string; href: string; x: number; y: number; w: number; h: number; brandRef?: string }[];
 	};
 	// The section's crossLinks: the only place a sibling may be named, read by a board's sibling words.
-	crossLinks?: { brandRef: string }[];
+	crossLinks?: { brandRef: string; href?: string }[];
 	// This section's own diagrams[] array, only needed when block.blockType
 	// is "diagram" -- the block is a position, diagrams[] stays the data.
 	diagrams?: { diagramId: string; diagramType?: string; caption?: string; data?: any; figureRef?: string }[];
@@ -94,6 +94,11 @@ if (block.blockType === 'diagram') {
 // (VENTURE_DIRECTORY, as VentureCard does), so a sibling's name never sits in page text (RULE-CONTENT-PAGE-LEXICON-PROHIBITED-1).
 const rowTitle = (it: { label?: string; brandRef?: string }): string | undefined =>
 	it.label ?? (it.brandRef ? ((VENTURE_DIRECTORY as Record<string, { name?: string }>)[it.brandRef]?.name ?? it.brandRef) : undefined);
+// 0.35.0 (d-2026-12-07-sr-content-page-consolidation-review OUT-5): a brandRef row links to its venture from the section's
+// crossLinks entry, the one place the venture's address lives (content_validate's CROSSLINKS rule requires it), so the row
+// need not type the address again. A row's own href still wins while records carry one.
+const rowHref = (it: { href?: string; brandRef?: string }): string | undefined =>
+	it.href ?? (it.brandRef ? crossLinks.find((c) => c.brandRef === it.brandRef)?.href : undefined);
 ---
 <Wrapper {...wrapperProps}>
 {block.blockType === 'paragraph' && (
@@ -139,14 +144,14 @@ const rowTitle = (it: { label?: string; brandRef?: string }): string | undefined
 						)}
 						<div class="min-w-0 flex-1 basis-64">
 							{it.eyebrow && <p class="font-mono text-xs uppercase tracking-wide text-accent-primary mb-1">{it.eyebrow}</p>}
-							{rowTitle(it) && it.href && (
+							{rowTitle(it) && rowHref(it) && (
 								<p class="font-display text-xl font-semibold leading-snug">
-									<a href={it.href} class="hover:text-accent-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded" {...(it.href.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-										{rowTitle(it)}{it.href.startsWith('https://') && <span class="ml-1 text-accent-primary" aria-hidden="true">↗</span>}
+									<a href={rowHref(it)} class="hover:text-accent-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:rounded" {...(rowHref(it)!.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+										{rowTitle(it)}{rowHref(it)!.startsWith('https://') && <span class="ml-1 text-accent-primary" aria-hidden="true">↗</span>}
 									</a>
 								</p>
 							)}
-							{rowTitle(it) && !it.href && <p class="font-display text-xl font-semibold leading-snug">{rowTitle(it)}</p>}
+							{rowTitle(it) && !rowHref(it) && <p class="font-display text-xl font-semibold leading-snug">{rowTitle(it)}</p>}
 							<p class="mt-1 leading-relaxed text-ink/80" set:html={formatInlineMarkdown(it.text)} />
 							{it.steps && <StepStrip steps={it.steps} class="mt-3" />}
 						</div>
