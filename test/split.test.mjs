@@ -158,7 +158,8 @@ test('0.34.0: numbered={false} drops the row numbers; the default keeps them', (
 
 test('0.35.0: a brandRef row links to its venture from the section crossLink; a row href still wins', () => {
   const block = read('components/Block.astro');
-  assert.match(block, /crossLinks\?: \{ brandRef: string; href\?: string \}\[\];/);
+  // 0.36.0: the crossLinks type is the schema's own (generated PageCrossLink, href required).
+  assert.match(block, /crossLinks\?: PageCrossLink\[\];/);
   assert.match(block, /const rowHref = \(it: \{ href\?: string; brandRef\?: string \}\): string \| undefined =>\n\tit\.href \?\? \(it\.brandRef \? crossLinks\.find\(\(c\) => c\.brandRef === it\.brandRef\)\?\.href : undefined\);/);
   assert.match(block, /\{rowTitle\(it\) && rowHref\(it\) && \(/);
   assert.match(block, /<a href=\{rowHref\(it\)\}/);

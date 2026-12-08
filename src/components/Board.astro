@@ -16,6 +16,7 @@
 // content-security policy needs nothing new.
 import { boardAuthoringProblems, boardFor, drawWidth, type BoardText } from '../lib/boards';
 import { VENTURE_DIRECTORY } from '../lib/venture-directory.generated';
+import type { PageBoardLink } from '../content/page.generated';
 
 export interface Props {
 	/** The asset-bank record's assetId, synced by luhtech-sync-boards. */
@@ -29,7 +30,7 @@ export interface Props {
 	/** The details element's summary. */
 	wordsLabel?: string;
 	/** 0.29.0 (content/page 2.13.0): link areas over the board, in fractions of it; each is a real anchor with its label as its name. */
-	links?: { label: string; href: string; x: number; y: number; w: number; h: number; brandRef?: string }[];
+	links?: PageBoardLink[];
 	class?: string;
 }
 const { assetId, alt, text, minTextScale, wordsLabel = 'The words on this board', links = [], class: className = 'my-8' } = Astro.props;

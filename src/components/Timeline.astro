@@ -5,7 +5,9 @@
 // At lg it runs across; below lg it stacks down a vertical line. No inline style (the CSP rule).
 import Icon from './Icon.astro';
 
-export interface Props { steps: { title: string; line: string; icon?: string }[]; caption?: string; class?: string }
+import type { PageTimelineStep } from '../content/page.generated';
+
+export interface Props { steps: PageTimelineStep[]; caption?: string; class?: string }
 const { steps, caption, class: className = '' } = Astro.props;
 const last = steps.length - 1;
 const pad = (n: number) => String(n).padStart(2, '0');

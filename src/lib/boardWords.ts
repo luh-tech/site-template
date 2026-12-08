@@ -4,13 +4,15 @@
 // CROSSLINKS check refuses the same thing before the build).
 import type { BoardText } from './boards.ts';
 import { VENTURE_DIRECTORY } from './venture-directory.generated.ts';
+import type { PageBoardWord } from '../content/page.generated.ts';
 
-export type BoardWord = { role?: string; value?: string; brandRef?: string };
+// 0.36.0: the schema's own boardWord (generated), never restated.
+export type BoardWord = PageBoardWord;
 
 export function resolveBoardWords(words: BoardWord[], crossLinks: { brandRef: string }[] = [], where = 'board'): BoardText[] {
 	const linked = new Set(crossLinks.map((c) => c.brandRef));
 	return (words ?? []).map((w) => {
-		if (!w.brandRef) return { role: w.role, value: w.value ?? '' };
+		if (!('brandRef' in w)) return { role: w.role, value: w.value };
 		if (!linked.has(w.brandRef)) throw new Error(`[site-template] ${where}: names ${w.brandRef} but the section's crossLinks do not carry it`);
 		const name = VENTURE_DIRECTORY[w.brandRef]?.name;
 		if (!name) throw new Error(`[site-template] ${where}: ${w.brandRef} has no name in the venture directory`);
