@@ -74,3 +74,44 @@ test('buildProhibitedTerms: brand-identity v1.4.0+ surface-scoped items -- page-
   const terms = buildProhibitedTerms(brand, luhtech);
   assert.deepEqual([...terms].sort(), ['Ectropy', 'fork', 'pilot']);
 });
+
+// d-2026-12-07-sr-page-lexicon-tool-parity: the tool reads the Vale gate's page fields, one list.
+import { PAGE_FIELDS } from '../bin/luhtech-page-lexicon.mjs';
+
+function pageWithEveryField() {
+  // One string per PAGE_FIELDS entry, its value naming its own path, so a field read or missed is visible.
+  const page = {};
+  for (const [, path] of PAGE_FIELDS) {
+    let node = page;
+    const steps = path.split('.');
+    steps.forEach((step, i) => {
+      const many = step.endsWith('[]');
+      const key = many ? step.slice(0, -2) : step;
+      const last = i === steps.length - 1;
+      if (many) {
+        node[key] = node[key] ?? [{}];
+        node = node[key][0];
+      } else if (last) {
+        node[key] = `v:${path}`;
+      } else {
+        node[key] = node[key] ?? {};
+        node = node[key];
+      }
+    });
+  }
+  return page;
+}
+
+test('collectTextFields reads every Vale page field once, and only those', () => {
+  const texts = collectTextFields(pageWithEveryField()).map((f) => f.text).sort();
+  assert.deepEqual(texts, PAGE_FIELDS.map(([, p]) => `v:${p}`).sort());
+  assert.equal(PAGE_FIELDS.length, 31); // tools/lexicon_vale.py: 17 page scopes + 14 diagram and figure fields
+});
+
+test('an items-only list block is read, not thrown on, and a term in a list item is caught', () => {
+  const page = { sections: [{ sectionId: 's', blocks: [{ blockType: 'list', items: [{ text: 'A HaaS offer', label: 'L', eyebrow: 'E' }] }] }] };
+  const fields = collectTextFields(page);
+  assert.deepEqual(fields.map((f) => f.path), ['sections[0].blocks[0].items[0].text', 'sections[0].blocks[0].items[0].label', 'sections[0].blocks[0].items[0].eyebrow']);
+  const hits = fields.flatMap((f) => findViolations(f.text, new Set(['HaaS'])));
+  assert.deepEqual(hits, ['HaaS']);
+});
