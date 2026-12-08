@@ -45,28 +45,52 @@ export function findViolations(text, terms) {
   return hits;
 }
 
+// The page fields the Vale gate reads (schema-registry tools/lexicon_vale.py, PAGE scopes and
+// PAGE_DIAGRAM_FIGURE_FIELDS), one list: d-2026-12-07-sr-page-lexicon-tool-parity. Each entry is
+// [scope, path], a path being dot steps where '[]' walks every item of an array; an absent field is
+// skipped, never read. test/luhtech-page-lexicon.test.mjs holds this list to a page carrying every field.
+export const PAGE_FIELDS = [
+  ['seo', 'seo.title'], ['seo', 'seo.description'],
+  ['eyebrow', 'sections[].eyebrow'], ['heading', 'sections[].heading'], ['heading', 'sections[].subheading'],
+  ['block', 'sections[].blocks[].text'], ['block', 'sections[].blocks[].label'],
+  ['block', 'sections[].blocks[].items[].text'], ['block', 'sections[].blocks[].items[].label'],
+  ['board', 'sections[].blocks[].words[].value'],
+  ['block', 'sections[].blocks[].items[].eyebrow'], ['board', 'sections[].blocks[].links[].label'],
+  ['block', 'sections[].blocks[].steps[].title'], ['block', 'sections[].blocks[].steps[].line'],
+  ['block', 'sections[].blocks[].caption'],
+  ['cta', 'sections[].ctas[].label'], ['claim', 'sections[].claims[].text'],
+  ['diagram', 'sections[].diagrams[].caption'],
+  ['diagram', 'sections[].diagrams[].data.nodes[].label'], ['diagram', 'sections[].diagrams[].data.nodes[].sub'],
+  ['diagram', 'sections[].diagrams[].data.edges[].label'], ['diagram', 'sections[].diagrams[].data.annotations[].label'],
+  ['diagram', 'sections[].diagrams[].data.milestones[].label'], ['diagram', 'sections[].diagrams[].data.milestones[].note'],
+  ['diagram', 'sections[].diagrams[].data.rays[].label'], ['diagram', 'sections[].diagrams[].data.rings[].label'],
+  ['diagram', 'sections[].diagrams[].data.xLabel'], ['diagram', 'sections[].diagrams[].data.yLabel'],
+  ['diagram', 'sections[].diagrams[].source.label'], ['diagram', 'sections[].diagrams[].stamp.scenario'],
+  ['figure', 'sections[].figures[].label'],
+];
+
+function walk(node, steps, path, out) {
+  if (node === undefined || node === null) return;
+  if (steps.length === 0) {
+    if (typeof node === 'string') out.push({ path, text: node });
+    return;
+  }
+  const [step, ...rest] = steps;
+  const many = step.endsWith('[]');
+  const key = many ? step.slice(0, -2) : step;
+  const next = node[key];
+  if (many) {
+    if (Array.isArray(next)) next.forEach((item, i) => walk(item, rest, `${path}${path ? '.' : ''}${key}[${i}]`, out));
+  } else {
+    walk(next, rest, `${path}${path ? '.' : ''}${key}`, out);
+  }
+}
+
 export function collectTextFields(page) {
   const fields = [];
-  if (page.seo?.title) fields.push({ path: 'seo.title', text: page.seo.title });
-  if (page.seo?.description) fields.push({ path: 'seo.description', text: page.seo.description });
-  for (const section of page.sections ?? []) {
-    const base = `sections[${section.sectionId}]`;
-    if (section.eyebrow) fields.push({ path: `${base}.eyebrow`, text: section.eyebrow });
-    if (section.heading) fields.push({ path: `${base}.heading`, text: section.heading });
-    if (section.subheading) fields.push({ path: `${base}.subheading`, text: section.subheading });
-    for (const [i, block] of (section.blocks ?? []).entries()) {
-      fields.push({ path: `${base}.blocks[${i}].text`, text: block.text });
-      if (block.label) fields.push({ path: `${base}.blocks[${i}].label`, text: block.label });
-    }
-    for (const [i, cta] of (section.ctas ?? []).entries()) {
-      fields.push({ path: `${base}.ctas[${i}].label`, text: cta.label });
-    }
-    for (const [i, claim] of (section.claims ?? []).entries()) {
-      fields.push({ path: `${base}.claims[${i}].text`, text: claim.text });
-    }
-    // crossLinks[].relationshipLine is deliberately NOT included -- exempt
-    // per RULE-CONTENT-PAGE-LEXICON-PROHIBITED-1's own carve-out.
-  }
+  for (const [, path] of PAGE_FIELDS) walk(page, path.split('.'), '', fields);
+  // crossLinks[].relationshipLine is deliberately NOT read -- exempt per
+  // RULE-CONTENT-PAGE-LEXICON-PROHIBITED-1's own carve-out, as in the Vale gate.
   return fields;
 }
 
