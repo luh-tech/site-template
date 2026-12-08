@@ -1,10 +1,10 @@
 {
   "$comment": "The schema-registry commit src/content/page.generated.ts is generated from (bin/luhtech-page-types.mjs). Move it with a PR: commit, sha256 and version together, then regenerate. external: the open-standard documents content/page references, by the version the run must read.",
   "registry": "luh-tech/schema-registry",
-  "commit": "b48604277e4ada5fcb8b81962962cd327de9812a",
+  "commit": "f1b6b07d9d0e573eec246f5286ce2ab8f39c7a21",
   "path": "schemas/content/page.schema.json",
-  "version": "2.18.0",
-  "sha256": "795432a6854d3f2b1a72216f768b1e4520cef4840c0b069957db96038b807d47",
+  "version": "2.18.1",
+  "sha256": "fff14425ad2e1179378bcfcdc8828832b120919a289af18200f7598576123ee5",
   "external": {
     "https://schemas.ectropy.ai/_definitions/units.schema.json": "2.2.0"
   }
