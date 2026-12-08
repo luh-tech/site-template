@@ -1,6 +1,6 @@
 {
   "name": "@luhtech/site-template",
-  "version": "0.35.0",
+  "version": "0.36.0",
   "description": "Shared Astro component library + content-instance contract for LuhTech venture marketing sites -- one template renders every site from content/page.schema.json + content/site.schema.json instances.",
   "type": "module",
   "license": "Apache-2.0",
@@ -46,7 +46,8 @@
     "luhtech-device-smoke": "bin/luhtech-device-smoke.mjs"
   },
   "scripts": {
-    "test": "node --experimental-strip-types --test test/*.test.mjs"
+    "test": "node --experimental-strip-types --test test/*.test.mjs",
+    "page-types": "node scripts/page-types.mjs"
   },
   "peerDependencies": {
     "astro": "^7.2",

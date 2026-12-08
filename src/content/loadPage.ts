@@ -1,20 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { typesetRecord } from '../lib/typeset.js';
+import type { PageBlock, PageCta, PageCrossLink } from './page.generated.js';
 
-export interface PageBlock {
-  blockType: string;
-  // Required for the text kinds (paragraph/lede/pullquote/list/definition/
-  // caption/stat/close); not used by diagram/image, same conditional
-  // requirement as the schema's own allOf/if/then -- typed optional here so
-  // a real diagram/image block literal (no text) isn't a type error.
-  text?: string;
-  label?: string;
-  href?: string;
-  diagramId?: string;
-  src?: string;
-  alt?: string;
-  caption?: string;
-}
+// 0.36.0: the block, cta and crossLink shapes are generated from content/page (page.generated.ts), never restated.
+export type { PageBlock, PageCta, PageCrossLink, PageListItem, PageItemSteps, PageStatusTag, PageBoardWord, PageBoardLink, PageTimelineStep, VentureRef } from './page.generated.js';
 
 export interface PageClaim {
   claimId: string;
@@ -22,18 +11,6 @@ export interface PageClaim {
   text: string;
   featureRef?: string;
   sourcedStatus?: string;
-}
-
-export interface PageCta {
-  label: string;
-  href: string;
-  intent: string;
-}
-
-export interface PageCrossLink {
-  brandRef: string;
-  relationshipLine: string;
-  href: string;
 }
 
 export interface PageDiagram {

@@ -3,7 +3,9 @@
 // and a release mark in the gap after step 5 (issue for construction) and after step 10 (handover), the two steps that
 // carry a releaseRef in DesConOps edition 1.1 production-system.json, where the portfolio figure draws its releases. {beside: true} draws no cells, only the label.
 // 0.33.0 (content/page 2.18.0): or { lit: [...] }, the exact steps lit where they are not one range (2, 6 and 7).
-export interface Props { steps: { from: number; to: number } | { beside: true } | { lit: number[] }; class?: string }
+import type { PageItemSteps } from '../content/page.generated';
+// 0.36.0: steps is the schema's own items[].steps (generated), never restated.
+export interface Props { steps: PageItemSteps; class?: string }
 const { steps, class: className = '' } = Astro.props;
 const RELEASE_STEPS = new Set([5, 10]);
 const beside = 'beside' in steps;
